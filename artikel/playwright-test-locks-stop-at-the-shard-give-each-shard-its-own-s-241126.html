@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playwright test locks stop at the shard. Give each shard its own server.</title>
+    <meta name="description" content="Originally published on anton.qa. According to recent reports, two readers on DEV added a good point to the -exclusive- lock article. Playwright 1.63 added">
+    <meta name="keywords" content="shard, server, restart, test, shards, tests, each, runs">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/playwright-test-locks-stop-at-the-shard-give-each-shard-its-own-s-241126.html">
+    
+    <meta property="og:title" content="Playwright test locks stop at the shard. Give each shard its own server.">
+    <meta property="og:description" content="Originally published on anton.qa. According to recent reports, two readers on DEV added a good point to the -exclusive- lock article. Playwright 1.63 added">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fcdn.sanity.io%2Fimages%2F9tez6xmw%2Fproduction%2F96264ac39223eb70c57946317888d90f18efcf3d-1000x420.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/playwright-test-locks-stop-at-the-shard-give-each-shard-its-own-s-241126.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Playwright test locks stop at the shard. Give each shard its own server.">
+    <meta name="twitter:description" content="Originally published on anton.qa. According to recent reports, two readers on DEV added a good point to the -exclusive- lock article. Playwright 1.63 added">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fcdn.sanity.io%2Fimages%2F9tez6xmw%2Fproduction%2F96264ac39223eb70c57946317888d90f18efcf3d-1000x420.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Playwright test locks stop at the shard. Give each shard its own server.", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fcdn.sanity.io%2Fimages%2F9tez6xmw%2Fproduction%2F96264ac39223eb70c57946317888d90f18efcf3d-1000x420.png"], "datePublished": "2026-11-28T15:02:00", "dateModified": "2026-11-28T15:06:53.138205", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/playwright-test-locks-stop-at-the-shard-give-each-shard-its-own-s-241126.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Playwright test locks stop at the shard. Give each shard its own server.?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Playwright test locks stop at the shard. Give each shard its' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Playwright test locks stop at the shard. Give each shard its own server.</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 28 Nov 2026 &bull; ⏱️ 8 min read (1547 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, two readers on DEV added a good point to the -exclusive- lock article.</li><li style='margin-bottom:6px;'>It has been revealed that their advice was to give each shard its own server and port.</li><li style='margin-bottom:6px;'>The results below come from real runs on Playwright 1.65.1.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-241126"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-241126"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-241126"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Playwright test locks stop at the shard. Give each shard its own server." loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fcdn.sanity.io%2Fimages%2F9tez6xmw%2Fproduction%2F96264ac39223eb70c57946317888d90f18efcf3d-1000x420.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-241126">Originally published on anton.qa.</p>
+<p>According to recent reports, two readers on DEV added a good point to the -exclusive- lock article. Playwright 1.63 added test locks. Version 1.65 added the built-in -exclusive- lock. It makes one test run alone, such as a server restart. But a lock only sees its own Playwright run. What happens when a suite is split into shards?</p>
+<p>It has been revealed that their advice was to give each shard its own server and port. One reader also suggested keeping each shard's test data under its own name prefix.</p>
+<p>The results below come from real runs on Playwright 1.65.1. You'll see the failure, two fixes, and one small trap in the config.</p>
+<p>Industry observers note that sharding splits one test suite into parts, called shards. You pick a part with a flag like --shard=1/2. CI is the system that runs your tests on each push. There, each shard is usually its own job. <span style="font-size:13px;">(Related: <a href="porting-fairseq-wmt19-translation-system-to-transformers-242110.html" style="color:#2563eb; font-weight:600;">Porting fairseq wmt19 translation system to transformer...</a>)</span></p>
+<p>Sources indicate that the test-locks docs say locks work across files, worker processes and projects. Shards aren't on that list. Each shard is a separate run, and it only knows its own tests. <span style="font-size:13px;">(Related: <a href="stop-treating-agents-as-one-off-projects-and-start-running-them-a-242117.html" style="color:#2563eb; font-weight:600;">Stop treating agents as one-off projects and start runn...</a>)</span></p>
+<p>In a recent development, the demo reuses the notes server from the last article. Its data lives in memory, so a restart wipes it. For 1.5 seconds after a restart, it answers 503. That status means "busy, try again later.".</p>
+<p>According to recent reports, one thing changed. The server now takes its port as an argument. A port is the number a server listens on.</p>
+<p>Save it as server.mjs. The tests are the same seven as last time. Six tests save a note, wait one second, then read it back. The seventh restarts the server and waits until it answers again.</p>
+<p>Recent findings suggest that the restart test now has a tag, @restart. A tag is a label you can filter on.</p>
+<p>Save it as tests/notes.spec.mjs. This time the restart comes first in the file. That makes the overlap happen on every run, as you'll see below.</p>
+<p>Recent findings suggest that the first config sends every shard to one server that is already running. Think of a shared test server in CI, often called staging.</p>
+<p>Save it as playwright.shared.config.mjs. fullyParallel: true lets Playwright split single tests between shards, not just whole files. Start the server in one terminal:.</p>
+<p>Then run both shards at once from a second terminal:.</p>
+<p>Industry observers note that the &amp; starts each command in the background, so both shards run together. These commands are for macOS and Linux.</p>
+<p>It has been revealed that three runs ended the same way. Shard 1 ran 4 tests, and all passed. Shard 2 ran notes d, e and f, and all 3 failed. Every failure received 503, sometimes on the save and sometimes on the read-back.</p>
+<p>In a recent development, here is the first run. Times are seconds from the first test's start, across both shards.</p>
+<p>Inside shard 1, the lock worked. The restart ran alone, and notes a, b and c waited for it. Shard 2 never saw that lock. Its three tests ran during the restart and got 503.</p>
+<p>In a recent development, in another version of the test file, the restart came fourth instead of first. Shard 1 then ran notes a, b and c before the restart. Shard 2 passed in all three runs.</p>
+<p>But its last test ended only 0.03 to 0.07 seconds before the restart began. Nothing kept the two shards apart. Shard 2 just happened to finish first.</p>
+<p>GitHub-hosted runners give every job a fresh, separate runner. GitHub's workflow docs say "each job runs in a fresh instance of a runner image". Say your config starts the app with webServer. That option starts a server before the tests run. Then each CI shard already gets its own copy.</p>
+<p>Shards share a server in two common cases:.</p>
+<p>Industry observers note that the first case has a simple fix. The second needs a different blueprint.</p>
+<p>Give each shard its own port, and let each shard start its own server. Read the shard number from one place. Here it comes from an environment variable, a named value set before a command. I called it SHARD.</p>
+<p>Save it as playwright.config.mjs. SHARD=1/2 now sets two things. The config's shard option picks the tests. Port 3124 goes to the server and to baseURL, the address the tests call. Without SHARD, the whole suite runs on port 3123, so stop the first server before you try that.</p>
+<p id="sec-mid-241126">It has been revealed that all three runs passed: 4 tests in shard 1 and 3 in shard 2. In the demo's JSON reports, the two server commands were node server.mjs 3124 and node server.mjs 3125.</p>
+<p>Recent findings suggest that the restart still overlapped notes d, e and f in time. But it restarted a different server, so nothing failed.</p>
+<p>In a recent development, why not pass --shard on the command line, like the sharding guide does? You can, but then the port won't follow it.</p>
+<p>Industry observers note that one run set SHARD=1/2 and also passed --shard=2/2. The command-line flag won, so Playwright ran shard 2's tests. The server still used port 3124, the port for shard 1. With one value in one place, the two can't disagree.</p>
+<p>In a recent development, on one machine, two servers need two ports. In one more test, both shards started a server on port 3123. In all three runs, one shard stopped before running any test:.</p>
+<p>EADDRINUSE means the port is already taken. The other shard passed. Which shard lost changed from run to run.</p>
+<p>Here is how I'd pass SHARD from a GitHub Actions matrix. A matrix runs one job per value, here one job per shard. The shape follows the Playwright sharding guide.</p>
+<p>It has been revealed that this file passed actionlint, a checker for workflow files. It was not run in CI.</p>
+<p>In a recent development, if your tests open a browser, add npx playwright install --with-deps after npm ci. The demo skips it, because it only uses the request fixture, a built-in HTTP client.</p>
+<p>Sometimes you can't copy the server. It might be a shared staging server, or a database every job uses.</p>
+<p>Then keep the restart out of the shards. Run it once, alone, after they finish. The @restart tag makes that easy:.</p>
+<p>Sources indicate that --grep-invert @restart skips the tagged test. --grep @restart runs only that test. All three runs passed: 3 notes in each shard, then the restart alone. The restart never overlapped another test.</p>
+<p>In GitHub Actions, the restart becomes its own job. needs: shards makes it wait for both shards. This file also passed actionlint and was not run in CI.</p>
+<p>Two limits apply. If a shard fails, GitHub skips the restart job by default. The needs docs explain this. Also, this only orders jobs inside one workflow run. Another workflow or team can still call the same staging server.</p>
+<p>The first reader also suggested a data namespace per shard. A namespace is a prefix that keeps one shard's data apart. That matters when shards share a database.</p>
+<p>Watch for one trap. Playwright runs tests in several workers at once. A worker is one test process. A common way to name test data uses its number, parallelIndex. In the demo, both shards had workers 0, 1 and 2. So a name like user-0 would repeat in both shards.</p>
+<p>Add the shard number. Inside a test, testInfo.config.shard holds it:.</p>
+<p>Recent findings suggest that in a small test file, six tests printed this name in two shards. In three runs, the names went from s1-w0 to s2-w2, with no repeats. That held with --shard on the command line and with SHARD in the config.</p>
+<p>The name belongs to a worker, not a test. Tests that run one after another in a worker share it. Two workers running at once get different names, even in different shards.</p>
+<p>Two workflows might use the same database at once. Then I'd add the CI run ID too. GitHub sets it as GITHUB_RUN_ID. A re-run keeps that ID, so I'd add GITHUB_RUN_ATTEMPT as well. The reader also suggested cleaning up only your own namespace at the end. Then a failed job can't delete another shard's data. I agree, but this demo has no database, so neither idea was run here.</p>
+<p>A namespace doesn't help with a restart, though. Notes d, e and f already had their own names. They still failed, because the restart took down the whole server.</p>
+<p>The demo ran on macOS with Node.js 24 and Playwright 1.65.1. Make a folder with the four files from this article:.</p>
+<p>Run the commands from each section. You should see these results:.</p>
+<p>Sources indicate that exact seconds will differ on your machine. The demo's waits are set by hand, so the overlap happens every time. It shows what a shared restart does to another shard. It doesn't measure how often that happens in a real suite.</p>
+<p>Sources indicate that thanks to the two readers on DEV who spotted this. Their per-shard server advice held up in every run here.</p>
+<p id="sec-end-241126">I'm Anton. I build AI tools and measure how fast they really run. Former Apple engineer. I make ollamatps.com and write about building and measuring AI at anton.qa.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/aiwithanton/playwright-test-locks-stop-at-the-shard-give-each-shard-its-own-server-46g9" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="stop-building-ai-into-your-product-let-your-customers-bring-their-236630.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #236630. Stop Building AI Into Your Product. Let Your Customers Bring Their Own.
+        </a>
+        
+        <a href="breaking-total-war-warhammer-40000-breaks-the-game-into-star-syst-235327.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #235327. Breaking: Total War: Warhammer 40,000 breaks the game into star system mini-campaigns, each with their own stories and objectives
+        </a>
+        
+        <a href="breaking-give-your-coding-agents-a-memory-you-own-230082.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #230082. Breaking: Give Your Coding Agents a Memory You Own
+        </a>
+        
+        <a href="stop-treating-agents-as-one-off-projects-and-start-running-them-a-242117.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #242117. Stop treating agents as one-off projects and start running them as a continuous discipline
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -150,15 +150,15 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-230070">The named integer or Newtype Index pattern prevents mixing up indexes on different arrays.</p>
-<p>The above examples were not particularly illuminating to me. Andrew’s example don’t show much of how to enforce the safety at call site: any caller could call @backingInt (it used to be @intFromEnum) to recover a numerical index and pass it to the wrong array, or access array elements with a plain integer. And matklad’s one focus on building a tree data structure in a neat way, but that’s a totally different challenge that the introductory problem of mixing array indexes, so it was not a super convincing illustration for me.</p>
-<p>In practice, to make good use of the pattern, a getter helper is required as the conventional way of accessing elements of the array. It can be a method on the array type—or the index type.</p>
+<p>The above examples were not particularly illuminating to me. Andrew’s example don’t show much of how to enforce the safety at call site: any caller could call @backingInt (it used to be @intFromEnum) to recover a numerical index and pass it to the wrong array, or access array elements with a plain integer. And matklad’s one focus on building a tree data structure in a neat way, but that’s a totally different challenge that the introductory problem of mixing array indexes, so it was not a super convincing illustration for me. <span style="font-size:13px;">(Related: <a href="how-to-generate-text-using-different-decoding-methods-for-languag-242115.html" style="color:#2563eb; font-weight:600;">How to generate text: using different decoding methods ...</a>)</span></p>
+<p>In practice, to make good use of the pattern, a getter helper is required as the conventional way of accessing elements of the array. It can be a method on the array type—or the index type. <span style="font-size:13px;">(Related: <a href="few-shot-learning-in-practice-gpt-neo-and-the-accelerated-inferen-242093.html" style="color:#2563eb; font-weight:600;">Few-shot learning in practice: GPT-Neo and the 🤗 Accele...</a>)</span></p>
 <p>In a struct of array data structure, it is particularly valuable to have one typed index per slice rather than relying on careful naming.</p>
 <p>Consider this spreadsheet example where it’s easy to mix up indexes:.</p>
-<p>We can prevent such bug by enforcing compile time checking of field access with typed indexes. <span style="font-size:13px;">(Related: <a href="scientists-find-field-of-washing-machines-in-ocean-during-shipwre-230619.html" style="color:#2563eb; font-weight:600;">Scientists find “field” of washing machines in ocean du...</a>)</span></p>
+<p>We can prevent such bug by enforcing compile time checking of field access with typed indexes.</p>
 <p>Its clumsy to keep one index type and one accessor per field. We can use a bit of comptime to streamline the pattern, and make the recipe more generic to fit arbitrary structs. Here is a complete example.</p>
 <p>Our spreadsheet has now several fields: a title, and row and column properties. When iterating over them, we have two kinds of indexes: row indexes and column indexes. Adding typed indexes is attractive to prevent callers from mixing them up.</p>
 <p>It has been revealed that this enum gives us a way of referencing all the struct fields for which we will construct a typed indexed. If all fields were to be indexed, we would have used std.meta.FieldEnum(Sheet), but our spreadsheet has a title.</p>
-<p>In a recent development, this checks at compile time that each Field enum variant name is indeed a field inside Sheet. As we’ll see later, we will have to access Sheet’s fields by name, so it’s good to check the names of Field variants match the names of Sheet fields. <span style="font-size:13px;">(Related: <a href="ai-for-game-development-creating-a-farming-game-in-5-days-part-1-230595.html" style="color:#2563eb; font-weight:600;">AI for Game Development: Creating a Farming Game in 5 D...</a>)</span></p>
+<p>In a recent development, this checks at compile time that each Field enum variant name is indeed a field inside Sheet. As we’ll see later, we will have to access Sheet’s fields by name, so it’s good to check the names of Field variants match the names of Sheet fields.</p>
 <p>This defines the kind of type indexes we’ll construct: one for row data slices and one for columns data slices. Each indexed field of Sheet has one correct typed index kind. We match them with an exhaustive switch over Field.</p>
 <p id="sec-mid-230070">According to recent reports, we now have all we need to construct the two typed indexes of kinds .row and .col. A generic function returning a type at comptime is how to do it.</p>
 <p>Sources indicate that the typed index type for row is Sheet.Index(.row), and for colum it is Sheet.Index(.col). Note the title case of the Index function, matching Zig’s convention for types.</p>
@@ -194,20 +194,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="how-to-build-a-typed-ai-pipeline-with-jev-and-clairic-218751.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #218751. How to Build a Typed AI Pipeline With Jev and Clairic.
+        <a href="predicting-and-detecting-failures-how-azure-strengthens-reliabili-242119.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #242119. Predicting and detecting failures: How Azure strengthens reliability for mission-critical workloads
         </a>
         
-        <a href="christmas-market-forced-to-cancel-after-backlash-over-ai-winter-w-230626.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #230626. Christmas market forced to cancel after backlash over AI winter wonderland
+        <a href="latest-update-designing-azure-silicon-on-azure-silicon-eda-worklo-242118.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #242118. Latest Update: Designing Azure silicon on Azure silicon: EDA workloads on Cobalt 200
         </a>
         
-        <a href="tech-report-throw-a-friend-for-monsters-codes-november-2026-230625.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #230625. Tech Report: Throw a Friend for Monsters codes (November 2026)
+        <a href="stop-treating-agents-as-one-off-projects-and-start-running-them-a-242117.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #242117. Stop treating agents as one-off projects and start running them as a continuous discipline
         </a>
         
-        <a href="tech-report-one-piece-chapter-1200-release-date-major-spoilers-230624.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #230624. Tech Report: One Piece Chapter 1200: Release date & major spoilers
+        <a href="how-to-train-a-newly-introduced-language-model-from-scratch-using-242116.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #242116. How to train a newly introduced language model from scratch using Transformers and Tokenizers
         </a>
         
     </div>

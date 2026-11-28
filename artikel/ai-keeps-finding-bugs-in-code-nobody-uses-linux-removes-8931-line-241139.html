@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Keeps Finding Bugs in Code Nobody Uses: Linux Removes 8,931 Lines From Its VME Driver</title>
+    <meta name="description" content="Linux has dropped its VME bus driver from the mainline kernel, removing 8,931 lines. The driver had no owners or maintainers, but large language models kep">
+    <meta name="keywords" content="driver, maintainers, linux, recent, code, removal, drivers, staging">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/ai-keeps-finding-bugs-in-code-nobody-uses-linux-removes-8931-line-241139.html">
+    
+    <meta property="og:title" content="AI Keeps Finding Bugs in Code Nobody Uses: Linux Removes 8,931 Lines From Its VME Driver">
+    <meta property="og:description" content="Linux has dropped its VME bus driver from the mainline kernel, removing 8,931 lines. The driver had no owners or maintainers, but large language models kep">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fjoho-todai.com%2Fcontent%2Fimages%2Fsize%2Fw1200%2Fformat%2Fjpeg%2F2026%2F11%2F46ac9ff1a103936062611faed.avif">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/ai-keeps-finding-bugs-in-code-nobody-uses-linux-removes-8931-line-241139.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Keeps Finding Bugs in Code Nobody Uses: Linux Removes 8,931 Lines From Its VME Driver">
+    <meta name="twitter:description" content="Linux has dropped its VME bus driver from the mainline kernel, removing 8,931 lines. The driver had no owners or maintainers, but large language models kep">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fjoho-todai.com%2Fcontent%2Fimages%2Fsize%2Fw1200%2Fformat%2Fjpeg%2F2026%2F11%2F46ac9ff1a103936062611faed.avif">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "AI Keeps Finding Bugs in Code Nobody Uses: Linux Removes 8,931 Lines From Its VME Driver", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fjoho-todai.com%2Fcontent%2Fimages%2Fsize%2Fw1200%2Fformat%2Fjpeg%2F2026%2F11%2F46ac9ff1a103936062611faed.avif"], "datePublished": "2026-11-28T15:00:35", "dateModified": "2026-11-28T15:06:55.044271", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/ai-keeps-finding-bugs-in-code-nobody-uses-linux-removes-8931-line-241139.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding AI Keeps Finding Bugs in Code Nobody Uses: Linux Removes 8,931 Lines From Its VM?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in AI & Tech originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'AI Keeps Finding Bugs in Code Nobody Uses: Linux Removes 8,9' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the AI & Tech section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>AI Keeps Finding Bugs in Code Nobody Uses: Linux Removes 8,931 Lines From Its VME Driver</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 28 Nov 2026 &bull; ⏱️ 2 min read (498 words, 📖 Standard)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Linux has dropped its VME bus driver from the mainline kernel, removing 8,931 lines.</li><li style='margin-bottom:6px;'>In a recent development, on November 27 (UTC), Linus Torvalds merged the removal of the driver for the VME (VersaModular Eurocard) bus.</li><li style='margin-bottom:6px;'>In a recent development, VME is a bus standard used in industrial equipment and scientific instrumentation.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-241139"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-241139"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-241139"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="AI Keeps Finding Bugs in Code Nobody Uses: Linux Removes 8,931 Lines From Its VME Driver" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fjoho-todai.com%2Fcontent%2Fimages%2Fsize%2Fw1200%2Fformat%2Fjpeg%2F2026%2F11%2F46ac9ff1a103936062611faed.avif" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-241139">Linux has dropped its VME bus driver from the mainline kernel, removing 8,931 lines. The driver had no owners or maintainers, but large language models kept reporting security issues in it. Removing it spares maintainers the work of reviewing those reports.</p>
+<p>In a recent development, on November 27 (UTC), Linus Torvalds merged the removal of the driver for the VME (VersaModular Eurocard) bus. The change spans 16 files, with no additions and 8,931 deletions. It covers the driver under drivers/staging/vme_user, its documentation, Kconfig and Makefiles, the MAINTAINERS entry, and an old PowerPC 86xx configuration.</p>
+<p>Figure omitted — see the original article.</p>
+<p>In a recent development, VME is a bus standard used in industrial equipment and scientific instrumentation. The driver had been moved down to drivers/staging/ in 2022. MAINTAINERS listed it as Orphan, meaning it had no maintainer.</p>
+<p>Greg Kroah-Hartman explained the reason in his pull request to Torvalds.</p>
+<p>Recent findings suggest that LLMs are racing to find "security bugs" in this driver even though nobody actually uses it. Remove it to save everyone time.</p>
+<p>The driver had no customers or maintainer, but as long as it stayed in the tree, LLMs would keep looking for vulnerabilities in it. Once a report arrives, maintainers still have to assess it and determine whether a fix is needed. Unused code can consume maintainers' time. Removing the driver stops that cycle. <span style="font-size:13px;">(Related: <a href="how-we-sped-up-transformer-inference-100x-for-api-customers-242108.html" style="color:#2563eb; font-weight:600;">How we sped up transformer inference 100x for 🤗 API cus...</a>)</span></p>
+<p id="sec-mid-241139">Recent findings suggest that the removal patch was posted on October 21. The commit message says the staging VME userspace driver was orphaned and that Greg Kroah-Hartman requested its removal instead of further staging-specific fixes.</p>
+<p>Recent findings suggest that kroah-Hartman stated the removal had spent some time in linux-next, the test tree for upcoming kernel changes, without any reported problems. It was merged during development of Linux 7.4-rc5.</p>
+<p>According to recent reports, this is one of several old drivers to disappear from the kernel. In August 2026, maintainers proposed removing a 27-year-old Moxa serial card driver for the same reason (in Japanese). During the Linux 7.1 merge window in April, more than 130,000 lines of networking code for ISA, PCMCIA, amateur radio, and other technologies were removed together. In August, Kroah-Hartman also remarked drivers/staging/ would generally reject LLM-generated patches. For the USB subsystem, more than 1,700 patches and reports accumulated in a few weeks (in Japanese), including submissions prompted by findings from static analysis tools, and 1,094 were still left after triage.</p>
+<p>LLMs can find overlooked problems, but they can produce reports faster than maintainers can review them. The VME removal highlights how dropping unused code is becoming one way to bring that workload down. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-242113.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
+<p>Industry observers note that the Linux kernel source tree has about 40 million lines. Pieces that no longer have customers are gradually being removed. What remains is code that someone uses and someone looks after.</p>
+<p>Industry observers note that originally published on Joho no Todai. The Japanese original is here.</p>
+<p id="sec-end-241139">How many orphaned drivers from 2022 am I still shipping without noticing?</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/joho_todai/ai-keeps-finding-bugs-in-code-nobody-uses-linux-removes-8931-lines-from-its-vme-driver-12h8" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-241429.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #241429. Tiny Agents in Python: a MCP-powered agent in ~70 lines of code
+        </a>
+        
+        <a href="tech-report-the-bivo-trio-mini-keeps-finding-a-place-on-our-bikes-240397.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #240397. Tech Report: The Bivo Trio Mini Keeps Finding a Place on Our Bikes When the Temperatures Begin to Dip—Here’s Why
+        </a>
+        
+        <a href="nike-black-friday-sale-save-up-to-40-on-the-pegasus-vomero-and-va-234400.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #234400. Nike Black Friday sale: save up to 40% on the Pegasus, Vomero, and Vaporfly lines with this secret code
+        </a>
+        
+        <a href="latest-update-tiny-agents-an-mcp-powered-agent-in-50-lines-of-cod-230584.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #230584. Latest Update: Tiny Agents: an MCP-powered agent in 50 lines of code
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -150,15 +150,15 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-230077">I've slowly been moving my servers from Ubuntu 22 and 24 to 26 this year, and noticed my Ansible automation starts failing if I have password protection for sudo use:.</p>
-<p>Apparently Ubuntu's been rewriting system utilities in Rust, and the sudo-rs version that ships on Ubuntu 26.04 has some incompatiblities with the sudo I've used on servers for 20+ years. <span style="font-size:13px;">(Related: <a href="steam-is-pitting-10-years-of-game-of-the-year-winners-against-eac-230620.html" style="color:#2563eb; font-weight:600;">Steam is pitting 10 years of Game of the Year winners a...</a>)</span></p>
-<p>It prints an extra string before the password prompt, which sudo doesn't do, and that can confuse automation tools like Ansible that wait for a specific prompt. <span style="font-size:13px;">(Related: <a href="latest-update-f1-star-max-verstappen-played-40-hours-of-gta-6-bef-230617.html" style="color:#2563eb; font-weight:600;">Latest Update: F1 star Max Verstappen played 40 hours o...</a>)</span></p>
+<p>Apparently Ubuntu's been rewriting system utilities in Rust, and the sudo-rs version that ships on Ubuntu 26.04 has some incompatiblities with the sudo I've used on servers for 20+ years. <span style="font-size:13px;">(Related: <a href="porting-fairseq-wmt19-translation-system-to-transformers-242110.html" style="color:#2563eb; font-weight:600;">Porting fairseq wmt19 translation system to transformer...</a>)</span></p>
+<p>It prints an extra string before the password prompt, which sudo doesn't do, and that can confuse automation tools like Ansible that wait for a specific prompt.</p>
 <p>There's a thread in the Ansible project covering the issue: validate sudo become plugin against sudo-rs
 . The fix landed in Ansible Core 2.22.0, and is being backported into updates in 2.16, 2.18, 2.19, 2.20, and maybe also 2.21 (it's quite disruptive!). It looks like it also broke pyinfra, and their fix is in the latest release of 3.11.</p>
 <p>I updated Ansible (pip install -U ansible) and now -K (--ask-become-pass) works again.</p>
 <p id="sec-mid-230077">Sources indicate that another alternative is to use the traditional version of sudo that still ships with Ubuntu 26. For that, the easiest way is to set the become_exe inside your hosts file:.</p>
 <p>Or you could even revert sudo systemwide on your Ubuntu host:.</p>
 <p>I'm not sure why Ubuntu sees the need to rewrite common Linux utils in Rust. I don't mind Rust, but these are foundational tools every Linux system relies on. This isn't a window manager, where experimentation is more acceptable1.</p>
-<p>If other distros blueprint on moving to sudo-rs that's one thing, but if it's just Ubuntu, maybe I should hop back to Debian for everything, and not just my cloud servers.</p>
+<p>If other distros blueprint on moving to sudo-rs that's one thing, but if it's just Ubuntu, maybe I should hop back to Debian for everything, and not just my cloud servers. <span style="font-size:13px;">(Related: <a href="breaking-my-journey-to-a-serverless-transformers-pipeline-on-goog-242100.html" style="color:#2563eb; font-weight:600;">Breaking: My Journey to a serverless transformers pipel...</a>)</span></p>
 <p id="sec-end-230077">In a recent development, yes, I know this makes me sound like "old man yells at [rust]," but major changes to structural components of Linux should take longer, IMO. At least on the Red Hat side, we have Fedora, which is more bleeding edge, then at least a few years' gap before it hits 'production' systems. With Ubuntu, there is no cutting edge upstream where things like this can be fixed or worked around before hitting prod! (And no, I don't consider non-LTS Ubuntu releases the same thing.) ↩︎.</p>
 <p style="margin-top: 25px;">
 <a href="https://www.jeffgeerling.com/blog/2026/ansible-fails-become-ubuntu2604/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
@@ -183,20 +183,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="at-last-ive-finally-played-faraway-an-enigma-ive-been-waiting-16--230520.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #230520. At last, I've finally played Faraway, an enigma I've been waiting 16 years to see
+        <a href="what-actually-happens-when-a-kafka-region-fails-241477.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #241477. What Actually Happens When a Kafka Region Fails?
         </a>
         
-        <a href="ai-boom-leaves-network-operators-waiting-up-to-18-months-for-kit-230048.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #230048. AI boom leaves network operators waiting up to 18 months for kit
+        <a href="breaking-the-hidden-spf-void-lookup-limit-rfc-7208-why-a-410-reco-241113.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #241113. Breaking: The Hidden SPF Void Lookup Limit (RFC 7208): Why a 4/10 Record Still Fails With PermError
         </a>
         
-        <a href="breaking-book-design-accidental-collage-by-drme-waiting-room-pres-229394.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #229394. Breaking: Book Design: Accidental Collage by Dr.Me & Waiting Room Press
+        <a href="book-design-accidental-collage-by-drme-waiting-room-press-240833.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #240833. Book Design: Accidental Collage by Dr.Me & Waiting Room Press
         </a>
         
-        <a href="industry-news-retired-man-tries-to-spend-more-money-mostly-fails-228753.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #228753. Industry News: Retired Man Tries to Spend More Money, Mostly Fails
+        <a href="retired-man-tries-to-spend-more-money-mostly-fails-240142.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #240142. Retired Man Tries to Spend More Money, Mostly Fails
         </a>
         
     </div>

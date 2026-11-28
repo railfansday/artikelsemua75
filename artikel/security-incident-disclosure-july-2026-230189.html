@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-230189">Earlier this week, we detected and responded to an intrusion into part of our production infrastructure. This one was different from anything we had handled before in one notable way: it was driven, end to end, by an autonomous AI agent system - and we detected and dissected it largely with AI of our own.</p>
-<p>Industry observers note that we identified unauthorized access to a limited set of internal datasets and to several credentials used by our services. We are still completing our assessment of whether any partner or customer data was affected, and we will contact any affected parties directly as required. We have found no evidence of tampering with public, user-facing models, datasets, or Spaces, and our software supply chain (container images and published packages) was verified clean. <span style="font-size:13px;">(Related: <a href="industry-news-uber-eats-driver-saves-elderly-woman-after-hearing--230607.html" style="color:#2563eb; font-weight:600;">Industry News: Uber Eats driver saves elderly woman aft...</a>)</span></p>
-<p>The intrusion started where AI platforms are uniquely exposed: the data-processing pipeline. A malicious dataset abused two code-execution paths in our dataset processing (a remote-code dataset loader and a template-injection in a dataset configuration) to run code on a processing worker. From there, the actor escalated to node-level access, harvested cloud and cluster credentials, and moved laterally into several internal clusters over a weekend. <span style="font-size:13px;">(Related: <a href="find-orphan-pages-and-buried-content-build-an-internal-link-graph-230604.html" style="color:#2563eb; font-weight:600;">Find Orphan Pages and Buried Content: Build an Internal...</a>)</span></p>
+<p>Industry observers note that we identified unauthorized access to a limited set of internal datasets and to several credentials used by our services. We are still completing our assessment of whether any partner or customer data was affected, and we will contact any affected parties directly as required. We have found no evidence of tampering with public, user-facing models, datasets, or Spaces, and our software supply chain (container images and published packages) was verified clean. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-242113.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
+<p>The intrusion started where AI platforms are uniquely exposed: the data-processing pipeline. A malicious dataset abused two code-execution paths in our dataset processing (a remote-code dataset loader and a template-injection in a dataset configuration) to run code on a processing worker. From there, the actor escalated to node-level access, harvested cloud and cluster credentials, and moved laterally into several internal clusters over a weekend. <span style="font-size:13px;">(Related: <a href="breaking-my-journey-to-a-serverless-transformers-pipeline-on-goog-242100.html" style="color:#2563eb; font-weight:600;">Breaking: My Journey to a serverless transformers pipel...</a>)</span></p>
 <p>The campaign was run by an autonomous agent framework (appearing to be built on an agentic security-research harness - used LLM still not known) executing many thousands of individual actions across a swarm of short-lived sandboxes, with self-migrating command-and-control staged on public services. This matches the "agentic attacker" scenario the industry has been forecasting.</p>
 <p>Recent findings suggest that we are working with outside cybersecurity forensic specialists to investigate the concern and review our security policies and procedures. Finally, we have also reported this incident to law enforcement agencies.</p>
 <p>As a precaution, we recommend rotating any access tokens and reviewing recent activity on your account. If you believe you are affected, or want to report a security concern, contact us at security@huggingface.co.</p>
@@ -197,6 +197,10 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="1password-confirms-security-incident-heres-what-you-need-to-know-234603.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #234603. 1Password confirms security incident, here’s what you need to know
+        </a>
+        
         <a href="anatomy-of-a-frontier-lab-agent-intrusion-a-technical-timeline-of-230177.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #230177. Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident
         </a>
@@ -207,10 +211,6 @@
         
         <a href="sap-confirms-security-incident-after-suspicious-github-activity-229826.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #229826. SAP confirms security incident after suspicious GitHub activity
-        </a>
-        
-        <a href="latest-update-1password-confirms-security-incident-heres-what-you-223118.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #223118. Latest Update: 1Password confirms security incident, here’s what you need to know
         </a>
         
     </div>

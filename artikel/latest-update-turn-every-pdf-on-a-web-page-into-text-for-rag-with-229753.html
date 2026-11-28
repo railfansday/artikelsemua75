@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-229753">Say a site has a "Reports" page with 30 PDFs and you want their text in a vector store. The slow part is rarely the parsing. It is finding the links, downloading the files and not paying twice for the same file. Here is how I do it with an Apify Actor I built, PDF to Text Extractor.</p>
-<p>Create a free Apify account if you do not have one, open the Actor and put the page that links to the PDFs into Web pages to scan for PDF links. Leave sameDomainOnly on so you only get the site's own files. Set maxPdfs to 20 for a first look and pick an output format: per_page, document or markdown. <span style="font-size:13px;">(Related: <a href="man-calls-police-on-his-ex-for-taking-back-her-xbox-account-to-pl-230623.html" style="color:#2563eb; font-weight:600;">Man calls police on his ex for taking back her Xbox acc...</a>)</span></p>
-<p>The first dataset row has type: "inventory". found is every PDF link seen on the page, queued is how many this run takes, and links indicates the source page and link text of each. It is free. If found is 34 and queued is 20, you know a full run is about 34 PDFs before you pay for it. <span style="font-size:13px;">(Related: <a href="latest-update-f1-star-max-verstappen-played-40-hours-of-gta-6-bef-230617.html" style="color:#2563eb; font-weight:600;">Latest Update: F1 star Max Verstappen played 40 hours o...</a>)</span></p>
+<p>Create a free Apify account if you do not have one, open the Actor and put the page that links to the PDFs into Web pages to scan for PDF links. Leave sameDomainOnly on so you only get the site's own files. Set maxPdfs to 20 for a first look and pick an output format: per_page, document or markdown.</p>
+<p>The first dataset row has type: "inventory". found is every PDF link seen on the page, queued is how many this run takes, and links indicates the source page and link text of each. It is free. If found is 34 and queued is 20, you know a full run is about 34 PDFs before you pay for it.</p>
 <p id="sec-mid-229753">According to recent reports, each PDF is one type: "document" row with status, pageCount, wordCount, the text and metadata. Filter on status == "ok" before indexing. A PDF linked from several pages is extracted once; the copies come back as free duplicate rows.</p>
 <p>Recent findings suggest that pages with no text layer are listed in needsOcrPages. The Actor does not do OCR, and a scanned-only file is free, so send those to an OCR tool of your choice and keep the rest.</p>
 <p>No OCR, no table extraction, and multi-column layouts can interleave. PDFs behind a login are not found. robots.txt is honored by default.</p>
@@ -179,20 +179,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="the-hybrid-node-and-text-web-design-of-andrew-trousdale-229217.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #229217. The Hybrid Node-and-Text Web Design of Andrew Trousdale
+        <a href="industry-news-the-hybrid-node-and-text-web-design-of-andrew-trous-240677.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #240677. Industry News: The Hybrid Node-and-Text Web Design of Andrew Trousdale
         </a>
         
-        <a href="this-dividend-stock-could-turn-a-100000-investment-into-a-458-pay-222780.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #222780. This Dividend Stock Could Turn a $100,000 Investment Into a $458 Paycheck Every Month
+        <a href="knight-dragon-side-story-turns-the-text-based-jrpg-from-turn-base-235487.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #235487. Knight & Dragon Side Story turns the text-based JRPG from turn-based to real-time
         </a>
         
-        <a href="before-you-merge-an-ai-built-landing-page-a-15-minute-core-web-vi-218175.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #218175. Before You Merge an AI-Built Landing Page: A 15-Minute Core Web Vitals Review
+        <a href="2026-kindle-paperwhite-review-page-turn-buttons-are-back-for-a-pr-230654.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #230654. 2026 Kindle Paperwhite review: Page-turn buttons are back, for a price
         </a>
         
-        <a href="tech-report-logging-ai-prompts-and-responses-in-java-without-leak-230568.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #230568. Tech Report: Logging AI Prompts and Responses in Java Without Leaking Sensitive Data
+        <a href="how-to-generate-text-using-different-decoding-methods-for-languag-242115.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #242115. How to generate text: using different decoding methods for language generation with Transformers
         </a>
         
     </div>
