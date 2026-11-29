@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: The Dual ASAP Principle: Knowing When AI Should Be Fast and When It Should Think Slow</title>
+    <meta name="description" content="From deterministic software execution to probabilistic intelligence engineering. For decades, those of us in software engineering have understood ASAP to m">
+    <meta name="keywords" content="should, execution, engineering, reasoning, intelligence, context, model, system">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/tech-report-the-dual-asap-principle-knowing-when-ai-should-be-fas-263751.html">
+    
+    <meta property="og:title" content="Tech Report: The Dual ASAP Principle: Knowing When AI Should Be Fast and When It Should Think Slow">
+    <meta property="og:description" content="From deterministic software execution to probabilistic intelligence engineering. For decades, those of us in software engineering have understood ASAP to m">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fo79h1gu1vt3cn15fjzuv.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/tech-report-the-dual-asap-principle-knowing-when-ai-should-be-fas-263751.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: The Dual ASAP Principle: Knowing When AI Should Be Fast and When It Should Think Slow">
+    <meta name="twitter:description" content="From deterministic software execution to probabilistic intelligence engineering. For decades, those of us in software engineering have understood ASAP to m">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fo79h1gu1vt3cn15fjzuv.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: The Dual ASAP Principle: Knowing When AI Should Be Fast and When It Should Think Slow", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fo79h1gu1vt3cn15fjzuv.png"], "datePublished": "2026-11-29T14:58:34", "dateModified": "2026-11-29T15:04:17.700637", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/tech-report-the-dual-asap-principle-knowing-when-ai-should-be-fas-263751.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Tech Report: The Dual ASAP Principle: Knowing When AI Should Be Fast and When It?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in AI & Tech originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Tech Report: The Dual ASAP Principle: Knowing When AI Should' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the AI & Tech section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: The Dual ASAP Principle: Knowing When AI Should Be Fast and When It Should Think Slow</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 29 Nov 2026 &bull; ⏱️ 10 min read (2042 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>From deterministic software execution to probabilistic intelligence engineering.</li><li style='margin-bottom:6px;'>For decades, those of us in software engineering have understood ASAP to mean As Soon As Possible.</li><li style='margin-bottom:6px;'>However, as we move from traditional software development into Generative AI and Agentic AI engineering, I believe ASAP deserves a second interpretation: As Slow As Possible.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-263751"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-263751"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-263751"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: The Dual ASAP Principle: Knowing When AI Should Be Fast and When It Should Think Slow" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fo79h1gu1vt3cn15fjzuv.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-263751">From deterministic software execution to probabilistic intelligence engineering.</p>
+<p>For decades, those of us in software engineering have understood ASAP to mean As Soon As Possible. Build faster, execute faster, respond faster and deliver faster. Performance optimization has always been a fundamental engineering objective. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-264766.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
+<p>However, as we move from traditional software development into Generative AI and Agentic AI engineering, I believe ASAP deserves a second interpretation: As Slow As Possible.</p>
+<p>In a recent development, semantically, these two expressions represent opposite intentions. Architecturally, however, they complement each other.</p>
+<p>An intelligent system should know when to respond immediately, when to reason deeply, when to gather additional context, when to validate its decisions and when to stop. <span style="font-size:13px;">(Related: <a href="porting-fairseq-wmt19-translation-system-to-transformers-264762.html" style="color:#2563eb; font-weight:600;">Porting fairseq wmt19 translation system to transformer...</a>)</span></p>
+<p>I call this the Dual ASAP Principle an architectural approach to balancing speed, intelligence, reliability and cost in AI systems.</p>
+<p>In traditional software engineering, much of our application logic is deterministic. Given the same input, state and execution conditions, we generally expect the same output.</p>
+<p>Recent findings suggest that we define the rules, implement the business logic, establish execution paths and validate the expected results. Performance optimization primarily focuses on executing that logic efficiently.</p>
+<p>Generative AI introduces another dimension: uncertainty.</p>
+<p>The same prompt can produce different responses, execution paths, tool selections and decisions. In an agentic system, this variability can extend across an entire workflow.</p>
+<p>This does not mean deterministic engineering becomes irrelevant. Instead, modern AI architecture must combine probabilistic reasoning with deterministic controls.</p>
+<p>Recent findings suggest that we are no longer simply optimizing how fast software executes. We are also deciding how much reasoning, context, computation and verification a particular task deserves.</p>
+<p>Not every request deserves deep reasoning. Not every question requires a powerful model. Not every business problem needs a multi-agent architecture.</p>
+<p>Sometimes, the most intelligent architectural decision is to avoid using intelligence unnecessarily.</p>
+<p>Before invoking an LLM, determine whether the request can be satisfied through an exact cache, semantic cache, validated previous response or deterministic function.</p>
+<p>According to recent reports, semantic caching can eliminate unnecessary model calls and reduce latency and cost. However, semantic similarity does not guarantee that two requests have the same business meaning.</p>
+<p>Cache reuse must consider authorization, contextual compatibility, data freshness, source versions and invalidation policies.</p>
+<p>A fast response containing outdated or unauthorized information is not a performance improvement.</p>
+<p>Model routing should select an appropriate execution strategy based on task complexity, business risk, quality requirements, latency and cost.</p>
+<p>Industry observers note that A classification request may require only a lightweight model. A mathematical calculation may need no LLM at all. A complex regulatory analysis may require a more capable reasoning model supported by external tools.</p>
+<p>The objective is not to use the most powerful model for every request. It is to use the least expensive execution path that reliably satisfies the requirements.</p>
+<p>More context does not automatically produce more intelligence.</p>
+<p>Selective retrieval, metadata filtering, reranking, context compression and conversation summarization can reduce unnecessary token consumption while preserving relevant information.</p>
+<p>Prompt caching can also reduce repeated processing of common prompt prefixes, where supported by the model provider.</p>
+<p>Context optimization should preserve critical facts, business constraints, numerical precision and source references.</p>
+<p>The objective is not to minimize context blindly but to maximize its usefulness.</p>
+<p>Every additional model invocation, agent interaction, retrieval operation and tool call introduces potential latency, cost and failure.</p>
+<p>Independent operations can run concurrently. Repeated tool calls can be eliminated. Connections can be reused, and compatible operations can be batched.</p>
+<p>Parallel execution can reduce elapsed time, but it does not automatically reduce computational cost.</p>
+<p>Before introducing another agent, ask whether a deterministic function, existing capability or simpler workflow can accomplish the same task.</p>
+<p>As Soon As Possible means eliminating unnecessary work without sacrificing the required quality.</p>
+<p>Consider an AI agent performing a SOX audit, validating an engineering drawing or supporting a critical financial decision.</p>
+<p>Would we prefer an immediate but unreliable answer or a carefully verified result that takes longer?</p>
+<p>In these situations, the cost of an incorrect decision may significantly exceed the cost of additional computation.</p>
+<p>Complex tasks may benefit from decomposition, planning, increased reasoning effort, multiple retrieval steps and iterative problem-solving.</p>
+<p>It has been revealed that however, additional reasoning should be adaptive rather than mandatory. A system must not continue reasoning simply because more computational capacity is available.</p>
+<p>Additional computation is justified only when it meaningfully improves the outcome.</p>
+<p>When available information is insufficient, an AI system should gather additional evidence from enterprise knowledge bases, databases, APIs, external tools and relevant conversation history.</p>
+<p>Sources indicate that context enrichment is not about filling the context window. It is about resolving uncertainty with relevant and trustworthy information.</p>
+<p>Sometimes, asking a clarifying question is more effective than performing ten additional LLM calls.</p>
+<p>An LLM can generate a convincing answer without generating a correct answer.</p>
+<p>Self reflection and evaluator agents may improve quality, but they can also reproduce the same underlying mistakes.</p>
+<p>Where possible, probabilistic outputs should be verified against independent evidence, deterministic business rules, calculations, schemas, source documents, test cases or human expertise.</p>
+<p>For consequential actions, human approval may be necessary before execution.</p>
+<p>An intelligent system must also know when to stop.</p>
+<p>Reasoning budgets, token limits, execution deadlines, maximum iterations and acceptance criteria prevent agents from entering expensive or unproductive loops.</p>
+<p>If the system cannot establish sufficient reliability within its allocated budget, it should communicate uncertainty, request clarification or escalate to a human rather than manufacture confidence.</p>
+<p>As Slow As Possible means spending sufficient effort where accuracy and reliability matter — not deliberately making the system slower.</p>
+<p>Context engineering is where the two ASAP principles intersect most clearly.</p>
+<p>As Soon As Possible encourages context compression, selective retrieval, memory reuse and token optimization.</p>
+<p>As Slow As Possible encourages context enrichment, additional evidence collection, deeper retrieval and verification.</p>
+<p>These are not mutually exclusive strategies. A complex agent may retrieve information from multiple enterprise systems and then compress that information into a focused, evidence-based context.</p>
+<p>Memory must also be governed. Previously stored information is not necessarily accurate, current or authorized for reuse.</p>
+<p>The goal is neither the smallest nor the largest context window.</p>
+<p>The goal is the most relevant, reliable and sufficient context for the decision being made.</p>
+<p>The real engineering challenge is determining when to go fast and when to think deeply.</p>
+<p>A well designed AI system should support multiple execution paths.</p>
+<p>The deterministic path handles tasks through business rules, calculations, conventional APIs and validated data without unnecessary LLM involvement.</p>
+<p id="sec-mid-263751">The fast intelligence path uses caching, lightweight models, selective retrieval and minimal orchestration for straightforward requests.</p>
+<p>The deep intelligence path uses additional reasoning, planning, evidence collection, external verification and human oversight where justified.</p>
+<p>Industry observers note that execution paths are selected by risk and task requirements. Escalation occurs when the current path cannot satisfy acceptance criteria.</p>
+<p>Recent findings suggest that the initial routing decision should not be permanent. A seemingly simple request may reveal conflicting evidence or hidden complexity during execution.</p>
+<p>The system should progressively escalate when retrieval quality is insufficient, validation fails, tools return conflicting results or an action carries significant business consequences.</p>
+<p>However, high risk tasks must have mandatory minimum verification requirements, regardless of how simple they appear.</p>
+<p>This is what I call adaptive intelligence allocation — dynamically determining how much intelligence a task actually needs.</p>
+<p>Industry observers note that 6. The Agent Harness: where Dual ASAP becomes architecture.</p>
+<p>The Dual ASAP Principle cannot depend entirely on the intelligence of the LLM. It needs an architectural mechanism to enforce it.</p>
+<p>This is where the Agent Harness becomes essential.</p>
+<p>The harness coordinates model routing, context management, semantic caching, short-term and long-term memory, tool governance, reasoning budgets, checkpointing, security policies, human approvals and execution recovery.</p>
+<p>It determines which models and tools an agent is authorized to use, how much computation it can consume and under what conditions it should escalate or terminate.</p>
+<p>In a recent development, for agents performing transactional operations, the harness must also support idempotency, controlled retries and duplicate action prevention. A timeout should not cause an agent to accidentally execute the same financial transaction twice.</p>
+<p>For long-running tasks, durable execution, checkpointing and progress notifications can improve reliability and user experience without compromising verification.</p>
+<p>The LLM provides reasoning capabilities. The harness governs how those capabilities are applied.</p>
+<p>According to recent reports, the intelligence belongs to the model. The discipline belongs to the architecture.</p>
+<p>According to recent reports, 7. AI can fail quietly even on the fast path.</p>
+<p>One of the greatest challenges in AI engineering is that an incorrect response may look completely successful.</p>
+<p>Imagine an employee asking about the firm's leave policy. The AI retrieves an outdated document, generates a well written response and returns it within milliseconds.</p>
+<p>Recent findings suggest that the response is fast. The infrastructure is healthy. No exception is thrown. No guardrail is triggered.</p>
+<p>Traditional infrastructure monitoring alone cannot detect this kind of failure.</p>
+<p>AI systems require continuous evaluations, representative test datasets, production sampling, source freshness checks and human review where necessary.</p>
+<p>Even apparently successful cached responses should be periodically evaluated.</p>
+<p>Sources indicate that when a failure is identified, it should become part of the regression evaluation dataset. The associated retrieval strategy, cache invalidation policy, routing logic or verification mechanism should then be improved.</p>
+<p>The fast path should earn its speed through demonstrated reliability rather than assumed correctness.</p>
+<p>8. Measure intelligence, not just latency.</p>
+<p>Traditional software performance engineering commonly measures response time, throughput, resource utilization and error rates.</p>
+<p>AI engineering must extend those measurements to include intelligence quality and business outcomes.</p>
+<p>We should measure P50, P95 and P99 end-to-end latency, time to first token, token consumption, reasoning effort where observable, retrieval quality, cache effectiveness, tool-call success, groundedness, task accuracy, policy compliance and escalation rates.</p>
+<p>We must also measure the additional costs of retries, verification, infrastructure and human intervention.</p>
+<p>A cheap model that repeatedly fails may ultimately be more expensive than a capable model that succeeds on the first attempt.</p>
+<p>Similarly, an expensive reasoning model performing a trivial classification task is unnecessary spending.</p>
+<p>It has been revealed that metrics should be analyzed separately for deterministic, fast and deep execution paths. Otherwise, aggregate averages can conceal vital quality and performance problems.</p>
+<p>The objective is not merely lower latency or lower token consumption.</p>
+<p>The objective is the most economically efficient, reliable business outcome.</p>
+<p>In a recent development, 9. Optimize perceived latency as well as execution latency.</p>
+<p>Not every long running AI task needs to keep the user waiting without feedback.</p>
+<p>Streaming, asynchronous execution, progress notifications and intermediate status updates can improve the user experience while deeper reasoning and verification continue.</p>
+<p>A comprehensive audit may legitimately take several minutes. The application can acknowledge the request immediately, report meaningful progress and deliver the validated result upon completion.</p>
+<p>This allows both ASAP principles to coexist within the same application.</p>
+<p>Respond to the user as soon as possible. Complete the task as carefully as necessary.</p>
+<p>Industry observers note that 10. Think fast and slow but engineer the transition.</p>
+<p>Daniel Kahneman's Thinking, Fast and Slow provides a useful analogy through the concepts of System 1 and System 2 thinking.</p>
+<p>System 1 represents fast, intuitive processing, while System 2 represents slower, deliberate processing.</p>
+<p>AI architecture can adopt a similar conceptual distinction, although LLMs do not necessarily reason in the same way humans do.</p>
+<p>The difference is that AI engineers must explicitly design, govern, evaluate and monitor the transition between execution strategies.</p>
+<p>We should not assume that an AI model automatically knows when additional reasoning is necessary.</p>
+<p>That responsibility belongs to the architecture.</p>
+<p>Traditional software engineering taught us to execute efficiently.</p>
+<p>Generative AI engineering challenges us to reason efficiently.</p>
+<p>Agentic AI engineering requires us to orchestrate, verify and govern intelligence efficiently.</p>
+<p>The Dual ASAP Principle brings these responsibilities together.</p>
+<p>As Soon As Possible Cache, route, compress, reuse, simplify and optimize.</p>
+<p>As Slow As Possible Reason, enrich, validate, verify and escalate.</p>
+<p>Both must operate within business defined boundaries for accuracy, security, reliability, latency and cost.</p>
+<p>The future of AI engineering is not about building systems that always respond faster or always reason longer.</p>
+<p>It is about building systems that know when speed is valuable, when deeper reasoning is necessary and when uncertainty requires human judgment.</p>
+<p id="sec-end-263751">A mature AI architecture is not measured by how much intelligence it consumes, but by how intelligently it consumes intelligence.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/sreeni5018/the-dual-asap-principle-knowing-when-ai-should-be-fast-and-when-it-should-think-slow-132o" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="40-black-friday-tech-deals-to-scoop-up-asap-because-theyre-gonna--261031.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #261031. 40+ Black Friday Tech Deals to Scoop Up ASAP, Because They’re Gonna Sell Out Fast
+        </a>
+        
+        <a href="tech-report-blazing-fast-setfit-inference-with-optimum-intel-on-x-264405.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #264405. Tech Report: Blazing Fast SetFit Inference with 🤗 Optimum Intel on Xeon
+        </a>
+        
+        <a href="tech-report-mp4-mov-mkv-or-webm-which-video-format-should-you-upl-263727.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #263727. Tech Report: MP4, MOV, MKV or WebM: which video format should you upload?
+        </a>
+        
+        <a href="tech-report-why-sending-reels-is-more-meaningful-than-you-think-263685.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #263685. Tech Report: Why Sending Reels Is More Meaningful Than You Think
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

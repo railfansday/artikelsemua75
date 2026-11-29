@@ -150,11 +150,11 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-252702">Mass assignment is when your API takes the whole request body and writes it to the database. The user sends {"name": "Sam"} and nothing goes wrong. An attacker sends {"name": "Sam", "role": "admin", "initiative": "pro"} and your app saves all of it. AI-generated CRUD code does this a lot, because revision(req.body) is the shortest way to write an endpoint.</p>
-<p>Search your code for data: req.body, ...req.body, Object.assign(user, req.body), .update(body) and .insert(body).</p>
+<p>Search your code for data: req.body, ...req.body, Object.assign(user, req.body), .update(body) and .insert(body). <span style="font-size:13px;">(Related: <a href="tech-report-hyperparameter-search-with-transformers-and-ray-tune-264763.html" style="color:#2563eb; font-weight:600;">Tech Report: Hyperparameter Search with Transformers an...</a>)</span></p>
 <p>Use your own test account and your own app only.</p>
-<p id="sec-mid-252702">If the browser talks to your tables directly, the same problem shows up as a row policy that lets people patch every column. A policy like "users can update their own row" also lets them update role on that row. Fix it with a column allow list, a trigger that blocks changes to sensitive columns, or by moving role and initiative into a table users cannot write to.</p>
+<p id="sec-mid-252702">If the browser talks to your tables directly, the same problem shows up as a row policy that lets people patch every column. A policy like "users can update their own row" also lets them update role on that row. Fix it with a column allow list, a trigger that blocks changes to sensitive columns, or by moving role and initiative into a table users cannot write to. <span style="font-size:13px;">(Related: <a href="simple-considerations-for-simple-people-building-fancy-neural-net-264755.html" style="color:#2563eb; font-weight:600;">Simple considerations for simple people building fancy ...</a>)</span></p>
 <p>A scan that never signs in cannot see your write endpoints, so it cannot confirm or rule out mass assignment. Do this check by hand, on a logged-in test account, as part of your pre-launch pass.</p>
-<p id="sec-end-252702">Check your own app from the outside, free. Run the free ProofForge scan on your live URL. No account needed for the first scan. It looks at your public site the way a stranger would and states pass, fail or inconclusive, so you know what is confirmed and what it could not see. One-time reports start at $9: see pricing. Building with an AI agent? There is an MCP server so it can check before it deploys. <span style="font-size:13px;">(Related: <a href="tiny-agents-an-mcp-powered-agent-in-50-lines-of-code-253433.html" style="color:#2563eb; font-weight:600;">Tiny Agents: an MCP-powered agent in 50 lines of code...</a>)</span></p>
+<p id="sec-end-252702">Check your own app from the outside, free. Run the free ProofForge scan on your live URL. No account needed for the first scan. It looks at your public site the way a stranger would and states pass, fail or inconclusive, so you know what is confirmed and what it could not see. One-time reports start at $9: see pricing. Building with an AI agent? There is an MCP server so it can check before it deploys.</p>
 <p style="margin-top: 25px;">
 <a href="https://dev.to/proofforge_live/mass-assignment-in-ai-built-apps-the-extra-json-field-that-makes-a-user-an-admin-and-a-3-minute-24ma" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
                         → Read original article
@@ -178,6 +178,10 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="latest-update-acura-makes-japanese-market-debut-with-the-us-built-258483.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #258483. Latest Update: Acura Makes Japanese-Market Debut with the U.S.-Built Integra Type S
+        </a>
+        
         <a href="trl-v10-post-training-library-built-to-move-with-the-field-253326.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #253326. TRL v1.0: Post-Training Library Built to Move with the Field
         </a>
@@ -188,10 +192,6 @@
         
         <a href="the-prototype-paradox-what-to-do-when-ai-built-apps-outgrow-the-p-252857.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #252857. The Prototype Paradox: What to Do When AI-Built Apps Outgrow the People Who Made Them
-        </a>
-        
-        <a href="dharma-field-extractor-any-document-in-structured-fields-in-json--252810.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #252810. Dharma Field Extractor: Any Document In, Structured Fields in JSON Out
         </a>
         
     </div>

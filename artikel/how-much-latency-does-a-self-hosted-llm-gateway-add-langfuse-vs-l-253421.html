@@ -150,9 +150,9 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-253421">Stay up to date with AI tools, model releases, and developer workflows that matter.</p>
-<p>Industry observers note that weekly. Free. One click to leave. <span style="font-size:13px;">(Related: <a href="industry-news-welcome-gemma-googles-new-open-llm-253436.html" style="color:#2563eb; font-weight:600;">Industry News: Welcome Gemma - Google’s new open LLM...</a>)</span></p>
+<p>Industry observers note that weekly. Free. One click to leave.</p>
 <p>7 Day Free Trial. Cancel Anytime.</p>
-<p>In a recent development, A self-hosted LLM gateway sits between your app and the model provider, so every call pays for one extra hop. We measured that cost for three open-source gateways: the Langfuse AI Gateway, the LiteLLM proxy and AcruxCore. Each one ran on the same machine, in front of the same OpenAI model. LiteLLM added 61 to 67 ms to every non-streaming call. AcruxCore added 15 to 24 ms. Langfuse's number could not be told apart from zero. <span style="font-size:13px;">(Related: <a href="director-of-machine-learning-insights-253442.html" style="color:#2563eb; font-weight:600;">Director of Machine Learning Insights...</a>)</span></p>
+<p>In a recent development, A self-hosted LLM gateway sits between your app and the model provider, so every call pays for one extra hop. We measured that cost for three open-source gateways: the Langfuse AI Gateway, the LiteLLM proxy and AcruxCore. Each one ran on the same machine, in front of the same OpenAI model. LiteLLM added 61 to 67 ms to every non-streaming call. AcruxCore added 15 to 24 ms. Langfuse's number could not be told apart from zero. <span style="font-size:13px;">(Related: <a href="how-to-train-a-newly-introduced-language-model-from-scratch-using-264769.html" style="color:#2563eb; font-weight:600;">How to train a newly introduced language model from scr...</a>)</span></p>
 <p>The bigger lesson was about the measurement itself. Before we controlled for it, one OpenAI network address moved our results by more than any gateway did.</p>
 <p>According to recent reports, each number is the median time a gateway added to a direct OpenAI call, with its 95% interval in brackets. A gateway can log each call, and logging takes time, so we ran the test three times with three logging levels.</p>
 <p>The direct call took 781 to 831 ms at the median, so even LiteLLM's cost is under 9% of a short call. Read the tables this way:.</p>
@@ -162,7 +162,7 @@
 <p>Industry observers note that api.openai.com resolves to more than one address. From our network, DNS returned two Cloudflare addresses, and one was much farther away than the other. We measured both with a script that pins one address at a time:.</p>
 <p>On a connection that is already open, both addresses answer in the same time. On a new connection, the far address adds about 250 ms, because the TCP and TLS handshakes take that much longer.</p>
 <p>According to recent reports, A gateway keeps its connection to OpenAI open between calls. It pays the setup once and then stays on whichever address it reached first. A client that opens a new connection for each call pays the setup again on every call. How much it pays depends on which address DNS returns that time.</p>
-<p>Node's built-in fetch closes an idle connection after about 4 seconds. So a test client that calls OpenAI every few seconds reconnects on almost every call. In our first, uncontrolled run, the Langfuse gateway came out 43 ms faster than calling OpenAI directly. A gateway cannot be faster than the call it forwards. The direct client paid for new connections, and the gateway did not.</p>
+<p>Node's built-in fetch closes an idle connection after about 4 seconds. So a test client that calls OpenAI every few seconds reconnects on almost every call. In our first, uncontrolled run, the Langfuse gateway came out 43 ms faster than calling OpenAI directly. A gateway cannot be faster than the call it forwards. The direct client paid for new connections, and the gateway did not. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-264766.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
 <p>The fix has two parts. First, pin api.openai.com to one address on every path. In Docker, that is an extra_hosts entry on each gateway container:.</p>
 <p>Second, let the direct client keep its connection open, as a gateway does. With undici, the HTTP client behind Node's fetch, that is a custom Agent:.</p>
 <p id="sec-mid-253421">It has been revealed that we then listed each container's open connections to confirm that every path used the same address. The edge-check script is in the repository linked at the end, and it takes about a minute to run from your own network.</p>
@@ -205,20 +205,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="what-breaks-when-a-self-hosted-llm-gateway-hits-1000-concurrent-s-241463.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #241463. What Breaks When a Self-Hosted LLM Gateway Hits 1,000 Concurrent Streams
+        <a href="what-breaks-when-a-self-hosted-llm-gateway-hits-1000-concurrent-s-264114.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #264114. What Breaks When a Self-Hosted LLM Gateway Hits 1,000 Concurrent Streams
         </a>
         
-        <a href="how-much-memory-does-your-agent-actually-need-253056.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #253056. How Much Memory Does Your Agent Actually Need?
+        <a href="self-hosted-langsmith-alternatives-4-tools-tested-on-one-typescri-264323.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #264323. Self-Hosted LangSmith Alternatives: 4 Tools Tested on One TypeScript Agent
         </a>
         
-        <a href="qwen-incidents-show-self-hosted-ai-models-need-stronger-steering-252832.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #252832. Qwen Incidents Show Self-Hosted AI Models Need Stronger Steering
+        <a href="how-much-does-a-home-security-system-cost-equipment-installation--262922.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #262922. How Much Does a Home Security System Cost? Equipment, Installation, and Monitoring
         </a>
         
-        <a href="tech-report-how-much-does-a-million-dollar-life-insurance-policy--251530.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #251530. Tech Report: How Much Does A Million Dollar Life Insurance Policy Cost?
+        <a href="how-much-does-a-million-dollar-life-insurance-policy-cost-262862.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #262862. How Much Does A Million Dollar Life Insurance Policy Cost?
         </a>
         
     </div>

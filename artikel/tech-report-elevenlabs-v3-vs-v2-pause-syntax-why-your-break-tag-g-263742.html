@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: ElevenLabs v3 vs v2 pause syntax: why your break tag gets read out loud</title>
+    <meta name="description" content="Short version: ElevenLabs v3 and v4 do not process SSML. A pasted into them is ignored, or read out loud — that is the &quot;my pause is broken&quot; report I kept r">
+    <meta name="keywords" content="pause, model, characters, credits, tags, script, elevenlabs, audio">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/tech-report-elevenlabs-v3-vs-v2-pause-syntax-why-your-break-tag-g-263742.html">
+    
+    <meta property="og:title" content="Tech Report: ElevenLabs v3 vs v2 pause syntax: why your break tag gets read out loud">
+    <meta property="og:description" content="Short version: ElevenLabs v3 and v4 do not process SSML. A pasted into them is ignored, or read out loud — that is the &quot;my pause is broken&quot; report I kept r">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fujpu358oud23catlrit3.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/tech-report-elevenlabs-v3-vs-v2-pause-syntax-why-your-break-tag-g-263742.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: ElevenLabs v3 vs v2 pause syntax: why your break tag gets read out loud">
+    <meta name="twitter:description" content="Short version: ElevenLabs v3 and v4 do not process SSML. A pasted into them is ignored, or read out loud — that is the &quot;my pause is broken&quot; report I kept r">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fujpu358oud23catlrit3.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: ElevenLabs v3 vs v2 pause syntax: why your break tag gets read out loud", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fujpu358oud23catlrit3.png"], "datePublished": "2026-11-29T14:59:38", "dateModified": "2026-11-29T15:04:17.440744", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/tech-report-elevenlabs-v3-vs-v2-pause-syntax-why-your-break-tag-g-263742.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Tech Report: ElevenLabs v3 vs v2 pause syntax: why your break tag gets read out ?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Tech Report: ElevenLabs v3 vs v2 pause syntax: why your brea' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: ElevenLabs v3 vs v2 pause syntax: why your break tag gets read out loud</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 29 Nov 2026 &bull; ⏱️ 3 min read (636 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Short version: ElevenLabs v3 and v4 do not process SSML.</li><li style='margin-bottom:6px;'>I built a small tool for the check-before-you-generate step.</li><li style='margin-bottom:6px;'>It has been revealed that two rules cover nearly all of it: if the model name starts with "Eleven", use bracketed audio tags; if it is a v2-family model, use SSML break tags.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-263742"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-263742"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-263742"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: ElevenLabs v3 vs v2 pause syntax: why your break tag gets read out loud" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fujpu358oud23catlrit3.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-263742">Short version: ElevenLabs v3 and v4 do not process SSML. A  pasted into them is ignored, or read out loud — that is the "my pause is broken" report I kept running into. The v2-family models do support it, up to three seconds. And the pause is only half the problem: the other half is the words the model mispronounces, and the credits every retake quietly spends.</p>
+<p>I built a small tool for the check-before-you-generate step. This post is the pause syntax notes, the credit math, and how the tool is put together (it is a static page, no server). <span style="font-size:13px;">(Related: <a href="how-to-generate-text-using-different-decoding-methods-for-languag-264768.html" style="color:#2563eb; font-weight:600;">How to generate text: using different decoding methods ...</a>)</span></p>
+<p>It has been revealed that two rules cover nearly all of it: if the model name starts with "Eleven", use bracketed audio tags; if it is a v2-family model, use SSML break tags. When you are unsure, punctuation — a period, a dash, an ellipsis — works on every model, just less precisely. <span style="font-size:13px;">(Related: <a href="how-to-train-a-newly-introduced-language-model-from-scratch-using-264769.html" style="color:#2563eb; font-weight:600;">How to train a newly introduced language model from scr...</a>)</span></p>
+<p>That is the whole reason the tag ends up in your audio: v3 and v4 interpret the text rather than execute markup, so an unknown  string is just characters in the script, and characters are what get spoken.</p>
+<p>Recent findings suggest that A fourth that is not a tag at all: the ellipsis. It adds hesitation and a slightly nervous tone whether you wanted it or not, so use it for doubt, not as a general-purpose gap.</p>
+<p>The pause failure is visible because it is in the text. The failure that costs money is quieter. Given the sentence.</p>
+<p>Save $6/mo with the OpenAI API on iOS.</p>
+<p id="sec-mid-263742">you get at least three different readings depending on the model: "six dollars a month", "six slash mo", "six dollars per em oh". Same story with acronyms (API, SSML, ROI), camel-case brands (OpenAI, TikTok, GitHub), and any sentence past about 25 words, which the model rushes instead of emphasising.</p>
+<p>ElevenLabs bills Text to Speech at roughly one credit per character on the web app — spaces, punctuation and pause tags included; Flash and Turbo bill 0.5 per character through the API. A 60-second short is about 150 words, about 870 characters, so 870 credits. That sounds cheap until you count retakes: generate a 1,500-character script four times while adjusting emphasis and you spent 6,000 credits on one minute of audio.</p>
+<p>Recent findings suggest that at an 8-minute video a week (~6,960 characters), you need roughly 28,000 credits a month before retakes. Starter is 30,000 for $6 — two regenerations and it is gone. The honest comparison is characters including retakes, not finished minutes. Fixing the four problems above in the draft costs nothing, which is the whole argument for checking the script before you press generate.</p>
+<p>VoiceReady is a static page: HTML, CSS and one engine.js. No server, no account, no analytics, no third-party scripts — the script never leaves the browser tab.</p>
+<p>According to recent reports, paste a script and it returns six risk counters (numbers, acronyms, brand names, long sentences, punctuation, symbols), an concern list with the spoken form to use instead, and a corrected copy. Then it writes pause markers in the syntax of the model you pick — audio tags for v3/v4, break tags for the v2 family — and prints runtime, characters, credits and the cheapest blueprint that covers your publishing schedule. Exports: beat sheet (Markdown/CSV), caption cards at 2×18 characters, and a pronunciation list (CSV/PLS).</p>
+<p>It has been revealed that the engine is pure functions with no DOM, so the same file runs in Node, and there is a 76-assertion test page for it. Plan prices sit in one array next to a "price checked" date, because price tables age faster than code.</p>
+<p>Two companion pages do one job each:.</p>
+<p id="sec-end-263742">The site carries an ElevenLabs affiliate link; the checks, the calculator and the exports work without it.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/jwrkh0943ctrl/elevenlabs-v3-vs-v2-pause-syntax-why-your-break-tag-gets-read-out-loud-2h12" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-mits-tiny-flying-robot-gets-450-faster-with-ai-264192.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #264192. Tech Report: MIT’s tiny flying robot gets 450% faster with AI
+        </a>
+        
+        <a href="tech-report-chromecast-with-google-tv-gets-first-update-of-2026-u-264047.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #264047. Tech Report: Chromecast with Google TV gets first update of 2026 [U: Wide rollout]
+        </a>
+        
+        <a href="microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-i-263870.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #263870. Microsoft: Hackers in China, N Korea using ARTEX AI tool to break into global tech systems
+        </a>
+        
+        <a href="tech-report-hunters-who-always-tag-giant-bucks-have-one-thing-in--262507.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #262507. Tech Report: Hunters Who Always Tag Giant Bucks Have One Thing in Common — and I Don’t Have It
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
