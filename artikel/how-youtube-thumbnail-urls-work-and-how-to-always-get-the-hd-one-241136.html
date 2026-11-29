@@ -153,12 +153,12 @@
 <p>There's one gotcha, though, and most snippets online get it wrong.</p>
 <p>Every YouTube video has an 11-character ID. In https://www.youtube.com/watch?v=dQw4w9WgXcQ, it's dQw4w9WgXcQ. The thumbnails are served from i.ytimg.com:.</p>
 <p>WebP versions also exist at https://i.ytimg.com/vi_webp//.webp.</p>
-<p>It has been revealed that people paste every kind of link: watch?v=, youtu.be/, /shorts/, /embed/, /live/. One regex covers them all:. <span style="font-size:13px;">(Related: <a href="simple-considerations-for-simple-people-building-fancy-neural-net-242103.html" style="color:#2563eb; font-weight:600;">Simple considerations for simple people building fancy ...</a>)</span></p>
+<p>It has been revealed that people paste every kind of link: watch?v=, youtu.be/, /shorts/, /embed/, /live/. One regex covers them all:.</p>
 <p>This is where most tutorials stop, and it's why people end up with a blurry grey box on their site.</p>
-<p>In a recent development, maxresdefault only exists if the video was uploaded in HD. When it's missing, YouTube doesn't give you a nice JSON error. It still serves an image: a small 120 × 90 grey placeholder. In the browser,  won't fire for it, so a naive "try the biggest, fall back on error" approach silently highlights the placeholder.</p>
+<p>In a recent development, maxresdefault only exists if the video was uploaded in HD. When it's missing, YouTube doesn't give you a nice JSON error. It still serves an image: a small 120 × 90 grey placeholder. In the browser,  won't fire for it, so a naive "try the biggest, fall back on error" approach silently highlights the placeholder. <span style="font-size:13px;">(Related: <a href="ai-for-game-development-creating-a-farming-game-in-5-days-part-1-253438.html" style="color:#2563eb; font-weight:600;">AI for Game Development: Creating a Farming Game in 5 D...</a>)</span></p>
 <p id="sec-mid-241136">The fix is to check the real size of the image you got back:.</p>
 <p>Now you always get the largest thumbnail that actually exists.</p>
-<p>It has been revealed that shorts use the same ID and the same URLs, but the images are still 16:9 with the vertical frame in the middle. If you want the original 9:16 look, crop the centre of maxresdefault (or hqdefault) to a 9:16 box. <span style="font-size:13px;">(Related: <a href="fine-tuning-clip-with-remote-sensing-satellite-images-and-caption-242083.html" style="color:#2563eb; font-weight:600;">Fine tuning CLIP with Remote Sensing (Satellite) images...</a>)</span></p>
+<p>It has been revealed that shorts use the same ID and the same URLs, but the images are still 16:9 with the vertical frame in the middle. If you want the original 9:16 look, crop the centre of maxresdefault (or hqdefault) to a 9:16 box. <span style="font-size:13px;">(Related: <a href="breaking-unlock-the-power-of-images-with-ai-sheets-253423.html" style="color:#2563eb; font-weight:600;">Breaking: Unlock the power of images with AI Sheets...</a>)</span></p>
 <p>Vimeo has no URL pattern, but its public oEmbed endpoint returns the thumbnail with no API key:.</p>
 <p>I put all of this (YouTube, Shorts and Vimeo, browser and Node) into a tiny MIT-licensed file with no dependencies: video-thumbnail-urls on GitHub.</p>
 <p>If you just need the image and don't want to write any code, I also built a free web version: Thumbnail Downloader. Paste a link and it indicates every size that really exists, ready to download. And if you're designing thumbnails rather than grabbing them, here's a thumbnail size cheat sheet for YouTube, Shorts, Vimeo and more.</p>
@@ -187,20 +187,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="how-to-get-a-youtube-api-key-and-use-the-data-api-2026-241813.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #241813. How to Get a YouTube API Key and Use the Data API (2026)
+        <a href="black-friday-might-be-your-one-chance-to-get-a-portable-ssd-at-a--252045.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #252045. Black Friday might be your one chance to get a portable SSD at a price you can almost afford
         </a>
         
-        <a href="southwest-airlines-is-offering-55-days-of-buy-one-get-one-flights-241354.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #241354. Southwest Airlines is offering 55 days of buy-one-get-one flights. Here’s how to get them
+        <a href="breaking-biological-age-tests-should-you-get-one-251836.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #251836. Breaking: Biological age tests: Should you get one?
         </a>
         
-        <a href="black-friday-might-be-your-one-chance-to-get-a-portable-ssd-at-a--240594.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #240594. Black Friday might be your one chance to get a portable SSD at a price you can almost afford
+        <a href="hunters-who-always-tag-giant-bucks-have-one-thing-in-common-and-i-251167.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #251167. Hunters Who Always Tag Giant Bucks Have One Thing in Common — and I Don’t Have It
         </a>
         
-        <a href="biological-age-tests-should-you-get-one-240395.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #240395. Biological age tests: Should you get one?
+        <a href="the-us-navy-needs-a-newly-introduced-battlecruiser-will-it-get-on-250643.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #250643. The U.S. Navy Needs a Newly introduced Battlecruiser. Will It Get One?
         </a>
         
     </div>

@@ -152,9 +152,9 @@
 <p id="sec-start-241126">Originally published on anton.qa.</p>
 <p>According to recent reports, two readers on DEV added a good point to the -exclusive- lock article. Playwright 1.63 added test locks. Version 1.65 added the built-in -exclusive- lock. It makes one test run alone, such as a server restart. But a lock only sees its own Playwright run. What happens when a suite is split into shards?</p>
 <p>It has been revealed that their advice was to give each shard its own server and port. One reader also suggested keeping each shard's test data under its own name prefix.</p>
-<p>The results below come from real runs on Playwright 1.65.1. You'll see the failure, two fixes, and one small trap in the config.</p>
-<p>Industry observers note that sharding splits one test suite into parts, called shards. You pick a part with a flag like --shard=1/2. CI is the system that runs your tests on each push. There, each shard is usually its own job. <span style="font-size:13px;">(Related: <a href="porting-fairseq-wmt19-translation-system-to-transformers-242110.html" style="color:#2563eb; font-weight:600;">Porting fairseq wmt19 translation system to transformer...</a>)</span></p>
-<p>Sources indicate that the test-locks docs say locks work across files, worker processes and projects. Shards aren't on that list. Each shard is a separate run, and it only knows its own tests. <span style="font-size:13px;">(Related: <a href="stop-treating-agents-as-one-off-projects-and-start-running-them-a-242117.html" style="color:#2563eb; font-weight:600;">Stop treating agents as one-off projects and start runn...</a>)</span></p>
+<p>The results below come from real runs on Playwright 1.65.1. You'll see the failure, two fixes, and one small trap in the config. <span style="font-size:13px;">(Related: <a href="granite-40-nano-just-how-small-can-you-go-253412.html" style="color:#2563eb; font-weight:600;">Granite 4.0 Nano: Just how small can you go?...</a>)</span></p>
+<p>Industry observers note that sharding splits one test suite into parts, called shards. You pick a part with a flag like --shard=1/2. CI is the system that runs your tests on each push. There, each shard is usually its own job. <span style="font-size:13px;">(Related: <a href="industry-news-welcome-gemma-googles-new-open-llm-253436.html" style="color:#2563eb; font-weight:600;">Industry News: Welcome Gemma - Google’s new open LLM...</a>)</span></p>
+<p>Sources indicate that the test-locks docs say locks work across files, worker processes and projects. Shards aren't on that list. Each shard is a separate run, and it only knows its own tests.</p>
 <p>In a recent development, the demo reuses the notes server from the last article. Its data lives in memory, so a restart wipes it. For 1.5 seconds after a restart, it answers 503. That status means "busy, try again later.".</p>
 <p>According to recent reports, one thing changed. The server now takes its port as an argument. A port is the number a server listens on.</p>
 <p>Save it as server.mjs. The tests are the same seven as last time. Six tests save a note, wait one second, then read it back. The seventh restarts the server and waits until it answers again.</p>
@@ -223,20 +223,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="stop-building-ai-into-your-product-let-your-customers-bring-their-236630.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #236630. Stop Building AI Into Your Product. Let Your Customers Bring Their Own.
+        <a href="give-your-coding-agents-a-memory-you-own-253008.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #253008. Give Your Coding Agents a Memory You Own
         </a>
         
-        <a href="breaking-total-war-warhammer-40000-breaks-the-game-into-star-syst-235327.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #235327. Breaking: Total War: Warhammer 40,000 breaks the game into star system mini-campaigns, each with their own stories and objectives
+        <a href="stop-building-ai-into-your-product-let-your-customers-bring-their-248113.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #248113. Stop Building AI Into Your Product. Let Your Customers Bring Their Own.
         </a>
         
-        <a href="breaking-give-your-coding-agents-a-memory-you-own-230082.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #230082. Breaking: Give Your Coding Agents a Memory You Own
+        <a href="total-war-warhammer-40000-breaks-the-game-into-star-system-mini-c-246745.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #246745. Total War: Warhammer 40,000 breaks the game into star system mini-campaigns, each with their own stories and objectives
         </a>
         
-        <a href="stop-treating-agents-as-one-off-projects-and-start-running-them-a-242117.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #242117. Stop treating agents as one-off projects and start running them as a continuous discipline
+        <a href="best-ecommerce-platforms-for-developers-six-options-and-the-layer-253402.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #253402. Best Ecommerce Platforms for Developers: Six Options and the Layers Each Leaves You
         </a>
         
     </div>

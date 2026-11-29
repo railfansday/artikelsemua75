@@ -150,16 +150,16 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-241139">Linux has dropped its VME bus driver from the mainline kernel, removing 8,931 lines. The driver had no owners or maintainers, but large language models kept reporting security issues in it. Removing it spares maintainers the work of reviewing those reports.</p>
-<p>In a recent development, on November 27 (UTC), Linus Torvalds merged the removal of the driver for the VME (VersaModular Eurocard) bus. The change spans 16 files, with no additions and 8,931 deletions. It covers the driver under drivers/staging/vme_user, its documentation, Kconfig and Makefiles, the MAINTAINERS entry, and an old PowerPC 86xx configuration.</p>
+<p>In a recent development, on November 27 (UTC), Linus Torvalds merged the removal of the driver for the VME (VersaModular Eurocard) bus. The change spans 16 files, with no additions and 8,931 deletions. It covers the driver under drivers/staging/vme_user, its documentation, Kconfig and Makefiles, the MAINTAINERS entry, and an old PowerPC 86xx configuration. <span style="font-size:13px;">(Related: <a href="ai-for-game-development-creating-a-farming-game-in-5-days-part-1-253438.html" style="color:#2563eb; font-weight:600;">AI for Game Development: Creating a Farming Game in 5 D...</a>)</span></p>
 <p>Figure omitted — see the original article.</p>
-<p>In a recent development, VME is a bus standard used in industrial equipment and scientific instrumentation. The driver had been moved down to drivers/staging/ in 2022. MAINTAINERS listed it as Orphan, meaning it had no maintainer.</p>
+<p>In a recent development, VME is a bus standard used in industrial equipment and scientific instrumentation. The driver had been moved down to drivers/staging/ in 2022. MAINTAINERS listed it as Orphan, meaning it had no maintainer. <span style="font-size:13px;">(Related: <a href="3d-asset-generation-ai-for-game-development-3-253437.html" style="color:#2563eb; font-weight:600;">3D Asset Generation: AI for Game Development #3...</a>)</span></p>
 <p>Greg Kroah-Hartman explained the reason in his pull request to Torvalds.</p>
 <p>Recent findings suggest that LLMs are racing to find "security bugs" in this driver even though nobody actually uses it. Remove it to save everyone time.</p>
-<p>The driver had no customers or maintainer, but as long as it stayed in the tree, LLMs would keep looking for vulnerabilities in it. Once a report arrives, maintainers still have to assess it and determine whether a fix is needed. Unused code can consume maintainers' time. Removing the driver stops that cycle. <span style="font-size:13px;">(Related: <a href="how-we-sped-up-transformer-inference-100x-for-api-customers-242108.html" style="color:#2563eb; font-weight:600;">How we sped up transformer inference 100x for 🤗 API cus...</a>)</span></p>
+<p>The driver had no customers or maintainer, but as long as it stayed in the tree, LLMs would keep looking for vulnerabilities in it. Once a report arrives, maintainers still have to assess it and determine whether a fix is needed. Unused code can consume maintainers' time. Removing the driver stops that cycle.</p>
 <p id="sec-mid-241139">Recent findings suggest that the removal patch was posted on October 21. The commit message says the staging VME userspace driver was orphaned and that Greg Kroah-Hartman requested its removal instead of further staging-specific fixes.</p>
 <p>Recent findings suggest that kroah-Hartman stated the removal had spent some time in linux-next, the test tree for upcoming kernel changes, without any reported problems. It was merged during development of Linux 7.4-rc5.</p>
 <p>According to recent reports, this is one of several old drivers to disappear from the kernel. In August 2026, maintainers proposed removing a 27-year-old Moxa serial card driver for the same reason (in Japanese). During the Linux 7.1 merge window in April, more than 130,000 lines of networking code for ISA, PCMCIA, amateur radio, and other technologies were removed together. In August, Kroah-Hartman also remarked drivers/staging/ would generally reject LLM-generated patches. For the USB subsystem, more than 1,700 patches and reports accumulated in a few weeks (in Japanese), including submissions prompted by findings from static analysis tools, and 1,094 were still left after triage.</p>
-<p>LLMs can find overlooked problems, but they can produce reports faster than maintainers can review them. The VME removal highlights how dropping unused code is becoming one way to bring that workload down. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-242113.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
+<p>LLMs can find overlooked problems, but they can produce reports faster than maintainers can review them. The VME removal highlights how dropping unused code is becoming one way to bring that workload down.</p>
 <p>Industry observers note that the Linux kernel source tree has about 40 million lines. Pieces that no longer have customers are gradually being removed. What remains is code that someone uses and someone looks after.</p>
 <p>Industry observers note that originally published on Joho no Todai. The Japanese original is here.</p>
 <p id="sec-end-241139">How many orphaned drivers from 2022 am I still shipping without noticing?</p>
@@ -186,20 +186,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="tiny-agents-an-mcp-powered-agent-in-50-lines-of-code-253433.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #253433. Tiny Agents: an MCP-powered agent in 50 lines of code
+        </a>
+        
+        <a href="breaking-the-bivo-trio-mini-keeps-finding-a-place-on-our-bikes-wh-251834.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #251834. Breaking: The Bivo Trio Mini Keeps Finding a Place on Our Bikes When the Temperatures Begin to Dip—Here’s Why
+        </a>
+        
+        <a href="nike-black-friday-sale-save-up-to-40-on-the-pegasus-vomero-and-va-245935.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #245935. Nike Black Friday sale: save up to 40% on the Pegasus, Vomero, and Vaporfly lines with this secret code
+        </a>
+        
         <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-241429.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #241429. Tiny Agents in Python: a MCP-powered agent in ~70 lines of code
-        </a>
-        
-        <a href="tech-report-the-bivo-trio-mini-keeps-finding-a-place-on-our-bikes-240397.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #240397. Tech Report: The Bivo Trio Mini Keeps Finding a Place on Our Bikes When the Temperatures Begin to Dip—Here’s Why
-        </a>
-        
-        <a href="nike-black-friday-sale-save-up-to-40-on-the-pegasus-vomero-and-va-234400.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #234400. Nike Black Friday sale: save up to 40% on the Pegasus, Vomero, and Vaporfly lines with this secret code
-        </a>
-        
-        <a href="latest-update-tiny-agents-an-mcp-powered-agent-in-50-lines-of-cod-230584.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #230584. Latest Update: Tiny Agents: an MCP-powered agent in 50 lines of code
         </a>
         
     </div>
