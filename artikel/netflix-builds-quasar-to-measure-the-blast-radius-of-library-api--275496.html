@@ -167,10 +167,10 @@ Netflix Builds Quasar to Measure the Blast Radius of Library API Changes.</p>
 									
 									2
 									min read.</p>
-<p>Netflix has developed Quasar, an internal tool that identifies which repositories use specific library API symbols, helping engineering teams assess the downstream impact of proposed changes before releasing them. The tool combines semantic code indexing with API comparisons to identify affected consumers, dependency versions, and relevant call sites across repositories. <span style="font-size:13px;">(Related: <a href="find-orphan-pages-and-buried-content-build-an-internal-link-graph-276044.html" style="color:#2563eb; font-weight:600;">Find Orphan Pages and Buried Content: Build an Internal...</a>)</span></p>
-<p>It has been revealed that the challenge extends beyond identifying whether an API change is incompatible. Compatibility tools can flag a removed method or changed signature, but they do not necessarily identify which applications call it. Dependency graphs show declared relationships rather than actual usage, while text searches can miss references involving inheritance, overloads, and generated code. Building every downstream consumer to validate a change can also be expensive. <span style="font-size:13px;">(Related: <a href="securing-fastapi-applications-jwt-authentication-and-rate-limitin-276038.html" style="color:#2563eb; font-weight:600;">Securing FastAPI Applications: JWT Authentication and R...</a>)</span></p>
+<p>Netflix has developed Quasar, an internal tool that identifies which repositories use specific library API symbols, helping engineering teams assess the downstream impact of proposed changes before releasing them. The tool combines semantic code indexing with API comparisons to identify affected consumers, dependency versions, and relevant call sites across repositories.</p>
+<p>It has been revealed that the challenge extends beyond identifying whether an API change is incompatible. Compatibility tools can flag a removed method or changed signature, but they do not necessarily identify which applications call it. Dependency graphs show declared relationships rather than actual usage, while text searches can miss references involving inheritance, overloads, and generated code. Building every downstream consumer to validate a change can also be expensive. <span style="font-size:13px;">(Related: <a href="how-to-start-a-side-business-while-working-full-time-287530.html" style="color:#2563eb; font-weight:600;">How to Start a Side Business While Working Full-Time...</a>)</span></p>
 <p>Quasar architecture diagram showing the indexing and query workflow (Source: Netflix Blog Post).</p>
-<p>Quasar indexes symbol definitions and references using the SCIP Code Intelligence Protocol, an open format for representing code relationships. Language-specific indexers submit data during CI builds, which Quasar stores in Amazon S3 as Parquet files and queries through Amazon Athena.</p>
+<p>Quasar indexes symbol definitions and references using the SCIP Code Intelligence Protocol, an open format for representing code relationships. Language-specific indexers submit data during CI builds, which Quasar stores in Amazon S3 as Parquet files and queries through Amazon Athena. <span style="font-size:13px;">(Related: <a href="introducing-the-latest-microsoft-iq-putting-your-organizations-in-287521.html" style="color:#2563eb; font-weight:600;">Introducing the latest Microsoft IQ: Putting your organ...</a>)</span></p>
 <p>During pull request analysis, Quasar compares API definitions between commits and identifies added, removed, or modified symbols. It then queries indexed references to locate affected repositories, dependency versions, and source locations. A Netflix example shows a deprecated method removal affecting 137 repositories across three library versions.</p>
 <p>Example Quasar impact report showing affected repositories and dependency versions (Source: Netflix Blog Post).</p>
 <p id="sec-mid-275496">However, an absence of indexed references does not prove that an API is unused. Reflection, dynamic loading, stale indexes, and incomplete coverage can prevent Quasar from observing every consumer.</p>
@@ -205,20 +205,20 @@ Netflix Builds Quasar to Measure the Blast Radius of Library API Changes.</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="introducing-anylanguagemodel-one-api-for-local-and-remote-llms-on-275962.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #275962. Introducing AnyLanguageModel: One API for Local and Remote LLMs on Apple Platforms
+        <a href="industry-news-how-we-sped-up-transformer-inference-100x-for-api-c-287511.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #287511. Industry News: How we sped up transformer inference 100x for 🤗 API customers
         </a>
         
-        <a href="industry-news-trl-v10-post-training-library-built-to-move-with-th-275876.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #275876. Industry News: TRL v1.0: Post-Training Library Built to Move with the Field
+        <a href="few-shot-learning-in-practice-gpt-neo-and-the-accelerated-inferen-287496.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #287496. Few-shot learning in practice: GPT-Neo and the 🤗 Accelerated Inference API
         </a>
         
-        <a href="how-to-add-idempotency-keys-to-a-nodejs-api-with-postgresql-275822.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #275822. How to Add Idempotency Keys to a Node.js API with PostgreSQL
+        <a href="a-practical-introduction-to-the-twitch-helix-api-287339.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #287339. A Practical Introduction to the Twitch Helix API
         </a>
         
-        <a href="industry-news-experimenting-with-the-proposed-cross-origin-storag-275765.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #275765. Industry News: Experimenting with the proposed Cross-Origin Storage API in Transformers.js
+        <a href="ethical-guidelines-for-developing-the-diffusers-library-287280.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #287280. Ethical Guidelines for developing the Diffusers library
         </a>
         
     </div>

@@ -150,15 +150,15 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-275279">"The data is in the table, but my app shows nothing.".</p>
-<p>It has been revealed that this is one of the most common Supabase questions, especially in apps built with Lovable, Bolt or Cursor. And it's hard to search for, because there is no error. The query succeeds. It just returns [].</p>
-<p>Almost every time, the cause is Row Level Security (RLS).</p>
+<p>It has been revealed that this is one of the most common Supabase questions, especially in apps built with Lovable, Bolt or Cursor. And it's hard to search for, because there is no error. The query succeeds. It just returns []. <span style="font-size:13px;">(Related: <a href="hyperparameter-search-with-transformers-and-ray-tune-287514.html" style="color:#2563eb; font-weight:600;">Hyperparameter Search with Transformers and Ray Tune...</a>)</span></p>
+<p>Almost every time, the cause is Row Level Security (RLS). <span style="font-size:13px;">(Related: <a href="what-i-do-every-time-i-get-an-irs-notice-287528.html" style="color:#2563eb; font-weight:600;">What I do every time I get an IRS notice...</a>)</span></p>
 <p>The SQL Editor in the Supabase dashboard runs as a database admin, so it skips RLS. Your app doesn't. It runs as anon (not signed in) or authenticated (signed in), and RLS decides which rows that user can see.</p>
 <p>So the same query can return 5 rows in the dashboard and 0 rows in your app. Both are "correct".</p>
-<p>To reproduce this, I wrote a small script against a local Supabase. It creates a notes table with 5 rows: 3 belong to client A, 2 belong to client B. Then it signs in as client A and runs the query three different ways. <span style="font-size:13px;">(Related: <a href="tech-report-running-an-ai-agent-on-a-local-llm-what-i-measured-on-276043.html" style="color:#2563eb; font-weight:600;">Tech Report: Running an AI Agent on a Local LLM: What I...</a>)</span></p>
+<p>To reproduce this, I wrote a small script against a local Supabase. It creates a notes table with 5 rows: 3 belong to client A, 2 belong to client B. Then it signs in as client A and runs the query three different ways.</p>
 <p>Sources indicate that in all three cases, the app got 0 rows and no error, while a direct Postgres count showed 5. After each fix, client A saw exactly their own 3 rows, and none of client B's.</p>
 <p>When RLS is enabled and no policy allows select, Postgres returns nothing. It doesn't raise an error. It just filters out every row.</p>
 <p>Fix: add a policy that claims who can read which rows.</p>
-<p>Industry observers note that id is the note's own ID. auth.uid() is the signed-in user's ID. They are never equal, so the policy matches no rows. <span style="font-size:13px;">(Related: <a href="industry-news-what-is-the-best-ui-design-tool-8-tools-compared-by-276035.html" style="color:#2563eb; font-weight:600;">Industry News: What Is the Best UI design Tool? 8 Tools...</a>)</span></p>
+<p>Industry observers note that id is the note's own ID. auth.uid() is the signed-in user's ID. They are never equal, so the policy matches no rows.</p>
 <p>This one is common in AI-written policies, because id and user_id / owner_id look similar.</p>
 <p id="sec-mid-275279">Fix: compare the column that stores the owner.</p>
 <p>The policy is written for authenticated, but the query runs before the session is ready. At that moment the request is still anon, and no policy allows anon to read. Result: 0 rows.</p>
@@ -194,20 +194,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="bumps-inside-nose-common-causes-and-top-treatments-274568.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #274568. Bumps Inside Nose: Common Causes and Top Treatments
+        <a href="bumps-inside-nose-common-causes-and-top-treatments-285898.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #285898. Bumps Inside Nose: Common Causes and Top Treatments
         </a>
         
-        <a href="nothing-confirms-aggressive-smartphone-release-schedule-for-2027--275812.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #275812. Nothing confirms ‘aggressive’ smartphone release schedule for 2027 with US focus
+        <a href="breaking-this-new-qubit-could-be-100-times-less-error-prone-in-su-287281.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #287281. Breaking: This new qubit could be 100 times less error-prone in superfluid quantum computer breakthrough
         </a>
         
-        <a href="nothing-ear-note-is-yet-another-ai-recorder-but-with-earbuds-insi-275770.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #275770. Nothing Ear (note) is yet another AI recorder, but with earbuds inside
+        <a href="breaking-warhammer-40000-boltgun-2-captures-the-franchises-bloody-287201.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #287201. Breaking: Warhammer 40,000: Boltgun 2 captures the franchise's bloody absurdity like nothing else
         </a>
         
-        <a href="google-says-it-has-fixed-geminis-ram-usage-error-in-chrome-275703.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #275703. Google says it has fixed Gemini’s RAM usage error in Chrome
+        <a href="breaking-the-common-vitamin-linked-to-less-belly-fat-286396.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #286396. Breaking: The Common Vitamin Linked To Less Belly Fat
         </a>
         
     </div>

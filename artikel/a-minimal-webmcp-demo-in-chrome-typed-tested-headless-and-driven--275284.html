@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-275284">It has been revealed that webMCP lets a web page hand an AI agent a set of tools: named functions with a description and a JSON Schema for their input, registered on document.modelContext. A to-do page with four of them, about 95 lines of plain JavaScript, is enough to exercise the whole API: imperative tools, a read-only annotation, an error path and a declarative form tool.</p>
-<p>It has been revealed that every check here runs without a model or an API key. tsc checks each tool's handler against its own schema through webmcp-types. A headless Chrome test calls all four tools through puppeteer and passes all 4 tests. Google's webmcp-evals smoke runner passes 5/5 scripted tool calls. make demo opens a Chrome window with WebMCP and on-device tool calling switched on and the agent extension loaded. <span style="font-size:13px;">(Related: <a href="tech-report-running-an-ai-agent-on-a-local-llm-what-i-measured-on-276043.html" style="color:#2563eb; font-weight:600;">Tech Report: Running an AI Agent on a Local LLM: What I...</a>)</span></p>
-<p>It has been revealed that then a model drives the page. Through Google's webmcp-extension agent and gemini-3.6-flash, 4 plain-English requests run 5 times each made every expected tool call in 20 of 20 conversations, and all 5 answers to "how many items are still open?" quoted the count the page computed. With every permission prompt denied, no write reached the page and the read-only tool still ran. <span style="font-size:13px;">(Related: <a href="welcome-gemma-googles-upcoming-open-llm-276019.html" style="color:#2563eb; font-weight:600;">Welcome Gemma - Google’s upcoming open LLM...</a>)</span></p>
+<p>It has been revealed that every check here runs without a model or an API key. tsc checks each tool's handler against its own schema through webmcp-types. A headless Chrome test calls all four tools through puppeteer and passes all 4 tests. Google's webmcp-evals smoke runner passes 5/5 scripted tool calls. make demo opens a Chrome window with WebMCP and on-device tool calling switched on and the agent extension loaded. <span style="font-size:13px;">(Related: <a href="how-to-budget-for-a-wedding-without-going-broke-287536.html" style="color:#2563eb; font-weight:600;">How to Budget for a Wedding Without Going Broke...</a>)</span></p>
+<p>It has been revealed that then a model drives the page. Through Google's webmcp-extension agent and gemini-3.6-flash, 4 plain-English requests run 5 times each made every expected tool call in 20 of 20 conversations, and all 5 answers to "how many items are still open?" quoted the count the page computed. With every permission prompt denied, no write reached the page and the read-only tool still ran. <span style="font-size:13px;">(Related: <a href="what-i-do-every-time-i-get-an-irs-notice-287528.html" style="color:#2563eb; font-weight:600;">What I do every time I get an IRS notice...</a>)</span></p>
 <p>This article provides a step by step guide to setting up, validating and testing a minimal WebMCP page in Chrome 158 with the three tools the Chrome WebMCP team released: webmcp-types, webmcp-extension and the evals in webmcp-tools.</p>
 <p>https://github.com/xbill9/webmcp-mvp.</p>
 <p>Sources indicate that read through puppeteer, Chrome reports a tool differently from how the page wrote it. The page sets readOnlyHint: true; the tool comes back with readOnly: true. A handler that returns JSON text comes back with output already parsed into an object. A handler that throws comes back with status: "Error", an empty errorText and the message in exception.description.</p>
@@ -214,20 +214,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="self-hosted-langsmith-alternatives-4-tools-tested-on-one-typescri-264323.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #264323. Self-Hosted LangSmith Alternatives: 4 Tools Tested on One TypeScript Agent
+        <a href="self-hosted-langsmith-alternatives-4-tools-tested-on-one-typescri-287326.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #287326. Self-Hosted LangSmith Alternatives: 4 Tools Tested on One TypeScript Agent
         </a>
         
-        <a href="tech-report-running-an-ai-agent-on-a-local-llm-what-i-measured-on-276043.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #276043. Tech Report: Running an AI Agent on a Local LLM: What I Measured on One GPU
+        <a href="introducing-the-latest-microsoft-iq-putting-your-organizations-in-287521.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #287521. Introducing the latest Microsoft IQ: Putting your organization’s intelligence to work in every agent
         </a>
         
-        <a href="tiny-agents-an-mcp-powered-agent-in-50-lines-of-code-276015.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #276015. Tiny Agents: an MCP-powered agent in 50 lines of code
+        <a href="what-makes-a-dialog-agent-useful-287313.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #287313. What Makes a Dialog Agent Useful?
         </a>
         
-        <a href="accelerating-qwen3-8b-agent-on-intel-core-ultra-with-depth-pruned-276004.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #276004. Accelerating Qwen3-8B Agent on Intel® Core™ Ultra with Depth-Pruned Draft Models
+        <a href="best-ai-humanizer-tools-tested-and-compared-7-options-for-web-con-287224.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #287224. Best AI Humanizer Tools Tested and Compared: 7 Options for Web Content
         </a>
         
     </div>

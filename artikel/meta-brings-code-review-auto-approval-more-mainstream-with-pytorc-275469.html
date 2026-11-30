@@ -167,11 +167,11 @@ Meta Brings Code Review Auto-Approval More Mainstream with PyTorch GreenLight.</
 									
 									4
 									min read.</p>
-<p>GreenLight has started letting a PyTorch AI reviewer approve pull requests from its own maintainers. It is an open-source take on RADAR, the system Meta uses to land low-risk code changes without waiting on a human. The move comes as Meta, OpenAI, Anthropic and Sonar all describe ways to automate approval itself. <span style="font-size:13px;">(Related: <a href="logging-ai-prompts-and-responses-in-java-without-leaking-sensitiv-276040.html" style="color:#2563eb; font-weight:600;">Logging AI Prompts and Responses in Java Without Leakin...</a>)</span></p>
-<p>Sources indicate that RADAR stands for Risk Aware Diff Auto Review. Meta described it in a paper published in May. The paper starts from a capacity problem. Significant lines of code per human-landed diff rose 105.9% year over year, and diffs per developer per month rose 51%. <span style="font-size:13px;">(Related: <a href="tiny-agents-an-mcp-powered-agent-in-50-lines-of-code-276015.html" style="color:#2563eb; font-weight:600;">Tiny Agents: an MCP-powered agent in 50 lines of code...</a>)</span></p>
+<p>GreenLight has started letting a PyTorch AI reviewer approve pull requests from its own maintainers. It is an open-source take on RADAR, the system Meta uses to land low-risk code changes without waiting on a human. The move comes as Meta, OpenAI, Anthropic and Sonar all describe ways to automate approval itself. <span style="font-size:13px;">(Related: <a href="how-to-budget-for-a-wedding-without-going-broke-287536.html" style="color:#2563eb; font-weight:600;">How to Budget for a Wedding Without Going Broke...</a>)</span></p>
+<p>Sources indicate that RADAR stands for Risk Aware Diff Auto Review. Meta described it in a paper published in May. The paper starts from a capacity problem. Significant lines of code per human-landed diff rose 105.9% year over year, and diffs per developer per month rose 51%.</p>
 <p>Meta attributes more than 80% of that increase to agentic AI assistance. Review has not kept pace, and the share of diffs reviewed within 24 hours is dropping. The authors describe their response in narrow terms.</p>
 <p>Rather than attempting to replace code review broadly, RADAR targets automation to diffs that satisfy conservative safety criteria.</p>
-<p>RADAR sorts each diff by author and source before anything else. Deterministic codemods can be approved through a blanket policy and skip per-diff AI review. AI-generated codemods and automated runbooks go through a pipeline of safety checks, a Diff Risk Score and an LLM reviewer. Any failure sends the diff to a human.</p>
+<p>RADAR sorts each diff by author and source before anything else. Deterministic codemods can be approved through a blanket policy and skip per-diff AI review. AI-generated codemods and automated runbooks go through a pipeline of safety checks, a Diff Risk Score and an LLM reviewer. Any failure sends the diff to a human. <span style="font-size:13px;">(Related: <a href="my-journey-to-a-serverless-transformers-pipeline-on-google-cloud-287503.html" style="color:#2563eb; font-weight:600;">My Journey to a serverless transformers pipeline on Goo...</a>)</span></p>
 <p>RADAR pipeline for AI and bot diffs. Source: Meta, "Automating Low-Risk Code Review at Meta" (arXiv 2605.30208).</p>
 <p>Sources indicate that the safety checks are hard limits. Open-source code, SOX-scoped code and code that needs extra review are never eligible. Runbooks must show a clean 60-day record, with zero production incidents and low revert and rejection rates. They are also capped at up to 2,000 diffs per day.</p>
 <p>According to recent reports, the Diff Risk Score works as a percentile gate. Allowlisted runbooks can land diffs up to the 50th percentile of risk. Other AI and bot sources stop at the 20th. Human-authored diffs default to the 5th, and each organization can tune its own thresholds.</p>
@@ -213,20 +213,20 @@ Meta Brings Code Review Auto-Approval More Mainstream with PyTorch GreenLight.</
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="more-agents-fewer-blind-spots-inside-github-copilot-code-review-286621.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #286621. More agents, fewer blind spots: Inside GitHub Copilot code review
+        </a>
+        
+        <a href="latest-update-the-secure-code-review-challenge-solution-10-ticket-286432.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #286432. Latest Update: The Secure Code Review Challenge — Solution #10: Ticketee (Every ID Needs Its Own Check)
+        </a>
+        
+        <a href="grand-theft-auto-vi-review-outrageous-fortune-281052.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #281052. Grand Theft Auto VI Review - Outrageous Fortune
+        </a>
+        
         <a href="who-gets-the-copilot-code-review-bill-on-december-30-275315.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #275315. Who gets the Copilot code review bill on December 30?
-        </a>
-        
-        <a href="grand-theft-auto-vi-review-outrageous-fortune-269629.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #269629. Grand Theft Auto VI Review - Outrageous Fortune
-        </a>
-        
-        <a href="tech-report-meta-muses-black-friday-test-highlights-ai-agents-nee-268388.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #268388. Tech Report: Meta Muse’s Black Friday Test Highlights AI Agents Need Retailer Approval
-        </a>
-        
-        <a href="grand-theft-auto-6-review-is-this-the-best-game-ever-264208.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #264208. Grand Theft Auto 6 review: Is this the best game ever?
         </a>
         
     </div>
