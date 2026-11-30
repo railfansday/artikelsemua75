@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-263973">In a recent development, TRL supports training LLMs using GRPO, an online learning algorithm recently introduced in the DeepSeekMath paper. In GRPO, the model learns from its own outputs: it generates responses during training, receives feedback, and uses that feedback to improve itself over time.</p>
-<p>Industry observers note that this makes generation a critical step in the training loop — and also a major bottleneck. To speed up generation, TRL integrates with vLLM. This combination lets you train powerful models more efficiently in GRPO setup. However, there’s a catch. <span style="font-size:13px;">(Related: <a href="predicting-and-detecting-failures-how-azure-strengthens-reliabili-264771.html" style="color:#2563eb; font-weight:600;">Predicting and detecting failures: How Azure strengthen...</a>)</span></p>
-<p>According to recent reports, before TRL v0.18.0, vLLM was only supported in server mode, running as a separate process on different GPUs from the training job. It communicated with the training script over HTTP, which made the setup modular and easy to use — but also introduced GPU inefficiencies. <span style="font-size:13px;">(Related: <a href="how-to-train-a-newly-introduced-language-model-from-scratch-using-264769.html" style="color:#2563eb; font-weight:600;">How to train a newly introduced language model from scr...</a>)</span></p>
+<p>Industry observers note that this makes generation a critical step in the training loop — and also a major bottleneck. To speed up generation, TRL integrates with vLLM. This combination lets you train powerful models more efficiently in GRPO setup. However, there’s a catch. <span style="font-size:13px;">(Related: <a href="industry-news-what-is-the-best-ui-design-tool-8-tools-compared-by-276035.html" style="color:#2563eb; font-weight:600;">Industry News: What Is the Best UI design Tool? 8 Tools...</a>)</span></p>
+<p>According to recent reports, before TRL v0.18.0, vLLM was only supported in server mode, running as a separate process on different GPUs from the training job. It communicated with the training script over HTTP, which made the setup modular and easy to use — but also introduced GPU inefficiencies. <span style="font-size:13px;">(Related: <a href="tech-report-running-an-ai-agent-on-a-local-llm-what-i-measured-on-276043.html" style="color:#2563eb; font-weight:600;">Tech Report: Running an AI Agent on a Local LLM: What I...</a>)</span></p>
 <p>This “ping-pong” between training and generation causes:.</p>
 <p>In online learning methods like GRPO — where generation happens constantly — this inefficiency becomes even more painful. You spend more on hardware, but don't get the performance you'd expect.</p>
 <p>So, the key question becomes: Can we share the same GPUs for both training and generation, instead of separating them?</p>
@@ -271,20 +271,20 @@ Allocates gradients in a single memory block, improving memory access and reduci
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="tech-report-the-technology-behind-bloom-training-264669.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #264669. Tech Report: The Technology Behind BLOOM Training
+        <a href="tech-report-running-an-ai-agent-on-a-local-llm-what-i-measured-on-276043.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #276043. Tech Report: Running an AI Agent on a Local LLM: What I Measured on One GPU
         </a>
         
-        <a href="fine-tuning-20b-llms-with-rlhf-on-a-24gb-consumer-gpu-264580.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #264580. Fine-tuning 20B LLMs with RLHF on a 24GB consumer GPU
+        <a href="sizing-gpu-memory-for-a-rag-service-kv-cache-context-and-concurre-275963.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #275963. Sizing GPU Memory for a RAG Service: KV Cache, Context and Concurrency
         </a>
         
-        <a href="run-a-chatgpt-like-chatbot-on-a-single-gpu-with-rocm-264555.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #264555. Run a Chatgpt-like Chatbot on a Single GPU with ROCm
+        <a href="industry-news-20x-faster-trl-fine-tuning-with-rapidfire-ai-275959.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #275959. Industry News: 20x Faster TRL Fine-tuning with RapidFire AI
         </a>
         
-        <a href="tech-report-large-scale-near-deduplication-behind-bigcode-264552.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #264552. Tech Report: Large-scale Near-deduplication Behind BigCode
+        <a href="gta-6-developer-shares-heartbreaking-story-behind-baby-daughters--275950.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #275950. GTA 6 developer shares heartbreaking story behind baby daughter’s in-game memorial
         </a>
         
     </div>

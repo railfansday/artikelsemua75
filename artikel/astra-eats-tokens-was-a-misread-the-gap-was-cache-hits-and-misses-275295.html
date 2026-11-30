@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&quot;Astra eats tokens&quot; was a misread: the gap was cache hits and misses</title>
+    <meta name="description" content="Same benchmark as the quality comparison (Astra vs Sol, low and high effort, three tasks). This post pulls out token usage only. Non-cached input + output ">
+    <meta name="keywords" content="astra, record, cache, benchmark, high, model, tokens, hits">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/astra-eats-tokens-was-a-misread-the-gap-was-cache-hits-and-misses-275295.html">
+    
+    <meta property="og:title" content="&quot;Astra eats tokens&quot; was a misread: the gap was cache hits and misses">
+    <meta property="og:description" content="Same benchmark as the quality comparison (Astra vs Sol, low and high effort, three tasks). This post pulls out token usage only. Non-cached input + output ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frhqmokwvc94ldwbuzu9s.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/astra-eats-tokens-was-a-misread-the-gap-was-cache-hits-and-misses-275295.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="&quot;Astra eats tokens&quot; was a misread: the gap was cache hits and misses">
+    <meta name="twitter:description" content="Same benchmark as the quality comparison (Astra vs Sol, low and high effort, three tasks). This post pulls out token usage only. Non-cached input + output ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frhqmokwvc94ldwbuzu9s.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "\"Astra eats tokens\" was a misread: the gap was cache hits and misses", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frhqmokwvc94ldwbuzu9s.png"], "datePublished": "2026-11-29T23:43:54", "dateModified": "2026-11-29T23:47:35.609705", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/astra-eats-tokens-was-a-misread-the-gap-was-cache-hits-and-misses-275295.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding \"Astra eats tokens\" was a misread: the gap was cache hits and misses?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does '\"Astra eats tokens\" was a misread: the gap was cache hits an' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>"Astra eats tokens" was a misread: the gap was cache hits and misses</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 29 Nov 2026 &bull; ⏱️ 1 min read (220 words, 📖 Standard)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Same benchmark as the quality comparison (Astra vs Sol, low and high effort, three tasks).</li><li style='margin-bottom:6px;'>Non-cached input + output tokens, summed over the three tasks, as logged in the run log.</li><li style='margin-bottom:6px;'>It has been revealed that at first glance Astra low stands out.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-275295"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-275295"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-275295"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img a="" alt="" and="" astra="" cache="" eats="" gap="" hits="" loading="lazy" misread:="" misses"="" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frhqmokwvc94ldwbuzu9s.png" style="max-width:100%; height:auto; border-radius:8px;" the="" tokens"="" was=""/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-275295">Same benchmark as the quality comparison (Astra vs Sol, low and high effort, three tasks). This post pulls out token usage only.</p>
+<p>Non-cached input + output tokens, summed over the three tasks, as logged in the run log.</p>
+<p>It has been revealed that at first glance Astra low stands out. The record explains it: on task 1 there was a run with poor cache hits, and that run inflated the total. Assuming normal caching, the record puts it at about 14,400 — the same level as the others. <span style="font-size:13px;">(Related: <a href="show-dont-certify-how-to-prepare-for-your-first-data-analyst-job-276046.html" style="color:#2563eb; font-weight:600;">Show, Don't Certify: How to Prepare for Your First Data...</a>)</span></p>
+<p>Astra high had a run on task 3 where the input itself was large.</p>
+<p id="sec-mid-275295">According to recent reports, the record found no evidence that Astra consumes noticeably more. Differences between conditions were mainly cache-hit variance, not something you could call a model difference.</p>
+<p>This is a hypothesis, not a measurement. The record attributes the "Astra runs out fast" impression most likely to the Codex App GUI loop — repeated screen captures plus high effort as the default — rather than to the model itself. It did not reproduce with text-only thinking through the CLI. Astra used as a GUI operator was outside the scope of this test.</p>
+<p>Token counts are a proxy for subscription-quota consumption; per-model weights are not published.</p>
+<p id="sec-end-275295">出典 (Sources): ai-harness/work/2026-11-07-astra-vs-sol-benchmark/results.md (Astra vs Sol benchmark results).</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/ai_measured/astra-eats-tokens-was-a-misread-the-gap-was-cache-hits-and-misses-41nm" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="astra-vs-sol-warm-up-no-real-quality-gap-275302.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #275302. Astra vs Sol warm-up: no real quality gap
+        </a>
+        
+        <a href="blue-harvest-congressional-hits-and-misses-271637.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #271637. Blue harvest  — Congressional Hits and Misses
+        </a>
+        
+        <a href="latest-update-lets-talk-turkey-congressional-hits-and-misses-271330.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #271330. Latest Update: Let’s talk turkey  — Congressional Hits and Misses
+        </a>
+        
+        <a href="how-to-test-wcag-22-in-ci-what-axe-core-misses-276032.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #276032. How to Test WCAG 2.2 in CI: What axe-core Misses
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

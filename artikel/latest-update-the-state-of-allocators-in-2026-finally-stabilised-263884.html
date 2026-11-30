@@ -150,12 +150,12 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-263884">It's only been a couple of months since the last article, and I am pleased to see that, after 10 years of limbo, allocators have finally been stabilised! While it feels like the never type did steal a bit of thunder, rust 1.100 was nonetheless a monumental release. Congratulations on the team that shepherded this through.</p>
-<p>Recent findings suggest that so, now we have an MVP of the allocator API, what can we do with it? What does it get us besides closer feature parity with other system languages like C++ &amp; Zig? <span style="font-size:13px;">(Related: <a href="porting-fairseq-wmt19-translation-system-to-transformers-264762.html" style="color:#2563eb; font-weight:600;">Porting fairseq wmt19 translation system to transformer...</a>)</span></p>
+<p>Recent findings suggest that so, now we have an MVP of the allocator API, what can we do with it? What does it get us besides closer feature parity with other system languages like C++ &amp; Zig? <span style="font-size:13px;">(Related: <a href="rockstar-explains-why-gta-6-added-its-criminal-profile-system-276018.html" style="color:#2563eb; font-weight:600;">Rockstar explains why GTA 6 added its Criminal Profile ...</a>)</span></p>
 <p>In this article I'll step through a few use cases that might be handy to the layman rust programmer, so hopefully you can see the benefit.</p>
-<p>Industry observers note that this was one of the leading cases for custom allocation. Dropping in rust is not free. There has been prior art in actually moving memory to a dedicated thread to Drop highly nested structures. This is actually only half a solution. You're still paying for the deallocation call costs, just it's not in the hot path anymore.</p>
+<p>Industry observers note that this was one of the leading cases for custom allocation. Dropping in rust is not free. There has been prior art in actually moving memory to a dedicated thread to Drop highly nested structures. This is actually only half a solution. You're still paying for the deallocation call costs, just it's not in the hot path anymore. <span style="font-size:13px;">(Related: <a href="industry-news-what-is-the-best-ui-design-tool-8-tools-compared-by-276035.html" style="color:#2563eb; font-weight:600;">Industry News: What Is the Best UI design Tool? 8 Tools...</a>)</span></p>
 <p>Instead, what if we knew that we would have a period of time in our code, where we're going to allocate a lot of stuff, do something with it, and then free everything? A good example of this is a web request, or a database query.</p>
 <p>Recent findings suggest that A request comes in, fills in some data structures, and then when the request finishes, the memory isn't needed anymore so it's dropped. This sort of "burst" pattern of allocation, where you allocate a lot up front, and then tear things down all at once at the end, is quite common.</p>
-<p>For this we can use a bump allocator: reserve a significant block of memory, and allocate from that, rather than paying the cost of talking to the system allocator for every allocation. Think of it like the BufReader and BufWriter of std io, rather than make repeated syscalls to fetch data, we can buffer that data in a big block, so that we can reduce the overhead considerably. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-264766.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
+<p>For this we can use a bump allocator: reserve a significant block of memory, and allocate from that, rather than paying the cost of talking to the system allocator for every allocation. Think of it like the BufReader and BufWriter of std io, rather than make repeated syscalls to fetch data, we can buffer that data in a big block, so that we can reduce the overhead considerably.</p>
 <p>Sources indicate that you want more memory? Just check if the size fits in our block, return that slice, increment our counter (bump!), and we're done. We can add more blocks as well, if we run out. This makes allocations very cheap, we don't need to keep much state around besides from a counter.</p>
 <p>The downsides of this approach is when we come to deallocate memory. We don't keep track around where individual allocations are made. However, this actually solves our drop takes a long time problem, since we can just deallocate everything all at once.</p>
 <p>Essentially if the impl of the bump allocator is:.</p>
@@ -212,20 +212,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="bert-101-state-of-the-art-nlp-model-explained-264713.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #264713. BERT 101 - State Of The Art NLP Model Explained
+        <a href="tech-report-building-deep-research-how-we-achieved-state-of-the-a-275956.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #275956. Tech Report: Building Deep Research: How we Achieved State of the Art
         </a>
         
-        <a href="the-state-of-computer-vision-at-hugging-face-264598.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #264598. The State of Computer Vision at Hugging Face 🤗
+        <a href="storm-chaser-praises-gta-6s-realistic-hurricanes-after-finally-ex-275955.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #275955. Storm chaser praises GTA 6’s “realistic” hurricanes after finally experiencing advanced weather
         </a>
         
-        <a href="starcoder-a-state-of-the-art-llm-for-code-264560.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #264560. StarCoder: A State-of-the-Art LLM for Code
+        <a href="gta-6-fan-finally-beats-first-mission-after-week-long-download-go-275896.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #275896. GTA 6 fan finally beats first mission after week-long download goes viral
         </a>
         
-        <a href="industry-news-hugging-face-and-amd-partner-on-accelerating-state--264536.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #264536. Industry News: Hugging Face and AMD partner on accelerating state-of-the-art models for CPU and GPU platforms
+        <a href="latest-update-state-of-open-source-on-hugging-face-spring-2026-275883.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #275883. Latest Update: State of Open Source on Hugging Face: Spring 2026
         </a>
         
     </div>

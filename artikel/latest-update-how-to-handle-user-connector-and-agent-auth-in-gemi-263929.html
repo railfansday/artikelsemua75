@@ -141,8 +141,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p>According to recent reports, when using the out-of-the-box Gemini Enterprise web application, identity and access management happen behind the scenes. Employees sign in through Google Identity or Workforce Identity Federation (such as Microsoft Entra ID or Okta), search results automatically respect per-user access controls (ACLs), and third-party login prompts for Federated Connectors or custom agents appear automatically in the chat UI.</p>
-<p>In practice, however, many enterprises build their own Customer UI to embed Gemini Enterprise into an internal portal, intranet, or line-of-business application. To do this, Customer BE calls the Gemini Enterprise StreamAssist API. <span style="font-size:13px;">(Related: <a href="tech-report-few-shot-learning-in-practice-gpt-neo-and-the-acceler-264745.html" style="color:#2563eb; font-weight:600;">Tech Report: Few-shot learning in practice: GPT-Neo and...</a>)</span></p>
-<p>The moment an application builds a custom UI and calls the StreamAssist API directly, the three authentication flows that the built-in web app handled automatically become the responsibility of Customer UI and Customer BE:.</p>
+<p>In practice, however, many enterprises build their own Customer UI to embed Gemini Enterprise into an internal portal, intranet, or line-of-business application. To do this, Customer BE calls the Gemini Enterprise StreamAssist API. <span style="font-size:13px;">(Related: <a href="find-orphan-pages-and-buried-content-build-an-internal-link-graph-276044.html" style="color:#2563eb; font-weight:600;">Find Orphan Pages and Buried Content: Build an Internal...</a>)</span></p>
+<p>The moment an application builds a custom UI and calls the StreamAssist API directly, the three authentication flows that the built-in web app handled automatically become the responsibility of Customer UI and Customer BE:. <span style="font-size:13px;">(Related: <a href="tech-report-how-to-build-a-unified-lead-tracking-pipeline-for-web-276039.html" style="color:#2563eb; font-weight:600;">Tech Report: How to Build a Unified Lead Tracking Pipel...</a>)</span></p>
 <p>This guide walks through the architecture, component flows, and runnable code for all three layers (Figure 1):.</p>
 <p style="margin-top: 25px;">
 <a href="https://developers.googleblog.com/how-to-handle-user-connector-and-agent-auth-in-gemini-enterprise-with-a-custom-ui/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
@@ -167,20 +167,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="latest-update-beyond-llms-why-scalable-enterprise-ai-adoption-dep-275809.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #275809. Latest Update: Beyond LLMs: Why Scalable Enterprise AI Adoption Depends on Agent Logic
+        </a>
+        
+        <a href="latest-update-geminis-new-ai-agent-is-surprisingly-useful-if-you--268923.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #268923. Latest Update: Gemini's New AI Agent Is Surprisingly Useful (If You Use Google for Everything)
+        </a>
+        
+        <a href="google-antigravity-acp-using-custom-agent-consumes-4x-quota-per-t-268590.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #268590. Google Antigravity ACP using "custom-agent" consumes 4x quota per token
+        </a>
+        
         <a href="how-to-securely-connect-internal-cloud-run-mcp-servers-to-gemini--263913.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #263913. How to securely connect internal Cloud Run MCP servers to Gemini Enterprise
-        </a>
-        
-        <a href="geminis-new-ai-agent-is-surprisingly-useful-if-you-use-google-for-258061.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #258061. Gemini's New AI Agent Is Surprisingly Useful (If You Use Google for Everything)
-        </a>
-        
-        <a href="industry-news-google-antigravity-acp-using-custom-agent-consumes--257224.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #257224. Industry News: Google Antigravity ACP using "custom-agent" consumes 4x quota per token
-        </a>
-        
-        <a href="beyond-llms-why-scalable-enterprise-ai-adoption-depends-on-agent--253256.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #253256. Beyond LLMs: Why Scalable Enterprise AI Adoption Depends on Agent Logic
         </a>
         
     </div>

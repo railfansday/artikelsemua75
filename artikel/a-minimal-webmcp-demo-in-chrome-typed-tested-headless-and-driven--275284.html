@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent</title>
+    <meta name="description" content="It has been revealed that webMCP lets a web page hand an AI agent a set of tools: named functions with a description and a JSON Schema for their input, reg">
+    <meta name="keywords" content="webmcp, agent, page, chrome, tools, tool, extension, model">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven--275284.html">
+    
+    <meta property="og:title" content="A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent">
+    <meta property="og:description" content="It has been revealed that webMCP lets a web page hand an AI agent a set of tools: named functions with a description and a JSON Schema for their input, reg">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fxbill9%2Fwebmcp-mvp%2Fmain%2Fdocs%2Fwebmcp-mvp%2Fdevto-cover.4a61f78a.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven--275284.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent">
+    <meta name="twitter:description" content="It has been revealed that webMCP lets a web page hand an AI agent a set of tools: named functions with a description and a JSON Schema for their input, reg">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fxbill9%2Fwebmcp-mvp%2Fmain%2Fdocs%2Fwebmcp-mvp%2Fdevto-cover.4a61f78a.jpg">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fxbill9%2Fwebmcp-mvp%2Fmain%2Fdocs%2Fwebmcp-mvp%2Fdevto-cover.4a61f78a.jpg"], "datePublished": "2026-11-29T23:45:29", "dateModified": "2026-11-29T23:47:35.180405", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven--275284.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 29 Nov 2026 &bull; ⏱️ 8 min read (1508 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that webMCP lets a web page hand an AI agent a set of tools: named functions with a description and a JSON Schema for their input, registered on document.modelContext.</li><li style='margin-bottom:6px;'>It has been revealed that every check here runs without a model or an API key.</li><li style='margin-bottom:6px;'>It has been revealed that then a model drives the page.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-275284"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-275284"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-275284"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fxbill9%2Fwebmcp-mvp%2Fmain%2Fdocs%2Fwebmcp-mvp%2Fdevto-cover.4a61f78a.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-275284">It has been revealed that webMCP lets a web page hand an AI agent a set of tools: named functions with a description and a JSON Schema for their input, registered on document.modelContext. A to-do page with four of them, about 95 lines of plain JavaScript, is enough to exercise the whole API: imperative tools, a read-only annotation, an error path and a declarative form tool.</p>
+<p>It has been revealed that every check here runs without a model or an API key. tsc checks each tool's handler against its own schema through webmcp-types. A headless Chrome test calls all four tools through puppeteer and passes all 4 tests. Google's webmcp-evals smoke runner passes 5/5 scripted tool calls. make demo opens a Chrome window with WebMCP and on-device tool calling switched on and the agent extension loaded. <span style="font-size:13px;">(Related: <a href="tech-report-running-an-ai-agent-on-a-local-llm-what-i-measured-on-276043.html" style="color:#2563eb; font-weight:600;">Tech Report: Running an AI Agent on a Local LLM: What I...</a>)</span></p>
+<p>It has been revealed that then a model drives the page. Through Google's webmcp-extension agent and gemini-3.6-flash, 4 plain-English requests run 5 times each made every expected tool call in 20 of 20 conversations, and all 5 answers to "how many items are still open?" quoted the count the page computed. With every permission prompt denied, no write reached the page and the read-only tool still ran. <span style="font-size:13px;">(Related: <a href="welcome-gemma-googles-upcoming-open-llm-276019.html" style="color:#2563eb; font-weight:600;">Welcome Gemma - Google’s upcoming open LLM...</a>)</span></p>
+<p>This article provides a step by step guide to setting up, validating and testing a minimal WebMCP page in Chrome 158 with the three tools the Chrome WebMCP team released: webmcp-types, webmcp-extension and the evals in webmcp-tools.</p>
+<p>https://github.com/xbill9/webmcp-mvp.</p>
+<p>Sources indicate that read through puppeteer, Chrome reports a tool differently from how the page wrote it. The page sets readOnlyHint: true; the tool comes back with readOnly: true. A handler that returns JSON text comes back with output already parsed into an object. A handler that throws comes back with status: "Error", an empty errorText and the message in exception.description.</p>
+<p>Branded Chrome 158 ignores --load-extension. Debuted with it, Chrome started no extension. Loaded through puppeteer's enableExtensions, the agent extension's service worker started.</p>
+<p>Chrome flags can ship with a profile. Writing enable-webmcp-testing and prompt-api-tool-use into a fresh profile's Local State file switched on WebMCP and AIPromptAPIToolUse, the same as clicking them in chrome://flags.</p>
+<p>It has been revealed that the agent used the tools the way their descriptions asked. It added items with add_todo, read each upcoming id from the result, completed the right one and answered the counting request with list_todos and status: "open".</p>
+<p>readOnlyHint decides what an agent may run unasked. With every permission prompt answered "deny", add_todo and complete_todo never reached the page in 3 runs, while list_todos ran 4 times.</p>
+<p>Sources indicate that webmcp-types 0.2.1 types the imperative API only. Schema inference works: a handler that reads idx from a schema that declares id fails the type check. The declarative form API's SubmitEvent.agentInvoked and respondWith need a three-line declaration file.</p>
+<p>It has been revealed that the page registers three tools in JavaScript and declares a fourth in HTML. list_todos filters in the page and returns the exact count with the items, and its description tells the agent to quote that count:.</p>
+<p>add_todo and complete_todo follow the same pattern; complete_todo throws for an id it cannot find. The form tool is the page's own form with three attributes:.</p>
+<p>A person and an agent submit it through the same handler. When e.agentInvoked is true, the handler answers the agent with e.respondWith(...).</p>
+<p>Industry observers note that the window runs on its own profile in ~/.cache/webmcp-demo, so the everyday Chrome profile keeps its settings. The page's banner turns green when document.modelContext exists.</p>
+<p>In the demo window, press F12 and open Application → WebMCP. Available tools lists the four tools. Select add_todo, enter {"title": "milk"} and click Run tool: "#1 milk" appears on the page, and Invoked tools records the input, the output and the status.</p>
+<p>public/app.js starts with // @ts-check and a reference to webmcp-types, so tsc checks it with no build step:.</p>
+<p>Sources indicate that webmcp-types infers each handler's argument from its inline inputSchema. A copy of the page whose complete_todo handler reads idx fails:.</p>
+<p>The form tool's two SubmitEvent members come from public/declarative.d.ts:.</p>
+<p>puppeteer-core 25 exposes the page's tools as page.webmcp.tools(), each with an execute() method. Chrome needs --enable-features=WebMCP:.</p>
+<p>The test checks the tool list, the read-only annotation, an add-complete-filter round trip with exact counts and the struck-through item in the page, and the error for an unknown id:.</p>
+<p id="sec-mid-275284">Sources indicate that webmcp-evals reads test cases as a user message plus the tool calls it should produce. Its smoke command skips the model and runs those calls in order against the live page, so the same file later drives a model run:.</p>
+<p>make smoke serves the page on a free port of its own and runs the three cases:.</p>
+<p>make check runs lint, the type check, the test and the smoke test together.</p>
+<p>webmcp-extension puts an agent in Chrome's side panel. It reads the page's tools, sends the conversation to a model and runs the tools the model calls. It can use Chrome's on-device model through the Prompt API, or a cloud model through a small local server. On this machine the on-device model is unavailable:.</p>
+<p>Sources indicate that so the extension's server answers with Gemini. Put the key in ~/webmcp-extension/.env as GEMINI_API_KEY=, then start it:.</p>
+<p>PORT=3100 in the same .env moves the server off port 3000; npm run build then points the extension at it.</p>
+<p>webmcp-evals browser --extension drives the extension's side panel in headless Chrome: it sends each request in evals/agent.json, answers the permission prompts and records every tool call the agent makes on the page. make agent serves the page and runs it:.</p>
+<p>The four requests and what the agent did, from agent-summary.py over the saved report:.</p>
+<p>Every counting answer quoted the tool's number:.</p>
+<p>The agent never chose add_todo_form: the imperative tool returns the new id, which complete_todo needs.</p>
+<p>Recent findings suggest that the same counting request, run 3 times with CONFIRM=deny, shows what readOnlyHint controls. The extension asks before every tool without it, so all the writes were refused, and list_todos ran without asking:.</p>
+<p>According to recent reports, in run 2 the agent asked for every item and reported the result as the open count. The list was empty, so the number was right by coincidence.</p>
+<p>To try it by hand instead, open the demo window from Step 3, click the puzzle-piece icon, then WebMCP Extension, then Got it, and type a request into the side panel.</p>
+<p>Recent findings suggest that A test that checks annotations.readOnlyHint, calls JSON.parse(output) or matches errorText fails on Chrome 158. Check readOnly, accept an object, and read exception.description.</p>
+<p>chrome://flags stores its choices in the profile's Local State file. Writing it before Chrome first starts gives a window with the flags already on:.</p>
+<p>The extension loads through puppeteer, which needs pipe: true:.</p>
+<p>It has been revealed that list_todos returns count computed in the page, and its description tells the agent to quote it. A filter and a count done in code give the agent an exact number to repeat. In 5 of 5 allowed runs the agent sent status: "open" and quoted the 2 that came back. When checking an agent's answer, read the filter it sent as well as the number it quoted: in one denied run it sent status: "all" and called the result the open count, an exact number for the wrong set.</p>
+<p>Run make check on every change: it needs nothing beyond Chrome and Node and covers the tools' contract. Use the DevTools pane while writing a tool. Run make agent when the question is whether a model reads your descriptions the way you meant them: the same eval format drives it, and the report reveals the arguments the model sent. Deny the prompts once to confirm which tools an agent can run without asking.</p>
+<p>According to recent reports, the goal of this article was a minimal WebMCP page that can be set up, validated and tested without a model, then handed to an agent. The key to the solution was testing the tools through Chrome itself: webmcp-types for the schemas, puppeteer's page.webmcp for the calls, webmcp-evals smoke for scripted cases and webmcp-evals browser --extension for the agent. The results were:.</p>
+<p>Industry observers note that scope: one Linux machine on 2026-11-29, Chrome 158.0.8127.88 stable, Node 26.9.0, puppeteer-core 25.19.0, webmcp-types 0.2.1, webmcp-evals 0.1.1 and webmcp-extension at commit f5681de, with the checks in Steps 5 to 7 run once. The agent ran headless through webmcp-evals browser --extension with google:gemini-3.6-flash from the extension's server: 4 requests 5 times each with prompts allowed, and the counting request 3 times with prompts denied, each conversation on a fresh page. One model on one machine, 20 conversations with prompts allowed and 3 with prompts denied, demonstrates how that model uses these tools; other models may choose differently. WebMCP is behind a flag and an origin trial from Chrome 149 and is still a proposed web standard, so the result shapes above may change between Chrome versions.</p>
+<p id="sec-end-275284">The strategy for building and testing WebMCP tools without a model was validated with an incremental step by step approach.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/gde/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven-by-an-agent-109e" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="self-hosted-langsmith-alternatives-4-tools-tested-on-one-typescri-264323.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #264323. Self-Hosted LangSmith Alternatives: 4 Tools Tested on One TypeScript Agent
+        </a>
+        
+        <a href="tech-report-running-an-ai-agent-on-a-local-llm-what-i-measured-on-276043.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #276043. Tech Report: Running an AI Agent on a Local LLM: What I Measured on One GPU
+        </a>
+        
+        <a href="tiny-agents-an-mcp-powered-agent-in-50-lines-of-code-276015.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #276015. Tiny Agents: an MCP-powered agent in 50 lines of code
+        </a>
+        
+        <a href="accelerating-qwen3-8b-agent-on-intel-core-ultra-with-depth-pruned-276004.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #276004. Accelerating Qwen3-8B Agent on Intel® Core™ Ultra with Depth-Pruned Draft Models
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
