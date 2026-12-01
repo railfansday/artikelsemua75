@@ -106,10 +106,6 @@
             h1 { font-size: 22px; }
         }
     </style>
-
-<!-- AD_INJECTED_V1 -->
-<script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
-
 </head>
 <body>
     <div class="article-wrapper">
@@ -154,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-286614">In our previous post, Exploring Quantization Backends in Diffusers, we dived into how various quantization techniques can shrink diffusion models like FLUX.1-dev, making them significantly more accessible for inference without drastically compromising performance. We saw how bitsandbytes, torchao, and others reduce memory footprints for generating images.</p>
-<p>Industry observers note that performing inference is cool, but to make these models truly our own, we also need to be able to fine-tune them. Therefore, in this post, we tackle efficient fine-tuning of these models with peak memory use under ~10 GB of VRAM on a single GPU. This post will guide you through fine-tuning FLUX.1-dev using QLoRA with the diffusers library. We'll showcase results from an NVIDIA RTX 4090. We'll also highlight how FP8 training with torchao can further optimize speed on compatible hardware. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-287519.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
-<p>We aim to fine-tune black-forest-labs/FLUX.1-dev to adopt the artistic style of Alphonse Mucha, using a small dataset. <span style="font-size:13px;">(Related: <a href="latest-update-how-to-generate-text-using-different-decoding-metho-287518.html" style="color:#2563eb; font-weight:600;">Latest Update: How to generate text: using different de...</a>)</span></p>
+<p>Industry observers note that performing inference is cool, but to make these models truly our own, we also need to be able to fine-tune them. Therefore, in this post, we tackle efficient fine-tuning of these models with peak memory use under ~10 GB of VRAM on a single GPU. This post will guide you through fine-tuning FLUX.1-dev using QLoRA with the diffusers library. We'll showcase results from an NVIDIA RTX 4090. We'll also highlight how FP8 training with torchao can further optimize speed on compatible hardware. <span style="font-size:13px;">(Related: <a href="industry-news-director-of-machine-learning-insights-298966.html" style="color:#2563eb; font-weight:600;">Industry News: Director of Machine Learning Insights...</a>)</span></p>
+<p>We aim to fine-tune black-forest-labs/FLUX.1-dev to adopt the artistic style of Alphonse Mucha, using a small dataset. <span style="font-size:13px;">(Related: <a href="introducing-ai-sheets-a-tool-to-work-with-datasets-using-open-ai--298950.html" style="color:#2563eb; font-weight:600;">Introducing AI Sheets: a tool to work with datasets usi...</a>)</span></p>
 <p>The model consists of three main components:.</p>
 <p>In our QLoRA approach, we focus exclusively on fine-tuning the transformer component. The text encoders and VAE remain frozen throughout training.</p>
 <p>We used a diffusers training script (slightly modified from here designed for DreamBooth-style LoRA fine-tuning of FLUX models. Also, a shortened version to reproduce the results in this blogpost (and used in the Google Colab) is available here. Let's examine the crucial parts for QLoRA and memory efficiency:.</p>
@@ -243,20 +239,20 @@ The ultimate measure is the generated art. Here are samples from our QLoRA fine-
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="tech-report-bringing-robotics-ai-to-embedded-platforms-dataset-re-298847.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298847. Tech Report: Bringing Robotics AI to Embedded Platforms: Dataset Recording, VLA Fine‑Tuning, and On‑Device Optimizations
+        </a>
+        
+        <a href="latest-update-beyond-lora-can-you-beat-the-most-popular-fine-tuni-298754.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298754. Latest Update: Beyond LoRA: Can you beat the most popular fine-tuning technique?
+        </a>
+        
         <a href="using-lora-for-efficient-stable-diffusion-fine-tuning-287312.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #287312. Using LoRA for Efficient Stable Diffusion Fine-Tuning
         </a>
         
         <a href="industry-news-fine-tuning-20b-llms-with-rlhf-on-a-24gb-consumer-g-287272.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #287272. Industry News: Fine-tuning 20B LLMs with RLHF on a 24GB consumer GPU
-        </a>
-        
-        <a href="tech-report-fine-tuning-gemma-models-in-hugging-face-287016.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287016. Tech Report: Fine-Tuning Gemma Models in Hugging Face
-        </a>
-        
-        <a href="breaking-beyond-lora-can-you-beat-the-most-popular-fine-tuning-te-275773.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #275773. Breaking: Beyond LoRA: Can you beat the most popular fine-tuning technique?
         </a>
         
     </div>

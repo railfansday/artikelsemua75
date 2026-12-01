@@ -106,10 +106,6 @@
             h1 { font-size: 22px; }
         }
     </style>
-
-<!-- AD_INJECTED_V1 -->
-<script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
-
 </head>
 <body>
     <div class="article-wrapper">
@@ -154,12 +150,12 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-286550">I got tired of typing my password every time I ran my agents ran sudo, so I switched it to Touch ID. Now a small prompt shows up. You can set this up in about a minute.</p>
-<p>According to recent reports, sudo asks PAM (the pluggable authentication modules macOS inherited from Unix) whether you are who you say you are. Apple ships a PAM module called pam_tid.so that asks the fingerprint sensor instead. Since macOS Sonoma there's a config file for local changes that survives system updates, and Apple even provides a template for it with the right line commented out:. <span style="font-size:13px;">(Related: <a href="tech-report-porting-fairseq-wmt19-translation-system-to-transform-287513.html" style="color:#2563eb; font-weight:600;">Tech Report: Porting fairseq wmt19 translation system t...</a>)</span></p>
+<p>According to recent reports, sudo asks PAM (the pluggable authentication modules macOS inherited from Unix) whether you are who you say you are. Apple ships a PAM module called pam_tid.so that asks the fingerprint sensor instead. Since macOS Sonoma there's a config file for local changes that survives system updates, and Apple even provides a template for it with the right line commented out:.</p>
 <p>Remove the # in front of this line and save:.</p>
 <p>Recent findings suggest that sufficient means a matching fingerprint is enough by itself. If you cancel the prompt, sudo falls back to asking for your password like before, so you can't lock yourself out with this. Open a new terminal and run sudo -v to try it.</p>
-<p>The stock module has one catch. macOS stops offering Touch ID in these prompts while anything is capturing the screen, and my DisplayLink dock captures the screen all the time. Screen sharing and screen recording trigger it too. <span style="font-size:13px;">(Related: <a href="how-to-start-a-side-business-while-working-full-time-287530.html" style="color:#2563eb; font-weight:600;">How to Start a Side Business While Working Full-Time...</a>)</span></p>
-<p>Sources indicate that so I my agent wrote a small PAM module that asks for the fingerprint through Apple's LocalAuthentication API directly, which keeps working while the screen is captured. Since it draws its own prompt, it can also say who is asking and show the full command.</p>
-<p id="sec-mid-286550">The source code, install steps and notes on how I tracked down the screen capture problem are in the macos-touchid-sudo skill in my skills repository.</p>
+<p>The stock module has one catch. macOS stops offering Touch ID in these prompts while anything is capturing the screen, and my DisplayLink dock captures the screen all the time. Screen sharing and screen recording trigger it too.</p>
+<p>Sources indicate that so I my agent wrote a small PAM module that asks for the fingerprint through Apple's LocalAuthentication API directly, which keeps working while the screen is captured. Since it draws its own prompt, it can also say who is asking and show the full command. <span style="font-size:13px;">(Related: <a href="tiny-agents-an-mcp-powered-agent-in-50-lines-of-code-298957.html" style="color:#2563eb; font-weight:600;">Tiny Agents: an MCP-powered agent in 50 lines of code...</a>)</span></p>
+<p id="sec-mid-286550">The source code, install steps and notes on how I tracked down the screen capture problem are in the macos-touchid-sudo skill in my skills repository. <span style="font-size:13px;">(Related: <a href="measuring-open-source-llama-nemotron-models-on-deepresearch-bench-298954.html" style="color:#2563eb; font-weight:600;">Measuring Open-Source Llama Nemotron Models on DeepRese...</a>)</span></p>
 <p>In a recent development, I wrote the module about two months ago and have used it every day since without any complications. I put it in the skills repository so I could set it up on my other two MacBooks, and it works just as well on those.</p>
 <p>ryan-duve pointed out that you can combine this with a sudoers rule that lets your agents run specific commands without any prompt. Run sudo visudo and add a line like this at the bottom:.</p>
 <p>Commands you approved in advance then run silently, and Touch ID only shows up for everything else, which cuts down on prompt fatigue. Be careful which commands you allow this way. A tool like gdb can start a shell or attach to any process, so allowing it without a password is effectively the same as giving out root.</p>
@@ -188,20 +184,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="how-to-use-fitness-trackers-to-enhance-performance-and-wellbeingw-285828.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #285828. How to use fitness trackers to enhance performance and wellbeing—without losing touch with yourself
+        <a href="how-to-use-fitness-trackers-to-enhance-performance-and-wellbeingw-297372.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #297372. How to use fitness trackers to enhance performance and wellbeing—without losing touch with yourself
         </a>
         
-        <a href="tiny-nanolaser-could-cut-computer-energy-use-in-half-287324.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287324. Tiny nanolaser could cut computer energy use in half
+        <a href="tricks-from-openai-gpt-oss-you-can-use-with-transformers-298934.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298934. Tricks from OpenAI gpt-oss YOU 🫵 can use with transformers
         </a>
         
-        <a href="breaking-rockstar-made-every-gta-6-interaction-three-times-so-cha-287286.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287286. Breaking: Rockstar made every GTA 6 interaction three times so characters can use either hand
+        <a href="smol2operator-post-training-gui-agents-for-computer-use-298925.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298925. Smol2Operator: Post-Training GUI Agents for Computer Use
         </a>
         
-        <a href="how-to-install-and-use-the-hugging-face-unity-api-287239.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287239. How to Install and Use the Hugging Face Unity API
+        <a href="holotron-12b-high-throughput-computer-use-agent-298841.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298841. Holotron-12B - High Throughput Computer Use Agent
         </a>
         
     </div>

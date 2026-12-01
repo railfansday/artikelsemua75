@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Algolia vs Meilisearch: The 402,000-Record Threshold Where the Search Meter Costs More Than the Whole Instance</title>
+    <meta name="description" content="Industry observers note that two B2B teams index the same 500,000 records and serve the same 1,000,000 searches a month. One pays $2,155 for search. The ot">
+    <meta name="keywords" content="search, instance, meter, searches, index, records, algolia, record">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/breaking-algolia-vs-meilisearch-the-402000-record-threshold-where-298192.html">
+    
+    <meta property="og:title" content="Breaking: Algolia vs Meilisearch: The 402,000-Record Threshold Where the Search Meter Costs More Than the Whole Instance">
+    <meta property="og:description" content="Industry observers note that two B2B teams index the same 500,000 records and serve the same 1,000,000 searches a month. One pays $2,155 for search. The ot">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fuexg6er962sd8euppzh6.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/breaking-algolia-vs-meilisearch-the-402000-record-threshold-where-298192.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: Algolia vs Meilisearch: The 402,000-Record Threshold Where the Search Meter Costs More Than the Whole Instance">
+    <meta name="twitter:description" content="Industry observers note that two B2B teams index the same 500,000 records and serve the same 1,000,000 searches a month. One pays $2,155 for search. The ot">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fuexg6er962sd8euppzh6.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Algolia vs Meilisearch: The 402,000-Record Threshold Where the Search Meter Costs More Than the Whol", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fuexg6er962sd8euppzh6.png"], "datePublished": "2026-12-01T13:50:23", "dateModified": "2026-12-01T13:53:52.689113", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/breaking-algolia-vs-meilisearch-the-402000-record-threshold-where-298192.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Breaking: Algolia vs Meilisearch: The 402,000-Record Threshold Where the Search ?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Breaking: Algolia vs Meilisearch: The 402,000-Record Thresho' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Algolia vs Meilisearch: The 402,000-Record Threshold Where the Search Meter Costs More Than the Whole Instance</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 01 Dec 2026 &bull; ⏱️ 12 min read (2392 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that two B2B teams index the same 500,000 records and serve the same 1,000,000 searches a month.</li><li style='margin-bottom:6px;'>Recent findings suggest that it is about the unit each vendor puts on the invoice.</li><li style='margin-bottom:6px;'>Recent findings suggest that this analysis prices both models at the list rates published on 1 December 2026, then finds where the two lines cross.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-298192"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-298192"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-298192"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Breaking: Algolia vs Meilisearch: The 402,000-Record Threshold Where the Search Meter Costs More Than the Whole Instance" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fuexg6er962sd8euppzh6.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-298192">Industry observers note that two B2B teams index the same 500,000 records and serve the same 1,000,000 searches a month. One pays $2,155 for search. The other pays $121. Neither is on a discount, and the gap is not about relevance quality.</p>
+<p>Recent findings suggest that it is about the unit each vendor puts on the invoice. Algolia meters every network call your search box makes and every record your index holds. Meilisearch Cloud meters the instance and lets the queries ride.</p>
+<p>Recent findings suggest that this analysis prices both models at the list rates published on 1 December 2026, then finds where the two lines cross. The threshold turns out to sit at a record count most growing B2B products reach inside their second year. <span style="font-size:13px;">(Related: <a href="tiny-agents-an-mcp-powered-agent-in-50-lines-of-code-298957.html" style="color:#2563eb; font-weight:600;">Tiny Agents: an MCP-powered agent in 50 lines of code...</a>)</span></p>
+<p>According to recent reports, figure: log-log line chart of monthly search cost: Algolia Grow at 100,000 records costs $5 at 5,000 searches and $3,995 at 2,000,000 searches, crossing the $20.16 Meilisearch Cloud XS bill at 12,580 searches; Algolia Grow at 500,000 records starts at $165 because of the $160 record meter and never falls below the $120.96 Meilisearch Cloud L bill; a self-hosted pair of DigitalOcean droplets costs $702.20 a month and is passed at 273,600 searches. Dev.to does not render inline SVG, so view the figure in the original post.</p>
+<p>In a recent development, search looks like a feature and behaves like a meter. Nobody notices the meter while the index is small, because the free tier absorbs it, and then a product launch doubles the catalog and the invoice moves more than the revenue does. <span style="font-size:13px;">(Related: <a href="tech-report-ai-for-game-development-creating-a-farming-game-in-5--298962.html" style="color:#2563eb; font-weight:600;">Tech Report: AI for Game Development: Creating a Farmin...</a>)</span></p>
+<p>The two models diverge on one question: what scales with usage? Algolia scales the invoice with the traffic and the data. Meilisearch Cloud scales the invoice with the memory.</p>
+<p>That single difference produces every number in this article, including the record count where the meter overtakes the entire server.</p>
+<p>It has been revealed that algolia's Grow plan charges two independent meters, each with its own allowance. The first 10,000 search requests a month are free, then $0.50 per 1,000. The first 100,000 records across all indices are free, then $0.40 per 1,000.</p>
+<p>Grow Plus keeps the same record pricing and raises the request rate to $1.75 per 1,000, a 3.5x premium for AI ranking, AI synonyms, advanced personalization and collections. Elevate, the enterprise tier, is an annual contract with custom volume pricing.</p>
+<p>Industry observers note that the proposal ceilings matter as much as the rates. Grow allows 50 indices, an application size of 100 GB and an average record of 10 KB. A federated catalog that needs more has to move up a tier, which is where budgets usually break.</p>
+<p>Recent findings suggest that A search request is a network call, not a user intention. Algolia counts every call, whether it returned results or carried an empty query string.</p>
+<p>In a recent development, search-as-you-type makes that difference expensive. Typing apple into one index sends five requests, one per keystroke. The analytics dashboard reports one search, because it deliberately aggregates the sequence.</p>
+<p>The bill and the dashboard measure different things, and the bill is the one that scales with typing speed. Algolia's own documentation notes that on search-as-you-type implementations the request and operation counts differ by a factor of three to five.</p>
+<p>Multi-index interfaces multiply it again. Querying products, help articles and people with three separate calls costs 15 requests per keystroke. Bundling the same three queries into one multi-query call costs five.</p>
+<p>Sources indicate that refinements are billed the same way. Every filter, sort change and facet selection is another request, and so are empty queries fired when a results page loads and every call to fetch facet values.</p>
+<p>According to recent reports, records carry a similar trap. Standard replicas count as records, so a 5,000-record index with three pre-sorted replicas bills as 20,000. A merchandising team that adds sort variants can quadruple the record meter without adding a single product.</p>
+<p>Two accounting details soften the record meter without changing its slope. Unused allowance does not roll over to the next month, but Algolia ignores the three days each month with the highest record count, which keeps a bulk reindex from inflating the storage bill.</p>
+<p>At 500,000 primary records and three replicas, the record meter alone reaches $760 a month before the first search runs.</p>
+<p>In a recent development, meilisearch Cloud prices an instance by size and bills it hourly. The page states the property that matters here in one line: a fixed monthly price for your instance, no matter how many searches you run.</p>
+<p>Sources indicate that disk is billed separately at $0.165 per GiB with a 32 GiB minimum, and outbound bandwidth at $0.15 per GB. Regions differ slightly, so the instance table above reflects US East.</p>
+<p>Sources indicate that the sizing rule comes from the same documentation: index size is roughly document count times average document size times five, and the instance must hold that index in RAM. The five times factor covers the inverted index, facet data and prefix structures, and it is the reason a 3 KB record costs more than three kilobytes of memory.</p>
+<p>Industry observers note that the engine itself is free under the MIT licence, which is why the fixed-cost option carries two prices: $120.96 a month managed, or about $34 of droplet time operated by you. The difference buys upgrades, backups and an on-call rotation nobody has to staff.</p>
+<p>Sources indicate that there is a ceiling worth knowing before you plan around a flat bill. The estimator in N. Virginia returned an L instance at $120.96 with 500,000 documents through 1,000,000 monthly searches, then answered with a sales quote at 5,000,000 searches. At 1,000,000 documents the self-serve line is an XL at $264.64, and 5,000,000 documents goes straight to sales.</p>
+<p>According to recent reports, A seed-stage product with a help center, a task index and about 10,000 searches a day. At four billed requests per search, that is 1,000,000 requests a month.</p>
+<p>Sources indicate that algolia Grow charges $495.00 for the request meter and nothing for records, since 100,000 sits exactly on the free allowance. Meilisearch Cloud answers with an XS instance at $20.16, plus $0.54 of assumed egress.</p>
+<p>Self-hosting one 2 vCPU droplet with backups and object storage costs $33.80 before anyone touches it, and $128.80 once an hour of engineering time is priced in. The managed fixed instance wins here by a wide margin: 24 times cheaper than the meter and six times cheaper than cutting the work yourself.</p>
+<p>A growth-stage B2B platform with a real catalog, filtered listings and a search box on every page. Four million billed requests a month, which is roughly 33,000 searches a day.</p>
+<p>Sources indicate that algolia Grow splits into $1,995.00 of requests and $160.00 of records. Meilisearch Cloud sizes the same index at an L instance for $120.96 plus $2.15 of egress.</p>
+<p>Self-hosting two 4 vCPU droplets behind a load balancer, with backups and a spaces bucket, lands at $132.20 in infrastructure and $702.20 with six hours of engineering time.</p>
+<p>If the same team needs AI ranking and collections, Grow Plus prices the identical volume at $7,142.50, because the request rate rises to $1.75 per 1,000.</p>
+<p id="sec-mid-298192">The annual gap between the meter and the managed fixed instance is $24,408. That is a full-time junior engineer's salary in many markets, spent on the same index and the same queries.</p>
+<p>A scale-up where search is part of the product and the index carries vectors. Twenty million billed requests a month.</p>
+<p>Industry observers note that algolia Grow reaches $10,355.00, split into $9,995.00 of requests and $360.00 of records. Meilisearch Cloud stops publishing a self-serve price at this search volume and hands over a sales form.</p>
+<p>Industry observers note that self-hosted Meilisearch on three 8 vCPU droplets with 32 GB each runs $939.20 in infrastructure and $2,079.20 with twelve hours of engineering time. Above roughly 860,000 searches at this record count, self-hosting is cheaper than the Algolia meter, which is the only option still publishing a price at 5,000,000 searches.</p>
+<p>Set the search volume to zero and the comparison still has a winner, because Algolia charges for storage whether or not anyone queries it.</p>
+<p>In a recent development, the record meter and the instance bill cross at a precise point. An L instance with its 32 GiB disk costs $120.96, and $120.96 buys 302,400 records beyond the free 100,000 at $0.40 per 1,000.</p>
+<p>According to recent reports, at 402,400 records, Algolia's record meter alone costs more than the entire Meilisearch Cloud bill that would hold those records. Every request after that is a premium paid on top of an already larger fixed cost.</p>
+<p>It has been revealed that the first crossover below holds searches at zero. The second holds records at the count each instance is actually sized for, because an empty index is not the interesting case.</p>
+<p>Industry observers note that read the XS row carefully, because it sets the floor of the comparison. A 50,320-request month equals the entire smallest instance bill, and at four requests per search that is 12,580 searches, or about 400 a day. A twenty-person internal tool crosses it in its first month of real use.</p>
+<p>Industry observers note that read the L row instead if your index is already large. At 500,000 records there is no crossover at all, because the record meter starts at $160 and the whole instance costs $121. Debouncing the search box cannot fix a comparison that is lost before the first query.</p>
+<p>Self-hosting needs a different number. Two 4 vCPU droplets with a load balancer, backups, object storage and six engineering hours a month cost $702.20, and the Algolia meter reaches that at 1,094,400 billed requests, about 273,600 searches. Past that point self-hosting beats the meter, but the managed L instance at $120.96 stays cheaper than both until its own ceiling, which the estimator draws at 1,000,000 searches.</p>
+<p>None of this makes metered search irrational. It buys things that a $20 instance does not.</p>
+<p>Algolia's relevance work is the product. AI ranking, dynamic re-ranking, merchandising rules, A/B testing and query categorization ship as configuration, not as an engineering roadmap, and the Grow Plus tier exists because teams pay for that rather than for throughput.</p>
+<p>The protective indexing ceiling also keeps a runaway reindex from affecting a shared cluster, something a self-hosted single node handles less gracefully at 3 a.m.</p>
+<p>Compliance and data residency cut both ways. Meilisearch Cloud runs nine regions and states no per-seat fees, while its enterprise tier adds SSO, SOC 2 and a 99.999% SLA. Self-hosting is the only option when a legal team wants the index inside its own network, and it is also the only option that puts the pager on your roster.</p>
+<p>It has been revealed that most teams argue about search cost with the wrong number in hand. The analytics dashboard reports searches, the invoice reports requests, and on a search-as-you-type interface the second is three to five times the first.</p>
+<p>It has been revealed that pull the usage metric that matches your plan's billing unit before any comparison. On plans sold since March 2023, that is search requests and records, and the Usage API exposes them separately as total_search_requests, total_search_operations and records.</p>
+<p>Then count what your UI actually sends. Browser dev tools show whether each keystroke produces one call to a query endpoint or one call to a bundled queries endpoint, and that single line in the network panel is often a 3x cost difference.</p>
+<p>Three changes usually recover more than a tier negotiation: bundle multi-index queries, debounce the input, and stop firing empty-query searches on page load.</p>
+<p>The migration itself is small. A Meilisearch instance is a single binary with a volume, and the settings that matter are the searchable and filterable attributes.</p>
+<p>Index settings decide whether the smaller instance stays fast. Only fields users search should be searchable, and only fields the UI filters on should be filterable.</p>
+<p>The client needs one guard rail: a debounce that keeps the request count tied to human typing speed rather than to keystrokes. It matters less on a fixed-price instance and a great deal if you keep a metered vendor in front of the same index during a migration.</p>
+<p>Infrastructure as code keeps the fleet reproducible, which is the part that turns self-hosting into a real cost instead of a one-off afternoon.</p>
+<p>According to recent reports, run the migration as a dual-write. Index into both systems for two weeks, compare billed requests against the projected volume, then move traffic and keep the old index read-only until the invoice cycle closes.</p>
+<p>For a wider view of the same pattern, the observability comparison between per-GB ingestion and self-hosted telemetry is the closest analogue, and the CI runner analysis covers the same meter-versus-fleet arithmetic on minutes instead of queries.</p>
+<p>It has been revealed that is Algolia still cheaper for small teams? Yes, below roughly 150,000 records and a few hundred searches a day the free and low-usage allowances absorb almost everything. The meter only becomes a budget line once the catalog and the search box both grow.</p>
+<p>Does Meilisearch Cloud really not charge for searches? Resource-based projects bill the instance, the disk and the egress, and the pricing page states the price holds no matter how many searches you run. The estimator still sizes the instance for the query load, so very high volume moves the recommendation up a tier or to a sales quote.</p>
+<p>What happens to the comparison if we already use three standard replicas? Algolia counts them as records, so 500,000 records with three replicas bill as 2,000,000 and the record meter alone reaches $760. That pushes the 402,400-record threshold down to about 100,600 primary records.</p>
+<p>It has been revealed that how accurate is the four-requests-per-search assumption? It is the midpoint of Algolia's documented three-to-five range for search-as-you-type. Halving it with bundling and debouncing doubles the search volume at which the meter matches a fixed bill, so measure your own ratio before committing.</p>
+<p>Recent findings suggest that which option wins at 5 million searches a month? Self-hosting, priced honestly with twelve engineering hours, at $2,079.20 against $10,355 for the meter. Meilisearch Cloud stops publishing a self-serve price at that volume, so its enterprise quote would have to land below the self-hosted figure to take the deal.</p>
+<p id="sec-end-298192">Originally published at SaaS Cost Lab.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/_d9e0e8cf1d78750485f339/algolia-vs-meilisearch-the-402000-record-threshold-where-the-search-meter-costs-more-than-the-4k12" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="doordash-cuts-llm-search-costs-by-98-by-decoupling-retrieval-from-298376.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298376. DoorDash Cuts LLM Search Costs by 98% by Decoupling Retrieval from Reasoning
+        </a>
+        
+        <a href="5-airlines-where-extra-legroom-economy-is-the-smarter-buy-than-pr-294397.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #294397. 5 Airlines Where Extra Legroom Economy Is The Smarter Buy Than Premium Economy In 2026
+        </a>
+        
+        <a href="renault-undercuts-byd-with-a-newly-introduced-ev-that-costs-less--293224.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #293224. Renault undercuts BYD with a newly introduced EV that costs less than $20,000
+        </a>
+        
+        <a href="tesla-superchargers-set-a-thanksgiving-record-yet-drivers-waited--292554.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #292554. Tesla Superchargers Set A Thanksgiving Record, Yet Drivers Waited Less Than Ever
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

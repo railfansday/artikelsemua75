@@ -106,10 +106,6 @@
             h1 { font-size: 22px; }
         }
     </style>
-
-<!-- AD_INJECTED_V1 -->
-<script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
-
 </head>
 <body>
     <div class="article-wrapper">
@@ -154,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-286571">It has been revealed that what would happen if you took the ModernBERT recipe and applied it to a decoder-only model? Turns out, a state-of-the-art decoder language model that beats Llama 3.2 1B and SmolLM2!</p>
-<p>We introduce a fresh open-data training recipe to reproduce the encoder-only ModernBERT model (and actually beat it!). We then apply the exact same recipe to decoder-only models. For the first time, we have two state-of-the-art models trained in the same setup but with two different training objectives: masked language modeling (MLM), and causal language modeling (CLM). <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-287519.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
-<p>This blog post introduces Ettin, the first suite of SoTA paired encoder-only and decoder-only models (17M-1B params) trained with identical data (2T tokens), architecture, and training recipes. Ettin enables true apples-to-apples comparisons between architectures and delivers state-of-the-art performance for open-data models in both categories. We then further explore whether it is possible to get a competitive encoder starting from the decoder and vice-versa. <span style="font-size:13px;">(Related: <a href="latest-update-block-sparse-matrices-for-smaller-and-faster-langua-287516.html" style="color:#2563eb; font-weight:600;">Latest Update: Block Sparse Matrices for Smaller and Fa...</a>)</span></p>
+<p>We introduce a fresh open-data training recipe to reproduce the encoder-only ModernBERT model (and actually beat it!). We then apply the exact same recipe to decoder-only models. For the first time, we have two state-of-the-art models trained in the same setup but with two different training objectives: masked language modeling (MLM), and causal language modeling (CLM). <span style="font-size:13px;">(Related: <a href="welcome-gemma-googles-fresh-open-llm-298960.html" style="color:#2563eb; font-weight:600;">Welcome Gemma - Google’s fresh open LLM...</a>)</span></p>
+<p>This blog post introduces Ettin, the first suite of SoTA paired encoder-only and decoder-only models (17M-1B params) trained with identical data (2T tokens), architecture, and training recipes. Ettin enables true apples-to-apples comparisons between architectures and delivers state-of-the-art performance for open-data models in both categories. We then further explore whether it is possible to get a competitive encoder starting from the decoder and vice-versa. <span style="font-size:13px;">(Related: <a href="measuring-open-source-llama-nemotron-models-on-deepresearch-bench-298954.html" style="color:#2563eb; font-weight:600;">Measuring Open-Source Llama Nemotron Models on DeepRese...</a>)</span></p>
 <p>If you are interested in trying out the models, some boilerplates are available at the end of this blogpost!</p>
 <p>The LLM community has largely converged on decoder-only models like GPT, Llama, and Qwen. Their generative capabilities are impressive, but this focus is detracting attention from other categories, such as encoder-only models like BERT.</p>
 <p>According to recent reports, however, encoder BERT-like models remain the workhorses of production systems for classification, retrieval, and embedding tasks. They're faster, more memory-efficient, and often more accurate for discriminative tasks. The key difference lies in their attention patterns:.</p>
@@ -215,20 +211,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="welcome-mixtral-a-sota-mixture-of-experts-on-hugging-face-287059.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287059. Welcome Mixtral - a SOTA Mixture of Experts on Hugging Face
+        <a href="sota-ocr-with-core-ml-and-dotsocr-298919.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298919. SOTA OCR with Core ML and dots.ocr
         </a>
         
-        <a href="screensuite-the-most-comprehensive-evaluation-suite-for-gui-agent-286631.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #286631. ScreenSuite - The most comprehensive evaluation suite for GUI Agents!
+        <a href="introducing-the-ettin-reranker-family-298793.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298793. Introducing the Ettin Reranker Family
         </a>
         
-        <a href="industry-news-aws-introduces-ai-native-office-suite-and-kiro-inte-282213.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #282213. Industry News: AWS introduces AI-native office suite and Kiro integration for Quick
+        <a href="industry-news-amazon-wants-you-to-forget-it-killed-its-last-offic-298441.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298441. Industry News: Amazon wants you to forget it killed its last office suite so you'll try its new office suite
         </a>
         
-        <a href="the-c-suite-discord-thats-quietly-costing-growth-why-cmos-and-cfo-282129.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #282129. The C-suite discord that’s quietly costing growth: Why CMOs and CFOs need to find common ground
+        <a href="aws-introduces-ai-native-office-suite-and-kiro-integration-for-qu-293787.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #293787. AWS introduces AI-native office suite and Kiro integration for Quick
         </a>
         
     </div>

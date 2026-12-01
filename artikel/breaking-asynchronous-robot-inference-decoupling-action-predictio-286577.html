@@ -106,10 +106,6 @@
             h1 { font-size: 22px; }
         }
     </style>
-
-<!-- AD_INJECTED_V1 -->
-<script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
-
 </head>
 <body>
     <div class="article-wrapper">
@@ -156,8 +152,8 @@ Robotic policies are increasingly bulky, and predict chunks of future actions ra
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-286577">Industry observers note that TL;DR
 Robotic policies are increasingly bulky, and predict chunks of future actions rather than a single next action. This results in the robot being idle while awaiting new actions to perform, introducing noticeable lags at execution, and lacking responsiveness. Asynchronous inference tightens the control loop, removing lags at runtime and resulting in more adaptive control by decoupling action prediction from action execution. In this blog post, we cover the basics behind async inference, and how it can be used to improve the performance of robotic policies in the real-world.</p>
-<p>Get started with async inference by following our tutorial. <span style="font-size:13px;">(Related: <a href="industry-news-how-we-sped-up-transformer-inference-100x-for-api-c-287511.html" style="color:#2563eb; font-weight:600;">Industry News: How we sped up transformer inference 100...</a>)</span></p>
-<p>Sequential inference (first) versus async inference (second). Allowing for replanning and a tighter control loop, async inference results in (1) attempts at recovery, and (2) a ~2x speedup in task completion. Sequential inference keeps acting out the current action chunk even after failure to grasp the object, while async inference can replan and act the new action chunk. Both setups use the same policy! <span style="font-size:13px;">(Related: <a href="how-to-start-a-side-business-while-working-full-time-287530.html" style="color:#2563eb; font-weight:600;">How to Start a Side Business While Working Full-Time...</a>)</span></p>
+<p>Get started with async inference by following our tutorial. <span style="font-size:13px;">(Related: <a href="public-ai-on-hugging-face-inference-providers-298930.html" style="color:#2563eb; font-weight:600;">Public AI on Hugging Face Inference Providers 🔥...</a>)</span></p>
+<p>Sequential inference (first) versus async inference (second). Allowing for replanning and a tighter control loop, async inference results in (1) attempts at recovery, and (2) a ~2x speedup in task completion. Sequential inference keeps acting out the current action chunk even after failure to grasp the object, while async inference can replan and act the new action chunk. Both setups use the same policy! <span style="font-size:13px;">(Related: <a href="scaleway-on-hugging-face-inference-providers-298928.html" style="color:#2563eb; font-weight:600;">Scaleway on Hugging Face Inference Providers 🔥...</a>)</span></p>
 <p>With async inference, we decouple action execution from action prediction. This is particularly relevant considering the tendency of currently popular models like [ACT], [OpenVLA], [PI0], and [SmolVLA] to be outputting chunks of actions at:t+Ha_{t:t+H}at:t+H​ rather than single actions ata_tat​ given an observation oto_tot​. Convince yourself of this by running all these models using LeRobot.</p>
 <p>It has been revealed that using chunks sequentially results in (1) lags at runtime, impacting task execution time and (2) lack of responsiveness, due to acting widely open-loop. Asynchronous inference mitigates both these limitations by decoupling action prediction from action execution. We introduced asynchronous inference in SmolVLA, and found it to result in a ~2x speed-up in task completion time with comparable task success rate.</p>
 <p>In particular, we design a 2-component system where policy inference and action execution are performed in two different processes, possibly on two different machines connected through the network:.</p>
@@ -231,16 +227,16 @@ results in different behaviours:.</p>
             📰 #286739. π0 and π0-FAST: Vision-Language-Action Models for General Robot Control
         </a>
         
-        <a href="industry-news-how-we-sped-up-transformer-inference-100x-for-api-c-287511.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287511. Industry News: How we sped up transformer inference 100x for 🤗 API customers
+        <a href="public-ai-on-hugging-face-inference-providers-298930.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298930. Public AI on Hugging Face Inference Providers 🔥
         </a>
         
-        <a href="tech-report-scaling-up-bert-inference-on-cpu-part-1-287498.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287498. Tech Report: Scaling-up BERT Inference on CPU (Part 1)
+        <a href="scaleway-on-hugging-face-inference-providers-298928.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298928. Scaleway on Hugging Face Inference Providers 🔥
         </a>
         
-        <a href="few-shot-learning-in-practice-gpt-neo-and-the-accelerated-inferen-287496.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287496. Few-shot learning in practice: GPT-Neo and the 🤗 Accelerated Inference API
+        <a href="lerobot-v040-supercharging-oss-robot-learning-298907.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298907. LeRobot v0.4.0: Supercharging OSS Robot Learning
         </a>
         
     </div>

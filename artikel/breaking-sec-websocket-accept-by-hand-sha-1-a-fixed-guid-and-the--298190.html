@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Sec-WebSocket-Accept by hand: SHA-1, a fixed GUID, and the RFC example that ends in the wrong letter</title>
+    <meta name="description" content="Sources indicate that if you write your own WebSocket server, put one behind a custom proxy, or run one on a microcontroller, the first bug you are likely ">
+    <meta name="keywords" content="value, bytes, websocket, accept, server, example, character, ends">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/breaking-sec-websocket-accept-by-hand-sha-1-a-fixed-guid-and-the--298190.html">
+    
+    <meta property="og:title" content="Breaking: Sec-WebSocket-Accept by hand: SHA-1, a fixed GUID, and the RFC example that ends in the wrong letter">
+    <meta property="og:description" content="Sources indicate that if you write your own WebSocket server, put one behind a custom proxy, or run one on a microcontroller, the first bug you are likely ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbagmkgpsilaz5zuubgqn.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/breaking-sec-websocket-accept-by-hand-sha-1-a-fixed-guid-and-the--298190.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: Sec-WebSocket-Accept by hand: SHA-1, a fixed GUID, and the RFC example that ends in the wrong letter">
+    <meta name="twitter:description" content="Sources indicate that if you write your own WebSocket server, put one behind a custom proxy, or run one on a microcontroller, the first bug you are likely ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbagmkgpsilaz5zuubgqn.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Sec-WebSocket-Accept by hand: SHA-1, a fixed GUID, and the RFC example that ends in the wrong letter", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbagmkgpsilaz5zuubgqn.png"], "datePublished": "2026-12-01T13:50:24", "dateModified": "2026-12-01T13:53:52.468606", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/breaking-sec-websocket-accept-by-hand-sha-1-a-fixed-guid-and-the--298190.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Breaking: Sec-WebSocket-Accept by hand: SHA-1, a fixed GUID, and the RFC example?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in Business & Policy originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Breaking: Sec-WebSocket-Accept by hand: SHA-1, a fixed GUID,' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the Business & Policy section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">Business & Policy</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Sec-WebSocket-Accept by hand: SHA-1, a fixed GUID, and the RFC example that ends in the wrong letter</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 01 Dec 2026 &bull; ⏱️ 4 min read (702 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that if you write your own WebSocket server, put one behind a custom proxy, or run one on a microcontroller, the first bug you are likely to hit is the handshake.</li><li style='margin-bottom:6px;'>Recent findings suggest that the rule takes one line, but there are a few ways to get it subtly wrong.</li><li style='margin-bottom:6px;'>It has been revealed that all values below come from the RFC's published example or from synthetic keys we generated.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-298190"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-298190"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-298190"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Breaking: Sec-WebSocket-Accept by hand: SHA-1, a fixed GUID, and the RFC example that ends in the wrong letter" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbagmkgpsilaz5zuubgqn.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-298190">Sources indicate that if you write your own WebSocket server, put one behind a custom proxy, or run one on a microcontroller, the first bug you are likely to hit is the handshake. The browser sends a Sec-WebSocket-Key. Your server answers with a Sec-WebSocket-Accept. If that answer is off by even one character, the connection never opens. Chromium's handshake code reports it as Incorrect 'Sec-WebSocket-Accept' header value.</p>
+<p>Recent findings suggest that the rule takes one line, but there are a few ways to get it subtly wrong. Below we compute it by hand, reproduce four common mistakes with real output, and look at a known erratum in the RFC's own example.</p>
+<p>It has been revealed that all values below come from the RFC's published example or from synthetic keys we generated. All outputs were produced by running the code shown in Node.js 24, and cross-checked in Python 3. <span style="font-size:13px;">(Related: <a href="implementing-mcp-servers-in-python-an-ai-shopping-assistant-with--298956.html" style="color:#2563eb; font-weight:600;">Implementing MCP Servers in Python: An AI Shopping Assi...</a>)</span></p>
+<p>That is exactly the value printed in RFC 6455, section 1.3.</p>
+<p>Sources indicate that the key dGhlIHNhbXBsZSBub25jZQ== is 24 characters long. Decoded, it is 16 bytes:.</p>
+<p>Sources indicate that the RFC requires the key to be a base64-encoded random 16-byte nonce (section 4.1). The server does not need to decode it, though. It only needs to hash the text:.</p>
+<p>SHA-1 of that string, in hex (40 characters = 20 bytes):.</p>
+<p>The same 20 bytes in Base64 (28 characters, one =):.</p>
+<p>Same RFC key, four broken implementations:.</p>
+<p>Recent findings suggest that the first one is the easiest to spot: a correct accept value is always 28 characters and ends in a single =. A 56-character value starting with YjM3 means you encoded the text "b37a..." rather than the bytes. In Node that usually comes from digest('hex') followed by Buffer.from(hex).toString('base64'). Without the second argument, Buffer.from treats the hex as UTF-8 text. Either call digest('base64') directly or use Buffer.from(hex, 'hex').</p>
+<p>The other three give a 28-character value that looks fine, which is why they take longer to find.</p>
+<p id="sec-mid-298190">We ran a tiny http server that answers the upgrade event with one of three accept values, and connected to it with Node 24's built-in WebSocket client:.</p>
+<p>Result: the correct value fired open. The hex-then-Base64 value and the decode-first value both fired error, and the connection never opened. The client generated a fresh 16-byte key each time, as the RFC requires. <span style="font-size:13px;">(Related: <a href="welcome-gemma-googles-fresh-open-llm-298960.html" style="color:#2563eb; font-weight:600;">Welcome Gemma - Google’s fresh open LLM...</a>)</span></p>
+<p>RFC 6455 section 4.1 also gives an example key: the bytes 0x01 to 0x10 should be sent as AQIDBAUGBwgJCgsMDQ4PEC==.</p>
+<p>That is not what a correct encoder produces. Encode those 16 bytes yourself and you get AQIDBAUGBwgJCgsMDQ4PEA==, ending in A, not C. The RFC Editor lists this as verified Errata ID 3150: the example was made by an encoder that did not set the unused padding bits to zero.</p>
+<p>Why does this matter for a server?</p>
+<p>Both strings decode to the same 16 bytes in lenient decoders (browser atob, Node Buffer, Python base64.b64decode). But they are different strings, so they hash to different accept values. A server that "normalises" the key by decoding and re-encoding it would send C/0nâ€¦ to a client that sent â€¦PEC== and expects OfS0â€¦. The fix is the rule itself: hash the exact header text you received, trimmed of surrounding whitespace, and nothing else.</p>
+<p>According to recent reports, one more sanity check that follows from the errata note. A 16-byte key always ends in two =, and the character before them can only be A, Q, g or w. We generated 20,000 random keys with crypto.randomBytes(16) and saw exactly those four endings. If you log a key that ends in some other letter, the client's encoder is non-standard. That is fine as long as you hash the string as received.</p>
+<p>If you have a hex digest from a log or a sha1sum and want to check the Base64 form without writing code, the Hex â†” Base64 page does it in the browser:.</p>
+<p>Sources indicate that one tip from testing: paste only the hex digits. The converter drops every non-hex character. A prefix like 0x triggers an odd-length error, and a prefix like sha1= quietly leaves its a and 1 in the input, which changes the output.</p>
+<p>Tool: https://base64decodetool.com/hex/.</p>
+<p id="sec-end-298190">Disclosure: this tool is from Mind vs Drive, the team behind this account.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/mind_vsdrive_30e41cb9738/sec-websocket-accept-by-hand-sha-1-a-fixed-guid-and-the-rfc-example-that-ends-in-the-wrong-letter-16n2" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-5-things-most-developers-get-wrong-when-turning-image-298705.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298705. Tech Report: 5 Things Most Developers Get Wrong When Turning Images into HTML
+        </a>
+        
+        <a href="breaking-how-sd-card-photo-and-video-recovery-works-a-practical-g-298584.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298584. Breaking: How SD Card Photo and Video Recovery Works: A Practical Guide With a JPEG Carving Example
+        </a>
+        
+        <a href="latest-update-google-claims-it-has-fixed-geminis-ram-usage-error--298582.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298582. Latest Update: Google claims it has fixed Gemini’s RAM usage error in Chrome
+        </a>
+        
+        <a href="latest-update-how-to-build-an-accessible-multi-step-form-a-practi-298536.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298536. Latest Update: How to Build an Accessible Multi Step Form: A Practical Guide With a Vanilla JavaScript Example
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

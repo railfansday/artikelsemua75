@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>resilience4cata 1.1.1: what the first weeks of 1.0 fixed</title>
+    <meta name="description" content="It has been revealed that resilience4cata 1.1.1 is on Maven Central. Together with 1.1.0, it brings nine fixes since 1.0.0. All of them are compatible: the">
+    <meta name="keywords" content="timeout, time, them, were, change, guide, clock, every">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/resilience4cata-111-what-the-first-weeks-of-10-fixed-298169.html">
+    
+    <meta property="og:title" content="resilience4cata 1.1.1: what the first weeks of 1.0 fixed">
+    <meta property="og:description" content="It has been revealed that resilience4cata 1.1.1 is on Maven Central. Together with 1.1.0, it brings nine fixes since 1.0.0. All of them are compatible: the">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgmyill96ce6q64skd2qz.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/resilience4cata-111-what-the-first-weeks-of-10-fixed-298169.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="resilience4cata 1.1.1: what the first weeks of 1.0 fixed">
+    <meta name="twitter:description" content="It has been revealed that resilience4cata 1.1.1 is on Maven Central. Together with 1.1.0, it brings nine fixes since 1.0.0. All of them are compatible: the">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgmyill96ce6q64skd2qz.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "resilience4cata 1.1.1: what the first weeks of 1.0 fixed", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgmyill96ce6q64skd2qz.png"], "datePublished": "2026-12-01T13:51:28", "dateModified": "2026-12-01T13:53:51.329615", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/resilience4cata-111-what-the-first-weeks-of-10-fixed-298169.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding resilience4cata 1.1.1: what the first weeks of 1.0 fixed?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'resilience4cata 1.1.1: what the first weeks of 1.0 fixed' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>resilience4cata 1.1.1: what the first weeks of 1.0 fixed</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 01 Dec 2026 &bull; ⏱️ 2 min read (480 words, 📖 Standard)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that resilience4cata 1.1.1 is on Maven Central.</li><li style='margin-bottom:6px;'>If you haven't seen it before: resilience4cata gives you retry, circuit breaker, rate limiter, timeout, bulkhead, fallback, hedging and an adaptive concurrency limit for Java 21+.</li><li style='margin-bottom:6px;'>Recent findings suggest that some of these bugs were found by going through Resilience4j's test suite and checking the same cases here.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-298169"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-298169"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-298169"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="resilience4cata 1.1.1: what the first weeks of 1.0 fixed" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgmyill96ce6q64skd2qz.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-298169">It has been revealed that resilience4cata 1.1.1 is on Maven Central. Together with 1.1.0, it brings nine fixes since 1.0.0. All of them are compatible: the API, the generated code and the configuration keys are unchanged, so upgrading is a version bump.</p>
+<p>If you haven't seen it before: resilience4cata gives you retry, circuit breaker, rate limiter, timeout, bulkhead, fallback, hedging and an adaptive concurrency limit for Java 21+. You write them as annotations, and an annotation processor turns them into plain Java at compile time, with no proxies, aspects or agents. <span style="font-size:13px;">(Related: <a href="tiny-agents-an-mcp-powered-agent-in-50-lines-of-code-298957.html" style="color:#2563eb; font-weight:600;">Tiny Agents: an MCP-powered agent in 50 lines of code...</a>)</span></p>
+<p>Recent findings suggest that some of these bugs were found by going through Resilience4j's test suite and checking the same cases here. Here is what changed, grouped by where you would have noticed it.</p>
+<p>The first one is the only change of behaviour in these releases. If your breaker thresholds were tuned around streams that were never recorded, it may now see more successes than before. The Flux section of the Reactor guide describes the rule. <span style="font-size:13px;">(Related: <a href="accelerate-nd-parallel-a-guide-to-efficient-multi-gpu-training-298951.html" style="color:#2563eb; font-weight:600;">Accelerate ND-Parallel: A guide to Efficient Multi-GPU ...</a>)</span></p>
+<p>Industry observers note that synchronous timeouts are driven by a watchdog thread that sleeps in short steps and keeps a coarse clock. That clock moved forward by at most one tick per wake-up. On machines where a short sleep always lasts longer than asked, it fell behind real time, and every sync timeout with it. On GitHub's macOS VMs, a sleep of 0.75 ms took about 4 ms, and a 200 ms timeout fired after 760 ms. The weekly build on Windows and macOS caught it.</p>
+<p>Now the clock's step follows how long the watchdog actually slept, so it keeps up with real time, and a timeout still never fires early. On a machine that wakes up on time, nothing changes. See the Timeout policy.</p>
+<p>Industry observers note that nobody configures a 292-year timeout on purpose. But a value like that can come from a computation or a misread property, and the error should say which attribute is wrong.</p>
+<p id="sec-mid-298169">This one stopped applications from starting. The Micronaut guide highlighted:.</p>
+<p>According to recent reports, YAML reads an unquoted off as the boolean false, so the integration received "false" and rejected it with R4C-MN-006. Now false means off. The valid values are fail, warn and off, so an unquoted on (read as true) is still rejected, now with a hint to quote the value.</p>
+<p>Every 1.x release has to keep the compatibility promise, and CI checks it on every change:.</p>
+<p>Sources indicate that with the BOM, change its version to 1.1.1. For Maven, see the installation page. The full list is in the changelog.</p>
+<p>If you are fresh to the library, the quickstart takes about five minutes. If you use Resilience4j today, start with the migration guide.</p>
+<p>If something surprised you, or an error message didn't tell you what to do, please open an matter.</p>
+<p id="sec-end-298169">The code is Apache-2.0 on GitHub.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/fabiangftech/resilience4cata-111-what-the-first-weeks-of-10-fixed-5gni" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-hollow-knight-silksongs-first-substantial-expansion-291993.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #291993. Latest Update: Hollow Knight: Silksong's first substantial expansion, Sea of Sorrow, comes out in two weeks - and seems to include a fishing minigame
+        </a>
+        
+        <a href="anthropic-delays-ai-development-for-six-weeks-after-encryption-br-287727.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #287727. Anthropic delays AI development for six weeks after encryption breakthrough | First Thing
+        </a>
+        
+        <a href="continuous-batching-from-first-principles-298889.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298889. Continuous batching from first principles
+        </a>
+        
+        <a href="latest-update-show-dont-certify-how-to-prepare-for-your-first-dat-298849.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298849. Latest Update: Show, Don't Certify: How to Prepare for Your First Data Analyst Job
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

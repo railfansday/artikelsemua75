@@ -106,10 +106,6 @@
             h1 { font-size: 22px; }
         }
     </style>
-
-<!-- AD_INJECTED_V1 -->
-<script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
-
 </head>
 <body>
     <div class="article-wrapper">
@@ -154,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-286643">TRL supports training LLMs using GRPO, an online learning algorithm recently introduced in the DeepSeekMath paper. In GRPO, the model learns from its own outputs: it generates responses during training, receives feedback, and uses that feedback to improve itself over time.</p>
-<p>This makes generation a critical step in the training loop — and also a major bottleneck. To speed up generation, TRL integrates with vLLM. This combination lets you train powerful models more efficiently in GRPO setup. However, there’s a catch. <span style="font-size:13px;">(Related: <a href="predicting-and-detecting-failures-how-azure-strengthens-reliabili-287537.html" style="color:#2563eb; font-weight:600;">Predicting and detecting failures: How Azure strengthen...</a>)</span></p>
-<p>According to recent reports, before TRL v0.18.0, vLLM was only supported in server mode, running as a separate process on different GPUs from the training job. It communicated with the training script over HTTP, which made the setup modular and easy to use — but also introduced GPU inefficiencies. <span style="font-size:13px;">(Related: <a href="stop-treating-agents-as-one-off-projects-and-start-running-them-a-287527.html" style="color:#2563eb; font-weight:600;">Stop treating agents as one-off projects and start runn...</a>)</span></p>
+<p>This makes generation a critical step in the training loop — and also a major bottleneck. To speed up generation, TRL integrates with vLLM. This combination lets you train powerful models more efficiently in GRPO setup. However, there’s a catch. <span style="font-size:13px;">(Related: <a href="latest-update-3d-asset-generation-ai-for-game-development-3-298961.html" style="color:#2563eb; font-weight:600;">Latest Update: 3D Asset Generation: AI for Game Develop...</a>)</span></p>
+<p>According to recent reports, before TRL v0.18.0, vLLM was only supported in server mode, running as a separate process on different GPUs from the training job. It communicated with the training script over HTTP, which made the setup modular and easy to use — but also introduced GPU inefficiencies. <span style="font-size:13px;">(Related: <a href="accelerate-nd-parallel-a-guide-to-efficient-multi-gpu-training-298951.html" style="color:#2563eb; font-weight:600;">Accelerate ND-Parallel: A guide to Efficient Multi-GPU ...</a>)</span></p>
 <p>This “ping-pong” between training and generation causes:.</p>
 <p>In online learning methods like GRPO — where generation happens constantly — this inefficiency becomes even more painful. You spend more on hardware, but don't get the performance you'd expect.</p>
 <p>So, the key question becomes: Can we share the same GPUs for both training and generation, instead of separating them?</p>
@@ -275,20 +271,20 @@ Allocates gradients in a single memory block, improving memory access and reduci
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="the-technology-behind-bloom-training-287402.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287402. The Technology Behind BLOOM Training
+        <a href="breaking-vision-language-model-alignment-in-trl-298952.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298952. Breaking: Vision Language Model Alignment in TRL ⚡️
         </a>
         
-        <a href="the-shape-behind-the-einstein-problem-just-revealed-strange-new-p-287311.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287311. The shape behind the Einstein problem just revealed strange new physics
+        <a href="accelerate-nd-parallel-a-guide-to-efficient-multi-gpu-training-298951.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298951. Accelerate ND-Parallel: A guide to Efficient Multi-GPU Training
         </a>
         
-        <a href="industry-news-fine-tuning-20b-llms-with-rlhf-on-a-24gb-consumer-g-287272.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287272. Industry News: Fine-tuning 20B LLMs with RLHF on a 24GB consumer GPU
+        <a href="from-zero-to-gpu-a-guide-to-building-and-scaling-production-ready-298943.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298943. From Zero to GPU: A Guide to Building and Scaling Production-Ready CUDA Kernels
         </a>
         
-        <a href="run-a-chatgpt-like-chatbot-on-a-single-gpu-with-rocm-287229.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287229. Run a Chatgpt-like Chatbot on a Single GPU with ROCm
+        <a href="20x-faster-trl-fine-tuning-with-rapidfire-ai-298892.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #298892. 20x Faster TRL Fine-tuning with RapidFire AI
         </a>
         
     </div>

@@ -106,10 +106,6 @@
             h1 { font-size: 22px; }
         }
     </style>
-
-<!-- AD_INJECTED_V1 -->
-<script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
-
 </head>
 <body>
     <div class="article-wrapper">
@@ -171,8 +167,8 @@ Microsoft Foundry Adds an Optimization Loop for Production Agents.</p>
 									
 									3
 									min read.</p>
-<p>In a recent development, agents built on Microsoft Foundry can now learn from their own production traffic. At Ignite, Microsoft added continuous improvement to the platform, routing traces, expert annotations, and evaluation scores into an agent optimizer that proposes changes for a developer to approve. <span style="font-size:13px;">(Related: <a href="stop-treating-agents-as-one-off-projects-and-start-running-them-a-287527.html" style="color:#2563eb; font-weight:600;">Stop treating agents as one-off projects and start runn...</a>)</span></p>
-<p>It has been revealed that tina Schuchman, corporate vice president for Microsoft Foundry, declared the capabilities at Ignite as a four-stage loop: establish what good looks like, identify where the agent falls short, optimize, and validate before release. The availability differs per capability. Production insights, which group recurring failures and rank possible fixes, are generally available, as is multi-turn evaluation and tracing for agents built outside Foundry with LangGraph, LangChain, and CrewAI. The agent optimizer, the option to send an insight straight to the optimizer, annotations on traces, golden datasets, rubric evaluators with safety coverage, and Programmed Training are in preview. <span style="font-size:13px;">(Related: <a href="predicting-and-detecting-failures-how-azure-strengthens-reliabili-287537.html" style="color:#2563eb; font-weight:600;">Predicting and detecting failures: How Azure strengthen...</a>)</span></p>
+<p>In a recent development, agents built on Microsoft Foundry can now learn from their own production traffic. At Ignite, Microsoft added continuous improvement to the platform, routing traces, expert annotations, and evaluation scores into an agent optimizer that proposes changes for a developer to approve. <span style="font-size:13px;">(Related: <a href="tech-report-ai-for-game-development-creating-a-farming-game-in-5--298962.html" style="color:#2563eb; font-weight:600;">Tech Report: AI for Game Development: Creating a Farmin...</a>)</span></p>
+<p>It has been revealed that tina Schuchman, corporate vice president for Microsoft Foundry, declared the capabilities at Ignite as a four-stage loop: establish what good looks like, identify where the agent falls short, optimize, and validate before release. The availability differs per capability. Production insights, which group recurring failures and rank possible fixes, are generally available, as is multi-turn evaluation and tracing for agents built outside Foundry with LangGraph, LangChain, and CrewAI. The agent optimizer, the option to send an insight straight to the optimizer, annotations on traces, golden datasets, rubric evaluators with safety coverage, and Programmed Training are in preview. <span style="font-size:13px;">(Related: <a href="industry-news-director-of-machine-learning-insights-298966.html" style="color:#2563eb; font-weight:600;">Industry News: Director of Machine Learning Insights...</a>)</span></p>
 <p>The optimizer first appeared in private preview at Build in June. It evaluates a hosted agent against criteria the team defines, generates candidate configurations covering system instructions, skills, tool descriptions, and model choice, and ranks them so a developer can deploy the best one. According to Microsoft Learn, it supports hosted agents that use the Responses protocol, runs in every region that offers hosted agents except Norway East, and needs two models deployed in the Foundry project for each run. Microsoft also claims that its model router, which the optimizer can use for model selection, saves up to 65% compared with sending every request to a frontier model, based on its own testing.</p>
 <p>It has been revealed that in a separate engineering post, the team behind the optimizer described how they built the loop. They found that the reflector, a separate model that reads failing traces and diagnoses why the agent scored poorly, influenced results more than the agent's own model, and that a stronger reflector helped more than switching the agent between gpt-4o and gpt-4.1-mini. Developers run the loop from the Azure Developer CLI:.</p>
 <p>Sources indicate that when a fix needs more than newly introduced instructions, teams can turn to Managed Training, which Microsoft previously called managed fine-tuning, or to Programmed Training, both of which change model weights. Programmed Training divides the work, with the customer writing a Python driver that runs supervised fine-tuning or reinforcement learning on an open-weight model while Foundry executes the GPU steps underneath. In his walkthrough, security architect and Microsoft MVP Harri Jaakkonen pointed out that access requires explicit approval and that Foundry won't run arbitrary uploaded training code. He advises exhausting cheaper changes to instructions, tools, and skills first.</p>
@@ -208,20 +204,20 @@ Microsoft Foundry Adds an Optimization Loop for Production Agents.</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="meta-ads-cost-optimization-short-form-video-production-and-indust-295778.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #295778. Meta Ads Cost Optimization, Short-Form Video Production, and Industry News
+        </a>
+        
+        <a href="ibms-watsonx-orchestrate-and-aws-aim-to-move-ai-agents-from-pilot-293706.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #293706. IBM’s watsonx Orchestrate and AWS aim to move AI agents from pilots into production
+        </a>
+        
+        <a href="tech-report-salesforces-missionforce-foundry-lets-government-and--293616.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #293616. Tech Report: Salesforce’s Missionforce Foundry lets government and regulated customers build custom agents they control
+        </a>
+        
         <a href="building-the-next-generation-of-multimodal-ai-experiences-with-fa-287523.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #287523. Building the next generation of multimodal AI experiences with fal in Microsoft Foundry
-        </a>
-        
-        <a href="industry-news-continuous-improvement-comes-to-microsoft-foundry-287341.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287341. Industry News: Continuous improvement comes to Microsoft Foundry
-        </a>
-        
-        <a href="datadog-automates-incident-response-and-adds-controls-for-ai-agen-286497.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #286497. Datadog Automates Incident Response and Adds Controls for AI Agents
-        </a>
-        
-        <a href="breaking-meta-ads-cost-optimization-short-form-video-production-a-284138.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #284138. Breaking: Meta Ads Cost Optimization, Short-Form Video Production, and Industry News
         </a>
         
     </div>
