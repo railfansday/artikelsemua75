@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-298656">Large diffusion transformers can create stunning images (or even videos, audio snippets, and now text), but loading a modern text-to-image model in BF16 precision often requires 20-30 GB of VRAM, which puts these models out of reach of most consumer GPUs. Quantization is a powerful solution to this problem, and Diffusers already integrates several quantization backends such as bitsandbytes, GGUF, torchao, and Quanto, which we covered in Exploring Quantization Backends in Diffusers.</p>
-<p>Most of these backends are weight-only. This means that they store the weights in low precision and dequantize them back to high precision at compute time. This reduces memory usage significantly, but it usually does not make inference faster, and can even add a small latency overhead. <span style="font-size:13px;">(Related: <a href="public-ai-on-hugging-face-inference-providers-298930.html" style="color:#2563eb; font-weight:600;">Public AI on Hugging Face Inference Providers 🔥...</a>)</span></p>
-<p>It has been revealed that SVDQuant, the quantization method behind the popular Nunchaku inference engine, takes a different approach. It runs the main transformer layers with 4-bit weights and activations (W4A4), reducing memory while also speeding up the denoising loop. The details are covered below, but until now, using these checkpoints required a separate inference library. <span style="font-size:13px;">(Related: <a href="introducing-ai-sheets-a-tool-to-work-with-datasets-using-open-ai--298950.html" style="color:#2563eb; font-weight:600;">Introducing AI Sheets: a tool to work with datasets usi...</a>)</span></p>
+<p>Most of these backends are weight-only. This means that they store the weights in low precision and dequantize them back to high precision at compute time. This reduces memory usage significantly, but it usually does not make inference faster, and can even add a small latency overhead. <span style="font-size:13px;">(Related: <a href="industry-news-what-a-latest-definition-of-ultra-processed-means-f-310852.html" style="color:#2563eb; font-weight:600;">Industry News: What a latest definition of ‘ultra-proce...</a>)</span></p>
+<p>It has been revealed that SVDQuant, the quantization method behind the popular Nunchaku inference engine, takes a different approach. It runs the main transformer layers with 4-bit weights and activations (W4A4), reducing memory while also speeding up the denoising loop. The details are covered below, but until now, using these checkpoints required a separate inference library. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-310850.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
 <p>In a recent development, with current Diffusers, loading a Nunchaku checkpoint is as simple as calling from_pretrained(), with no local CUDA compilation required thanks to the kernels package. In addition, the companion diffuse-compressor toolkit lets you quantize fresh architectures yourself and publish them as regular Diffusers repositories.</p>
 <p>Industry observers note that first, install the requirements. You need a recent version of Diffusers and the Hugging Face kernels package:.</p>
 <p>Then load a pre-quantized pipeline like any other Diffusers model:.</p>
@@ -216,20 +216,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="diffusers-welcomes-stable-diffusion-3-298958.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #298958. Diffusers welcomes Stable Diffusion 3
+        <a href="stable-diffusion-with-diffusers-310731.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #310731. Stable Diffusion with 🧨 Diffusers
         </a>
         
-        <a href="introducing-modular-diffusers-composable-building-blocks-for-diff-298850.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #298850. Introducing Modular Diffusers - Composable Building Blocks for Diffusion Pipelines
+        <a href="training-stable-diffusion-with-dreambooth-using-diffusers-310709.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #310709. Training Stable Diffusion with Dreambooth using Diffusers
         </a>
         
-        <a href="industry-news-stable-diffusion-with-diffusers-287378.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287378. Industry News: Stable Diffusion with 🧨 Diffusers
+        <a href="swift-diffusers-fast-stable-diffusion-for-mac-310668.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #310668. Swift 🧨Diffusers - Fast Stable Diffusion for Mac
         </a>
         
-        <a href="training-stable-diffusion-with-dreambooth-using-diffusers-287349.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287349. Training Stable Diffusion with Dreambooth using Diffusers
+        <a href="accelerating-stable-diffusion-inference-on-intel-cpus-310655.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #310655. Accelerating Stable Diffusion Inference on Intel CPUs
         </a>
         
     </div>

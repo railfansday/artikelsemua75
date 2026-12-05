@@ -151,19 +151,19 @@
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-298190">Sources indicate that if you write your own WebSocket server, put one behind a custom proxy, or run one on a microcontroller, the first bug you are likely to hit is the handshake. The browser sends a Sec-WebSocket-Key. Your server answers with a Sec-WebSocket-Accept. If that answer is off by even one character, the connection never opens. Chromium's handshake code reports it as Incorrect 'Sec-WebSocket-Accept' header value.</p>
 <p>Recent findings suggest that the rule takes one line, but there are a few ways to get it subtly wrong. Below we compute it by hand, reproduce four common mistakes with real output, and look at a known erratum in the RFC's own example.</p>
-<p>It has been revealed that all values below come from the RFC's published example or from synthetic keys we generated. All outputs were produced by running the code shown in Node.js 24, and cross-checked in Python 3. <span style="font-size:13px;">(Related: <a href="implementing-mcp-servers-in-python-an-ai-shopping-assistant-with--298956.html" style="color:#2563eb; font-weight:600;">Implementing MCP Servers in Python: An AI Shopping Assi...</a>)</span></p>
+<p>It has been revealed that all values below come from the RFC's published example or from synthetic keys we generated. All outputs were produced by running the code shown in Node.js 24, and cross-checked in Python 3.</p>
 <p>That is exactly the value printed in RFC 6455, section 1.3.</p>
 <p>Sources indicate that the key dGhlIHNhbXBsZSBub25jZQ== is 24 characters long. Decoded, it is 16 bytes:.</p>
 <p>Sources indicate that the RFC requires the key to be a base64-encoded random 16-byte nonce (section 4.1). The server does not need to decode it, though. It only needs to hash the text:.</p>
 <p>SHA-1 of that string, in hex (40 characters = 20 bytes):.</p>
 <p>The same 20 bytes in Base64 (28 characters, one =):.</p>
 <p>Same RFC key, four broken implementations:.</p>
-<p>Recent findings suggest that the first one is the easiest to spot: a correct accept value is always 28 characters and ends in a single =. A 56-character value starting with YjM3 means you encoded the text "b37a..." rather than the bytes. In Node that usually comes from digest('hex') followed by Buffer.from(hex).toString('base64'). Without the second argument, Buffer.from treats the hex as UTF-8 text. Either call digest('base64') directly or use Buffer.from(hex, 'hex').</p>
+<p>Recent findings suggest that the first one is the easiest to spot: a correct accept value is always 28 characters and ends in a single =. A 56-character value starting with YjM3 means you encoded the text "b37a..." rather than the bytes. In Node that usually comes from digest('hex') followed by Buffer.from(hex).toString('base64'). Without the second argument, Buffer.from treats the hex as UTF-8 text. Either call digest('base64') directly or use Buffer.from(hex, 'hex'). <span style="font-size:13px;">(Related: <a href="industry-news-what-a-latest-definition-of-ultra-processed-means-f-310852.html" style="color:#2563eb; font-weight:600;">Industry News: What a latest definition of ‘ultra-proce...</a>)</span></p>
 <p>The other three give a 28-character value that looks fine, which is why they take longer to find.</p>
 <p id="sec-mid-298190">We ran a tiny http server that answers the upgrade event with one of three accept values, and connected to it with Node 24's built-in WebSocket client:.</p>
-<p>Result: the correct value fired open. The hex-then-Base64 value and the decode-first value both fired error, and the connection never opened. The client generated a fresh 16-byte key each time, as the RFC requires. <span style="font-size:13px;">(Related: <a href="welcome-gemma-googles-fresh-open-llm-298960.html" style="color:#2563eb; font-weight:600;">Welcome Gemma - Google’s fresh open LLM...</a>)</span></p>
+<p>Result: the correct value fired open. The hex-then-Base64 value and the decode-first value both fired error, and the connection never opened. The client generated a fresh 16-byte key each time, as the RFC requires.</p>
 <p>RFC 6455 section 4.1 also gives an example key: the bytes 0x01 to 0x10 should be sent as AQIDBAUGBwgJCgsMDQ4PEC==.</p>
-<p>That is not what a correct encoder produces. Encode those 16 bytes yourself and you get AQIDBAUGBwgJCgsMDQ4PEA==, ending in A, not C. The RFC Editor lists this as verified Errata ID 3150: the example was made by an encoder that did not set the unused padding bits to zero.</p>
+<p>That is not what a correct encoder produces. Encode those 16 bytes yourself and you get AQIDBAUGBwgJCgsMDQ4PEA==, ending in A, not C. The RFC Editor lists this as verified Errata ID 3150: the example was made by an encoder that did not set the unused padding bits to zero. <span style="font-size:13px;">(Related: <a href="transformer-based-encoder-decoder-models-310846.html" style="color:#2563eb; font-weight:600;">Transformer-based Encoder-Decoder Models...</a>)</span></p>
 <p>Why does this matter for a server?</p>
 <p>Both strings decode to the same 16 bytes in lenient decoders (browser atob, Node Buffer, Python base64.b64decode). But they are different strings, so they hash to different accept values. A server that "normalises" the key by decoding and re-encoding it would send C/0nâ€¦ to a client that sent â€¦PEC== and expects OfS0â€¦. The fix is the rule itself: hash the exact header text you received, trimmed of surrounding whitespace, and nothing else.</p>
 <p>According to recent reports, one more sanity check that follows from the errata note. A 16-byte key always ends in two =, and the character before them can only be A, Q, g or w. We generated 20,000 random keys with crypto.randomBytes(16) and saw exactly those four endings. If you log a key that ends in some other letter, the client's encoder is non-standard. That is fine as long as you hash the string as received.</p>
@@ -194,20 +194,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="tech-report-5-things-most-developers-get-wrong-when-turning-image-298705.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #298705. Tech Report: 5 Things Most Developers Get Wrong When Turning Images into HTML
+        <a href="a-guide-to-setting-up-your-own-hugging-face-leaderboard-an-end-to-310531.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #310531. A guide to setting up your own Hugging Face leaderboard: an end-to-end example with Vectara's hallucination leaderboard
         </a>
         
-        <a href="breaking-how-sd-card-photo-and-video-recovery-works-a-practical-g-298584.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #298584. Breaking: How SD Card Photo and Video Recovery Works: A Practical Guide With a JPEG Carving Example
+        <a href="latest-update-the-design-workflow-is-broken-here-is-how-vitalii-k-310480.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #310480. Latest Update: The Design Workflow Is Broken. Here Is How Vitalii Khomenko Thinks It Should Be Fixed
         </a>
         
-        <a href="latest-update-google-claims-it-has-fixed-geminis-ram-usage-error--298582.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #298582. Latest Update: Google claims it has fixed Gemini’s RAM usage error in Chrome
+        <a href="10-best-ai-app-builders-ive-used-in-2026-and-what-each-one-gets-w-310349.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #310349. 10 Best AI App Builders I've Used in 2026 (and What Each One Gets Wrong)
         </a>
         
-        <a href="latest-update-how-to-build-an-accessible-multi-step-form-a-practi-298536.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #298536. Latest Update: How to Build an Accessible Multi Step Form: A Practical Guide With a Vanilla JavaScript Example
+        <a href="alan-turings-biggest-ai-assumption-may-have-been-wrong-310311.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #310311. Alan Turing's biggest AI assumption may have been wrong
         </a>
         
     </div>

@@ -167,9 +167,9 @@ Google Enhances its Open-Source MaxText Training Framework for Long-Context Trai
 									
 									2
 									min read.</p>
-<p>To address the computational, memory, and communication bottlenecks of long-context training, Google has integrated four context-parallelism strategies into MaxText, its open-source JAX training framework, enabling LLM training with context lengths up to 14 million tokens on Cloud TPUs. <span style="font-size:13px;">(Related: <a href="welcome-gemma-googles-fresh-open-llm-298960.html" style="color:#2563eb; font-weight:600;">Welcome Gemma - Google’s fresh open LLM...</a>)</span></p>
-<p>Google engineers highlight the growing trend towards larger context windows, noting that they enable applications such as processing entire code repositories or ingesting hours of video:. <span style="font-size:13px;">(Related: <a href="textquests-how-good-are-llms-at-text-based-video-games-298948.html" style="color:#2563eb; font-weight:600;">TextQuests: How Good are LLMs at Text-Based Video Games...</a>)</span></p>
-<p>It has been revealed that in three years, context windows have grown from 128K-200K tokens to 1M-2M, and models trained toward 10M tokens are arriving. Training at those lengths, not just serving them, is where the system limits show up.</p>
+<p>To address the computational, memory, and communication bottlenecks of long-context training, Google has integrated four context-parallelism strategies into MaxText, its open-source JAX training framework, enabling LLM training with context lengths up to 14 million tokens on Cloud TPUs. <span style="font-size:13px;">(Related: <a href="my-journey-to-a-serverless-transformers-pipeline-on-google-cloud-310834.html" style="color:#2563eb; font-weight:600;">My Journey to a serverless transformers pipeline on Goo...</a>)</span></p>
+<p>Google engineers highlight the growing trend towards larger context windows, noting that they enable applications such as processing entire code repositories or ingesting hours of video:.</p>
+<p>It has been revealed that in three years, context windows have grown from 128K-200K tokens to 1M-2M, and models trained toward 10M tokens are arriving. Training at those lengths, not just serving them, is where the system limits show up. <span style="font-size:13px;">(Related: <a href="the-reformer-pushing-the-limits-of-language-modeling-310848.html" style="color:#2563eb; font-weight:600;">The Reformer - Pushing the limits of language modeling...</a>)</span></p>
 <p>It has been revealed that training large language models at such sequence lengths introduces two major bottlenecks: the quadratic growth of attention and the linear growth of activations and key-value (KV) caches. To address these challenges, Google uses context parallelism, which distributes sequences across multiple chips and streams keys and values between them, rather than materializing the entire sequence on every chip.</p>
 <p>Google has implemented four context-parallelism strategies in MaxText are: All-Gather, All-to-All (Ulysses), P2P (Ring Attention), and A2A + P2P (USP). They differ in their high-bandwidth memory (HBM) requirements, their ability to overlap communication with computation, and their scalability beyond the number of KV heads.</p>
 <p id="sec-mid-298406">Industry observers note that P2P (Ring Attention) is the primary workhorse for very long-context training, whereas All-Gather is the standard baseline for most other cases where the KV can fit. These are the primary CP strategies to use in practice.</p>
@@ -203,20 +203,20 @@ Google Enhances its Open-Source MaxText Training Framework for Long-Context Trai
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="welcome-gemma-3-googles-all-fresh-multimodal-multilingual-long-co-286709.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #286709. Welcome Gemma 3: Google's all fresh multimodal, multilingual, long context open LLM
+        <a href="latest-update-welcome-gemma-3-googles-all-upcoming-multimodal-mul-309972.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #309972. Latest Update: Welcome Gemma 3: Google's all upcoming multimodal, multilingual, long context open LLM
         </a>
         
-        <a href="context-labs-to-provide-open-source-data-infrastructure-for-carbo-293637.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #293637. Context Labs to Provide Open-Source Data Infrastructure for Carbon Measures' First In-Country Pilot
+        <a href="announcing-the-open-source-ai-game-jam-310622.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #310622. Announcing the Open Source AI Game Jam 🎮
         </a>
         
-        <a href="welcome-gemma-googles-fresh-open-llm-298960.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #298960. Welcome Gemma - Google’s fresh open LLM
+        <a href="latest-update-open-source-text-generation-llm-ecosystem-at-huggin-310599.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #310599. Latest Update: Open-Source Text Generation & LLM Ecosystem at Hugging Face
         </a>
         
-        <a href="measuring-open-source-llama-nemotron-models-on-deepresearch-bench-298954.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #298954. Measuring Open-Source Llama Nemotron Models on DeepResearch Bench
+        <a href="latest-update-results-of-the-open-source-ai-game-jam-310595.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #310595. Latest Update: Results of the Open Source AI Game Jam
         </a>
         
     </div>

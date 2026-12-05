@@ -150,11 +150,11 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-298169">It has been revealed that resilience4cata 1.1.1 is on Maven Central. Together with 1.1.0, it brings nine fixes since 1.0.0. All of them are compatible: the API, the generated code and the configuration keys are unchanged, so upgrading is a version bump.</p>
-<p>If you haven't seen it before: resilience4cata gives you retry, circuit breaker, rate limiter, timeout, bulkhead, fallback, hedging and an adaptive concurrency limit for Java 21+. You write them as annotations, and an annotation processor turns them into plain Java at compile time, with no proxies, aspects or agents. <span style="font-size:13px;">(Related: <a href="tiny-agents-an-mcp-powered-agent-in-50-lines-of-code-298957.html" style="color:#2563eb; font-weight:600;">Tiny Agents: an MCP-powered agent in 50 lines of code...</a>)</span></p>
+<p>If you haven't seen it before: resilience4cata gives you retry, circuit breaker, rate limiter, timeout, bulkhead, fallback, hedging and an adaptive concurrency limit for Java 21+. You write them as annotations, and an annotation processor turns them into plain Java at compile time, with no proxies, aspects or agents.</p>
 <p>Recent findings suggest that some of these bugs were found by going through Resilience4j's test suite and checking the same cases here. Here is what changed, grouped by where you would have noticed it.</p>
-<p>The first one is the only change of behaviour in these releases. If your breaker thresholds were tuned around streams that were never recorded, it may now see more successes than before. The Flux section of the Reactor guide describes the rule. <span style="font-size:13px;">(Related: <a href="accelerate-nd-parallel-a-guide-to-efficient-multi-gpu-training-298951.html" style="color:#2563eb; font-weight:600;">Accelerate ND-Parallel: A guide to Efficient Multi-GPU ...</a>)</span></p>
-<p>Industry observers note that synchronous timeouts are driven by a watchdog thread that sleeps in short steps and keeps a coarse clock. That clock moved forward by at most one tick per wake-up. On machines where a short sleep always lasts longer than asked, it fell behind real time, and every sync timeout with it. On GitHub's macOS VMs, a sleep of 0.75 ms took about 4 ms, and a 200 ms timeout fired after 760 ms. The weekly build on Windows and macOS caught it.</p>
-<p>Now the clock's step follows how long the watchdog actually slept, so it keeps up with real time, and a timeout still never fires early. On a machine that wakes up on time, nothing changes. See the Timeout policy.</p>
+<p>The first one is the only change of behaviour in these releases. If your breaker thresholds were tuned around streams that were never recorded, it may now see more successes than before. The Flux section of the Reactor guide describes the rule.</p>
+<p>Industry observers note that synchronous timeouts are driven by a watchdog thread that sleeps in short steps and keeps a coarse clock. That clock moved forward by at most one tick per wake-up. On machines where a short sleep always lasts longer than asked, it fell behind real time, and every sync timeout with it. On GitHub's macOS VMs, a sleep of 0.75 ms took about 4 ms, and a 200 ms timeout fired after 760 ms. The weekly build on Windows and macOS caught it. <span style="font-size:13px;">(Related: <a href="industry-news-chicagos-us-attorney-indicates-he-has-nothing-to-hi-310853.html" style="color:#2563eb; font-weight:600;">Industry News: Chicago’s U.S. attorney indicates he has...</a>)</span></p>
+<p>Now the clock's step follows how long the watchdog actually slept, so it keeps up with real time, and a timeout still never fires early. On a machine that wakes up on time, nothing changes. See the Timeout policy. <span style="font-size:13px;">(Related: <a href="the-age-of-machine-learning-as-code-has-arrived-310816.html" style="color:#2563eb; font-weight:600;">The Age of Machine Learning As Code Has Arrived...</a>)</span></p>
 <p>Industry observers note that nobody configures a 292-year timeout on purpose. But a value like that can come from a computation or a misread property, and the error should say which attribute is wrong.</p>
 <p id="sec-mid-298169">This one stopped applications from starting. The Micronaut guide highlighted:.</p>
 <p>According to recent reports, YAML reads an unquoted off as the boolean false, so the integration received "false" and rejected it with R4C-MN-006. Now false means off. The valid values are fail, warn and off, so an unquoted on (read as true) is still rejected, now with a hint to quote the value.</p>
@@ -186,20 +186,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="latest-update-hollow-knight-silksongs-first-substantial-expansion-291993.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #291993. Latest Update: Hollow Knight: Silksong's first substantial expansion, Sea of Sorrow, comes out in two weeks - and seems to include a fishing minigame
+        <a href="hollow-knight-silksongs-first-major-expansion-sea-of-sorrow-comes-303674.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #303674. Hollow Knight: Silksong's first major expansion, Sea of Sorrow, comes out in two weeks - and seems to include a fishing minigame
         </a>
         
-        <a href="anthropic-delays-ai-development-for-six-weeks-after-encryption-br-287727.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #287727. Anthropic delays AI development for six weeks after encryption breakthrough | First Thing
+        <a href="introducing-snowball-fight-our-first-ml-agents-environment-310808.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #310808. Introducing Snowball Fight ☃️, our first ML-Agents environment
         </a>
         
-        <a href="continuous-batching-from-first-principles-298889.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #298889. Continuous batching from first principles
+        <a href="liftoff-how-to-get-started-with-your-first-ml-project-310754.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #310754. Liftoff! How to get started with your first ML project 🚀
         </a>
         
-        <a href="latest-update-show-dont-certify-how-to-prepare-for-your-first-dat-298849.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #298849. Latest Update: Show, Don't Certify: How to Prepare for Your First Data Analyst Job
+        <a href="train-your-first-decision-transformer-310727.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #310727. Train your first Decision Transformer
         </a>
         
     </div>
