@@ -151,9 +151,9 @@
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-321597">In a recent development, "Netflix invented chaos engineering by murdering production servers. Here's the same discipline on AWS — a complete, guard-railed Fault Injection Service experiment you can run this afternoon for less than a coffee, plus the game-day playbook to make it a habit.".</p>
 <p>At 2:07 PM on a Tuesday, with twenty requests per second flowing through my load balancer, I terminated one third of my fleet. Deliberately. In writing. With a stop condition armed and a hypothesis on the table.</p>
-<p>Ninety seconds later, the system had healed itself. Zero failed requests. A latency blip you'd miss if you blinked. And — this is the part that matters — proof, not hope, that my architecture could take the hit. <span style="font-size:13px;">(Related: <a href="breaking-how-much-latency-does-a-self-hosted-llm-gateway-add-lang-322361.html" style="color:#2563eb; font-weight:600;">Breaking: How Much Latency Does a Self-Hosted LLM Gatew...</a>)</span></p>
-<p>This article is about how I did it, and how you can too, using the discipline Netflix invented and the guardrails AWS now gives you for free.</p>
-<p>Recent findings suggest that TL;DR — Netflix built resilience by breaking production on purpose; AWS Fault Injection Service makes that safe for the rest of us. Below: a complete, guard-railed experiment (terminate one instance behind an ALB, prove zero 5xx), the harder latency-injection sequel, a 60-minute game-day playbook, and the four mistakes to avoid. Total cost: under a dollar. <span style="font-size:13px;">(Related: <a href="tech-report-build-live-video-chat-with-webrtc-from-first-call-to--322350.html" style="color:#2563eb; font-weight:600;">Tech Report: Build Live Video Chat With WebRTC: From Fi...</a>)</span></p>
+<p>Ninety seconds later, the system had healed itself. Zero failed requests. A latency blip you'd miss if you blinked. And — this is the part that matters — proof, not hope, that my architecture could take the hit. <span style="font-size:13px;">(Related: <a href="porting-fairseq-wmt19-translation-system-to-transformers-333810.html" style="color:#2563eb; font-weight:600;">Porting fairseq wmt19 translation system to transformer...</a>)</span></p>
+<p>This article is about how I did it, and how you can too, using the discipline Netflix invented and the guardrails AWS now gives you for free. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-333816.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
+<p>Recent findings suggest that TL;DR — Netflix built resilience by breaking production on purpose; AWS Fault Injection Service makes that safe for the rest of us. Below: a complete, guard-railed experiment (terminate one instance behind an ALB, prove zero 5xx), the harder latency-injection sequel, a 60-minute game-day playbook, and the four mistakes to avoid. Total cost: under a dollar.</p>
 <p>In 2011, Netflix released a tool whose only job was to randomly kill production instances during business hours. Chaos Monkey sounded like a prank. It was actually a doctrine:.</p>
 <p>Failure is inevitable. Therefore the only honest way to build a system that survives failure is to fail constantly, on purpose, while engineers are awake, watching, and able to act.</p>
 <p>In a recent development, the Simian Army grew from there — Chaos Gorilla kills availability zones, Chaos Kong kills entire regions. But the monkey was the message: your "highly available" architecture is untested theory until the day it fails at 3 a.m. on a Saturday. Netflix simply decided to move the exam to a time of their choosing.</p>
@@ -221,20 +221,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="naval-warfare-an-actual-server-browser-and-more-on-the-way-to-bat-315665.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #315665. Naval warfare, an actual server browser and more on the way to Battlefield 6 this year as BF Studios reveals 2026 roadmap
+        <a href="naval-warfare-an-actual-server-browser-and-more-on-the-way-to-bat-327129.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #327129. Naval warfare, an actual server browser and more on the way to Battlefield 6 this year as BF Studios reveals 2026 roadmap
         </a>
         
-        <a href="industry-news-codeagents-structure-a-better-way-to-execute-action-322320.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322320. Industry News: CodeAgents + Structure: A Better Way to Execute Actions
+        <a href="accelerate-bert-inference-with-hugging-face-transformers-and-aws--333758.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333758. Accelerate BERT inference with Hugging Face Transformers and AWS Inferentia
         </a>
         
-        <a href="building-the-hugging-face-mcp-server-322292.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322292. Building the Hugging Face MCP Server
+        <a href="introducing-the-private-hub-a-new-way-to-build-with-machine-learn-333709.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333709. Introducing the Private Hub: A New Way to Build With Machine Learning
         </a>
         
-        <a href="tech-report-what-weve-been-playing-it-was-deliriously-ridiculous--322108.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322108. Tech Report: What we've been playing - "it was deliriously ridiculous in a way that reminded me sharply of TV series 24"
+        <a href="breaking-hugging-face-and-aws-partner-to-make-ai-more-accessible-333637.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333637. Breaking: Hugging Face and AWS partner to make AI more accessible
         </a>
         
     </div>

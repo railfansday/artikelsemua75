@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-321833">TorchNeuron provides a upcoming native backend for PyTorch on AWS Trainium. Transformers, Diffusers and Kernels natively support it, making it easier than ever to run models on Trainium and to share them on the HF hub.</p>
-<p>In a recent development, torchNeuron is a PyTorch plugin that brings a new backend for Trainium enabling support for eager mode, torch.compile and native distributed APIs like FSDP and TP. Read the Pytorch blog to learn more about TorchNeuron. <span style="font-size:13px;">(Related: <a href="accelerating-pytorch-transformers-with-intel-sapphire-rapids-part-322332.html" style="color:#2563eb; font-weight:600;">Accelerating PyTorch Transformers with Intel Sapphire R...</a>)</span></p>
-<p>Industry observers note that starting Oct. 20, 2026, TorchNeuron will be available as a public beta. Researchers and developers will be able to install it with pip install torch-neuronx. <span style="font-size:13px;">(Related: <a href="latest-update-best-ecommerce-platforms-for-developers-six-options-322358.html" style="color:#2563eb; font-weight:600;">Latest Update: Best Ecommerce Platforms for Developers:...</a>)</span></p>
+<p>In a recent development, torchNeuron is a PyTorch plugin that brings a new backend for Trainium enabling support for eager mode, torch.compile and native distributed APIs like FSDP and TP. Read the Pytorch blog to learn more about TorchNeuron. <span style="font-size:13px;">(Related: <a href="hugging-face-on-pytorch-xla-tpus-333805.html" style="color:#2563eb; font-weight:600;">Hugging Face on PyTorch / XLA TPUs...</a>)</span></p>
+<p>Industry observers note that starting Oct. 20, 2026, TorchNeuron will be available as a public beta. Researchers and developers will be able to install it with pip install torch-neuronx. <span style="font-size:13px;">(Related: <a href="industry-news-hyperparameter-search-with-transformers-and-ray-tun-333811.html" style="color:#2563eb; font-weight:600;">Industry News: Hyperparameter Search with Transformers ...</a>)</span></p>
 <p>Recent findings suggest that to date, the Hugging Face experience on AWS Trainium and Inferentia — AI chips designed respectively for cost-effective training and inference at scale — has been delivered through optimum-neuron. This library relies on the torch-neuronx package, which is based on PyTorch XLA. It was the natural choice at the time, but it meant thinking like a compiler: lazy tensors instead of eager execution, static shapes only, a recompilation for every graph break. Optimum Neuron existed to hide that complexity, and maintained custom code (modeling classes, trainers, etc) to do so.</p>
 <p>In a recent development, torchNeuron changes this. It integrates directly into PyTorch and exposes neuron as a native device, with eager execution, PyTorch's own distributed primitives (DTensor, FSDP2) and torch.compile.</p>
 <p>According to recent reports, for the Hugging Face libraries, Trainium becomes a device like any other: Transformers, Diffusers, Accelerate, PEFT and TRL run on it directly, with the same classes and scripts you would use on any other accelerator. From now on, we recommend that Neuron users use these libraries directly instead of going through Optimum Neuron.</p>
@@ -195,6 +195,10 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="industry-news-new-survey-data-confirms-it-vms-are-more-essential--332957.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #332957. Industry News: New Survey Data Confirms It: VMs Are More Essential Than Ever in the Age of Agentic AI
+        </a>
+        
         <a href="breaking-aws-weekly-roundup-amazon-polly-generative-engine-torchn-321956.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #321956. Breaking: AWS Weekly Roundup: Amazon Polly Generative engine, TorchNeuron for Trainium, and more (October 26, 2026)
         </a>
@@ -203,12 +207,8 @@
             📰 #321819. Breaking: Profiling TorchNeuron (Part 1): System-level profiling on AWS Trainium.
         </a>
         
-        <a href="industry-news-i-know-better-than-you-evaluating-silent-instructio-315065.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #315065. Industry News: "I Know Better Than You": Evaluating Silent Instruction Overrides – 15 Models
-        </a>
-        
-        <a href="industry-news-kimina-prover-applying-test-time-rl-search-on-large-322289.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322289. Industry News: Kimina-Prover: Applying Test-time RL Search on Large Formal Reasoning Models
+        <a href="industry-news-deep-learning-over-the-internet-training-language-m-333789.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333789. Industry News: Deep Learning over the Internet: Training Language Models Collaboratively
         </a>
         
     </div>

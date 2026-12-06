@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-321626">Originally published on michael-kaminski.io.</p>
-<p>According to recent reports, I asked a 35-billion-parameter model running on my desk to answer a question in five words. With thinking off it took 122 milliseconds. With thinking on, the same model, same prompt, same machine, took 36.1 seconds and generated 3,736 tokens to arrive at five words. <span style="font-size:13px;">(Related: <a href="breaking-running-an-ai-agent-on-a-local-llm-what-i-measured-on-on-322359.html" style="color:#2563eb; font-weight:600;">Breaking: Running an AI Agent on a Local LLM: What I Me...</a>)</span></p>
-<p>The conclusion first: on a local model, reasoning mode is a 300x latency multiplier, and it belongs in a role a planner has to choose on purpose, never in a default. <span style="font-size:13px;">(Related: <a href="latest-update-show-dont-certify-how-to-prepare-for-your-first-dat-322362.html" style="color:#2563eb; font-weight:600;">Latest Update: Show, Don't Certify: How to Prepare for ...</a>)</span></p>
+<p>According to recent reports, I asked a 35-billion-parameter model running on my desk to answer a question in five words. With thinking off it took 122 milliseconds. With thinking on, the same model, same prompt, same machine, took 36.1 seconds and generated 3,736 tokens to arrive at five words. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-333816.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
+<p>The conclusion first: on a local model, reasoning mode is a 300x latency multiplier, and it belongs in a role a planner has to choose on purpose, never in a default. <span style="font-size:13px;">(Related: <a href="leveraging-pre-trained-language-model-checkpoints-for-encoder-dec-333809.html" style="color:#2563eb; font-weight:600;">Leveraging Pre-trained Language Model Checkpoints for E...</a>)</span></p>
 <p>Industry observers note that I built a small agent fleet on 2026-10-30 with exactly that rule in its config. Everything below was measured on 2026-11-01 on the machine that runs it.</p>
 <p>fleet is 1,332 lines of Python across eleven files, standard library only, plus a 200-line test file with 17 tests. Claude plans a goal into tasks, a local Ollama model executes them, SQLite carries the run across days with lease-based claims, and a built-in dashboard reads the same handlers as the CLI and the MCP server.</p>
 <p>Recent findings suggest that callers never name a model. They name one of five roles in fleet.toml: worker-bulk, worker-think, escalate, integrator, planner. The first two are the same local model, qwen3.6:35b-a3b under Ollama 0.40.7 on an M5 Pro with 64 GB. The only difference between them is one line: think = false versus think = true.</p>
@@ -200,20 +200,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="breaking-thinking-of-ace-we-can-do-it-with-fewer-tokens-321962.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #321962. Breaking: Thinking of ACE? We Can Do It with Fewer Tokens
+        <a href="industry-news-first-graders-need-a-chance-to-explain-their-math-t-330441.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #330441. Industry News: First graders need a chance to explain their math thinking
         </a>
         
-        <a href="industry-news-designing-with-uncertainty-how-ai-supercharges-prob-321159.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #321159. Industry News: Designing With Uncertainty: How AI Supercharges Probabilistic Thinking
+        <a href="industry-news-trump-hints-at-newly-introduced-administration-role-328993.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #328993. Industry News: Trump hints at newly introduced administration role for UN Ambassador Mike Waltz
         </a>
         
-        <a href="industry-news-bird-flu-infects-five-dairy-workers-in-oregon-and-w-316250.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #316250. Industry News: Bird flu infects five dairy workers in Oregon and Washington
+        <a href="industry-news-bosz-claims-psv-were-trampled-after-real-hit-five-i-325400.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #325400. Industry News: Bosz claims PSV were “trampled” after Real hit five in second half
         </a>
         
-        <a href="industry-news-bosz-says-psv-were-trampled-after-real-hit-five-in--313899.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #313899. Industry News: Bosz says PSV were “trampled” after Real hit five in second half
+        <a href="industry-news-inside-the-sacking-of-jason-wilcox-the-man-united-m-325370.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #325370. Industry News: Inside the sacking of Jason Wilcox: The Man United 'mess' that cost him his job, Sir Jim Ratcliffe's meddling... and the growing role of the Glazers. Sources reveal to CHRIS WHEELER why 'nothing will change'
         </a>
         
     </div>

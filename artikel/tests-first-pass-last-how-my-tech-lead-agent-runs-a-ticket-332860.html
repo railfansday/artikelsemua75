@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tests first, PASS last: how my tech lead agent runs a ticket</title>
+    <meta name="description" content="Industry observers note that the tech lead is the main session and the only agent that talks to me. It reviews the ticket, writes failing tests, runs the d">
+    <meta name="keywords" content="ticket, tests, tech, test, lead, file, worktree, agent">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/tests-first-pass-last-how-my-tech-lead-agent-runs-a-ticket-332860.html">
+    
+    <meta property="og:title" content="Tests first, PASS last: how my tech lead agent runs a ticket">
+    <meta property="og:description" content="Industry observers note that the tech lead is the main session and the only agent that talks to me. It reviews the ticket, writes failing tests, runs the d">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimagedelivery.net%2FlLmNeOP7HXG0OqaG97wimw%2F95a7ced4-fd82-4716-a6d0-b434f9e2b1f7%2F7fdc3f61-6673-4e5e-8229-8e0089dbf8c2%2Fpublic">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/tests-first-pass-last-how-my-tech-lead-agent-runs-a-ticket-332860.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tests first, PASS last: how my tech lead agent runs a ticket">
+    <meta name="twitter:description" content="Industry observers note that the tech lead is the main session and the only agent that talks to me. It reviews the ticket, writes failing tests, runs the d">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimagedelivery.net%2FlLmNeOP7HXG0OqaG97wimw%2F95a7ced4-fd82-4716-a6d0-b434f9e2b1f7%2F7fdc3f61-6673-4e5e-8229-8e0089dbf8c2%2Fpublic">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tests first, PASS last: how my tech lead agent runs a ticket", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimagedelivery.net%2FlLmNeOP7HXG0OqaG97wimw%2F95a7ced4-fd82-4716-a6d0-b434f9e2b1f7%2F7fdc3f61-6673-4e5e-8229-8e0089dbf8c2%2Fpublic"], "datePublished": "2026-12-06T05:20:26", "dateModified": "2026-12-06T05:32:05.144795", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/tests-first-pass-last-how-my-tech-lead-agent-runs-a-ticket-332860.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Tests first, PASS last: how my tech lead agent runs a ticket?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Tests first, PASS last: how my tech lead agent runs a ticket' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tests first, PASS last: how my tech lead agent runs a ticket</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 9 min read (1800 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that the tech lead is the main session and the only agent that talks to me.</li><li style='margin-bottom:6px;'>Previously in this series: Part 1, I replaced a long chat with four small Claude agents indicated why one chat grades its own work, and how four small agents split the job.</li><li style='margin-bottom:6px;'>Industry observers note that most bad code starts as a bad ticket.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-332860"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-332860"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-332860"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tests first, PASS last: how my tech lead agent runs a ticket" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimagedelivery.net%2FlLmNeOP7HXG0OqaG97wimw%2F95a7ced4-fd82-4716-a6d0-b434f9e2b1f7%2F7fdc3f61-6673-4e5e-8229-8e0089dbf8c2%2Fpublic" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-332860">Industry observers note that the tech lead is the main session and the only agent that talks to me. It reviews the ticket, writes failing tests, runs the developer and QA until a PASS it can trust, saves lessons, and reports. It writes tests and never writes feature code. The file is about 9 KB and runs on Opus 5.5, pinned, with Fable as its advisor. In my team runs, time tracked QA rounds: 92 to 103 seconds with one round, 231 seconds after one INVALID bounce. This post does not measure whether any of it ships faster.</p>
+<p>Previously in this series: Part 1, I replaced a long chat with four small Claude agents indicated why one chat grades its own work, and how four small agents split the job. This part opens the tech lead file.</p>
+<p>The test is a promise made before the code exists.</p>
+<p>Industry observers note that most bad code starts as a bad ticket. A ticket that says "add a retry to the payout call" looks clear. Then someone asks how many times to retry. What if the first call went through? If nobody asks, the developer guesses, and the guess ships. <span style="font-size:13px;">(Related: <a href="industry-news-hyperparameter-search-with-transformers-and-ray-tun-333811.html" style="color:#2563eb; font-weight:600;">Industry News: Hyperparameter Search with Transformers ...</a>)</span></p>
+<p>Sources indicate that the tech lead asks those questions before any code exists. Fixing a sentence in a ticket is easier than fixing a merged change. <span style="font-size:13px;">(Related: <a href="industry-news-sentence-transformers-in-the-hugging-face-hub-333792.html" style="color:#2563eb; font-weight:600;">Industry News: Sentence Transformers in the Hugging Fac...</a>)</span></p>
+<p>It has been revealed that the input is a tech design, a PRD, or a ticket, as a ticket ID, a URL, or pasted text. The agent reads it, then reads the code it touches.</p>
+<p>The file lays out six steps: worktree, review, split, tests, build loop, learn and report. Each step has one owner and one output, which keeps the loop from turning back into a long chat.</p>
+<p>Industry observers note that the file also caps how many agents run at once. At most 3 developers, each on its own subticket and worktree. At most 1 of anything else. It may spawn only the agents I defined (developer, qa, documenter, and two read-only search agents), never a general-purpose one.</p>
+<p>Recent findings suggest that name the steps and the agent limits in your own file. A step without an owner is the step that gets skipped.</p>
+<p>Each ticket gets its own git worktree, never the main checkout.</p>
+<p>Sources indicate that A worktree is a second copy of the repo on its own branch, in its own folder. Think of a separate desk for each job, so papers from one job never land in another's pile.</p>
+<p>First it pulls. It runs git fetch origin and builds the worktree from the fresh remote base, never from a stale local branch:.</p>
+<p>According to recent reports, that rule came from a real conflict. One PR clashed with the main branch because another ticket had landed in the meantime.</p>
+<p>In a recent development, before creating one, it checks git worktree list for a worktree that already belongs to this ticket. It reuses one only when no other agent is working in it, and then pulls and merges the base in before editing anything. If it cannot tell whether the worktree is busy, it asks me.</p>
+<p>According to recent reports, the worktree path goes into every developer, QA and documenter brief. The tech lead never runs migrations and never touches uncommitted changes in my main checkout.</p>
+<p>According to recent reports, put the worktree path in every brief. An agent that has to search for the folder will eventually edit the wrong one.</p>
+<p>Before reading the ticket, the tech lead checks its sub-tickets. For a Linear ID it lists the children in every status, plus open and merged PRs and branches for each. If a child already covers the work, it works under that child's ID. It never opens a PR under a parent ticket. This rule exists because one PR went out under the parent instead of its sub-ticket and had to be closed.</p>
+<p>It has been revealed that the scope-cut line comes from ponytail. The best code is code nobody wrote.</p>
+<p>A review for the retry ticket looks like this:.</p>
+<p>It has been revealed that ask for the review before the split. A gap found here costs a sentence. The same gap found during QA costs a rewrite.</p>
+<p>For a large ticket, the tech lead writes one subticket per independent piece, each with a title, acceptance criteria, and the files it touches. It demonstrates me the list and waits. Nothing goes into the tracker until I approve.</p>
+<p>The test is independence. If piece B cannot be tested until piece A is merged, they are one ticket with two steps.</p>
+<p>Write that test into the file: if B needs A merged before its tests can pass, the split is wrong.</p>
+<p>Picture a teacher who writes the exam and also takes it. The exam matches what the teacher already knows. Tests written after the code, by the same author, do the same.</p>
+<p>According to recent reports, here the tech lead writes the tests first. Its file notes, "You proposal and write the tests. You do not write the feature code.".</p>
+<p>That last rule is about cost. QA treats one value from a range as a missing test and returns INVALID. Each rejection costs a full round, and a round is not cheap: 231 seconds after one bounce against about 100 without.</p>
+<p>According to recent reports, read the test list back against the ticket line by line. Any criterion that indicates "a 4xx" and has one status code under it will bounce.</p>
+<p>The tech lead runs the tests and checks they fail for the right reason: missing behavior, not a typo or a broken import.</p>
+<p>Recent findings suggest that A test that fails on Cannot find module './retry' notes nothing about retry logic. Fix the import and it may pass or fail for some fresh reason, and nobody knows whether it ever checked the real behavior.</p>
+<p>The brief that goes with the tests has the ticket, the test file paths, the exact test command, the files the developer may touch, and the worktree path.</p>
+<p>Sources indicate that the developer does not run that command. It reads the tests to learn what they expect, builds the change, and hands the command to QA, which runs it. When a test turns out wrong, the developer may not touch it. QA returns INVALID and the tech lead fixes it. Part 4 covers this.</p>
+<p id="sec-mid-332860">Sources indicate that read the failure message on every latest test before the developer gets it. If the message names an import or a typo, the test is not ready.</p>
+<p>The tech lead runs this for each ticket:.</p>
+<p>Industry observers note that an earlier version always ran QA a second time. Now the second run happens only when something moved.</p>
+<p>Why write down "anything changed"? Because in 2 of 3 earlier team runs, the tech lead added tests after QA's last verdict and did not run QA again. The PASS it reported covered code and tests that no longer matched the worktree.</p>
+<p>QA itself spawns nothing. Before it returns PASS, it re-reads the ticket, the tests and the diff once more as a second reviewer would.</p>
+<p>Industry observers note that count your QA rounds per ticket. If time follows rounds, the cheapest fix is a test that does not bounce.</p>
+<p>The tech lead reads its project memory before step 1. After each ticket it writes down what would have saved time:.</p>
+<p>Recent findings suggest that one lesson per line, with the date. Revision a lesson instead of adding a near copy. Keep MEMORY.md under 150 lines.</p>
+<p>Open your memory file after the next failed round and add the rule, not the story.</p>
+<p>Industry observers note that the last step ends each ticket. The tech lead tells me in plain words what changed (file list), the test results, anything skipped, any risk, and the lessons saved. Then I open the worktree to review.</p>
+<p>Keep the report to one screen. If it needs a table of contents, the ticket was too large for one run.</p>
+<p>Sources indicate that the tech lead runs on Opus 5.5, pinned so a change of session model does not change who looks. It asks its Fable advisor at three moments: before the plan locks, when the developer is stuck, and before a ticket is called done. Part 6 covers them.</p>
+<p>Recent findings suggest that the file also says never to guess on money, auth, or data loss. A wrong guess on a button label costs a minute. A wrong guess on who may move money is an incident.</p>
+<p>Write the three advisor moments and the never-guess list on the same page.</p>
+<p>According to recent reports, use it for a real ticket with acceptance criteria: a feature, a behavior change, or a bug fix that needs a test. It earns its cost in auth, money, RBAC or data, and on large tickets that need a split.</p>
+<p>Skip it for one-line fixes, renames, config tweaks, questions, spikes, unclear tickets, and urgent hotfixes. A ticket takes about 15 to 20 minutes and a few hundred thousand tokens.</p>
+<p>If a ticket matches more than one skip rule, use a normal session.</p>
+<p>One folder and branch per ticket, from fresh origin/.</p>
+<p>Sub-ticket check, gaps, scope cuts, size.</p>
+<p>Failing tests, two values per range.</p>
+<p>Green code and a PASS with nothing changed after it.</p>
+<p>Developer's QA, or the tech lead's QA if anything changed.</p>
+<p>MEMORY.md lines and one message.</p>
+<p>Sources indicate that the table is the design, not a measurement. The one number I have is time against QA rounds: 92 to 103 seconds for one round, 231 seconds after an INVALID.</p>
+<p>Industry observers note that print your own version and put it beside the agent file. The blank owners are the steps you have not built yet.</p>
+<p>I cannot say this loop catches a fixed share of defects or saves a number of hours. The timings come from a few team runs on my own tickets, not a benchmark.</p>
+<p>Writing tests first does not guarantee good tests. A test can encode the wrong criterion and pass for months. A wrong ticket still produces a confident wrong test.</p>
+<p>Trusting the developer's PASS rests on one fact: QA has no edit tools. If your QA agent can edit files, run it again yourself.</p>
+<p>In a recent development, memory can carry a wrong lesson. Review the file and delete lessons that stop being true.</p>
+<p>If a ticket is small enough that the table feels heavy, run a single agent and keep the review and QA steps.</p>
+<p>I build payment and agent systems at work; these agent files come from my own use, not a customer setup.</p>
+<p id="sec-end-332860">When your agent fixes a test after QA mentioned PASS, does anything in your setup make it run QA again?</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/shubham399/tests-first-pass-last-how-my-tech-lead-agent-runs-a-ticket-b90" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-power-bi-mcp-server-how-to-brief-an-ai-agent-to-build-333287.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333287. Tech Report: Power BI MCP server: how to brief an AI agent to build accurate measures
+        </a>
+        
+        <a href="tech-report-when-google-store-black-friday-2026-deals-end-last-da-333210.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333210. Tech Report: When Google Store Black Friday 2026 deals end: Last day for Pixel Watch, Buds
+        </a>
+        
+        <a href="tech-report-letting-large-models-debate-the-first-multilingual-ll-333196.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333196. Tech Report: Letting Large Models Debate: The First Multilingual LLM Debate Competition
+        </a>
+        
+        <a href="tech-report-details-video-of-jugal-ii-first-ascent-331796.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #331796. Tech Report: Details, Video of Jugal II First Ascent
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -152,8 +152,8 @@
 <p id="sec-start-321946">According to recent reports, i have been incredibly fortunate enough to maintain nmrs, a rust library for talking to networkmanager over d-bus. this past july it became the networking backend for cosmic settings on pop!_os.</p>
 <p>not long after it was merged in, someone opened this matter:.</p>
 <p>WireGuard import: IPv4 DNS/Address octets stored in reversed byte order (e.g. 10.2.0.1 → 1.0.2.10).</p>
-<p>the idea here is that when you import a wireguard config from something like proton or mullvad, the tunnel comes up and the handshake succeeds, but dns doesn’t resolve. in essence, the user would be under the impression that there’s no internet.</p>
-<p>the obvious first step was to see what nmcli did with the same file, which the reporter graciously did:. <span style="font-size:13px;">(Related: <a href="latest-update-show-dont-certify-how-to-prepare-for-your-first-dat-322362.html" style="color:#2563eb; font-weight:600;">Latest Update: Show, Don't Certify: How to Prepare for ...</a>)</span></p>
+<p>the idea here is that when you import a wireguard config from something like proton or mullvad, the tunnel comes up and the handshake succeeds, but dns doesn’t resolve. in essence, the user would be under the impression that there’s no internet. <span style="font-size:13px;">(Related: <a href="industry-news-deep-learning-over-the-internet-training-language-m-333789.html" style="color:#2563eb; font-weight:600;">Industry News: Deep Learning over the Internet: Trainin...</a>)</span></p>
+<p>the obvious first step was to see what nmcli did with the same file, which the reporter graciously did:.</p>
 <p>Sources indicate that alright, so networkmanager was fine, which meant the bug was in nmrs. (despite the glitch title, the interface address was never affected, only dns.).</p>
 <p>this is the code in nmrs that set the dns servers on a connection:.</p>
 <p>networkmanager wants an array of u32 and i have an Ipv4Addr. std has a From impl for exactly that! so that’s what got used.</p>
@@ -161,8 +161,8 @@
 <p>Array of IP addresses of DNS servers (as network-byte-order integers).</p>
 <p>and the rust docs for u32::from(Ipv4Addr) say:.</p>
 <p>Uses Ipv4Addr::to_bits to convert an IPv4 address to a host byte order u32.</p>
-<p>one can quickly see that those two descriptions don’t agree! i couldn’t blame myself for missing it, because the number you get back looks right (to be frank, i did not even think about this edge case). <span style="font-size:13px;">(Related: <a href="is-kling-40-the-right-ai-video-generator-for-your-project-322346.html" style="color:#2563eb; font-weight:600;">Is Kling 4.0 the Right AI Video Generator for Your Proj...</a>)</span></p>
-<p>Industry observers note that 10.2.0.1 becomes 0x0A020001: 0A is 10, 02 is 2, 00 is 0, 01 is 1, all in order. so even after the report, i sort of had to stew in this mess. it was extremely confusing.</p>
+<p>one can quickly see that those two descriptions don’t agree! i couldn’t blame myself for missing it, because the number you get back looks right (to be frank, i did not even think about this edge case).</p>
+<p>Industry observers note that 10.2.0.1 becomes 0x0A020001: 0A is 10, 02 is 2, 00 is 0, 01 is 1, all in order. so even after the report, i sort of had to stew in this mess. it was extremely confusing. <span style="font-size:13px;">(Related: <a href="industry-news-hyperparameter-search-with-transformers-and-ray-tun-333811.html" style="color:#2563eb; font-weight:600;">Industry News: Hyperparameter Search with Transformers ...</a>)</span></p>
 <p>Sources indicate that the problem is that networkmanager never reads it as a number. it reads the four bytes that number is stored as, one at a time, and expects them to be the octets in order. a little-endian machine stores the lowest byte first, so 0x0A020001 sits in memory backwards:.</p>
 <p id="sec-mid-321946">the fix is to build the integer from the octets directly:.</p>
 <p>Sources indicate that i used from_ne_bytes over from_le_bytes or a swap_bytes() on purpose. d-bus carries the integer value across intact no matter what the endianness of either side is. the reinterpretation as bytes happens inside networkmanager, and networkmanager is on the same machine as nmrs. so the byte order that really matters is whatever the local machine’s is. i figure that from_le_bytes would fix x86 machines and produce the same bug for anyone on a massive-endian one.1.</p>
@@ -203,20 +203,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="latest-update-show-dont-certify-how-to-prepare-for-your-first-dat-322362.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322362. Latest Update: Show, Don't Certify: How to Prepare for Your First Data Analyst Job
+        <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-333816.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333816. How to train a new language model from scratch using Transformers and Tokenizers
         </a>
         
-        <a href="breaking-how-much-latency-does-a-self-hosted-llm-gateway-add-lang-322361.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322361. Breaking: How Much Latency Does a Self-Hosted LLM Gateway Add? Langfuse vs LiteLLM vs AcruxCore
+        <a href="breaking-how-to-generate-text-using-different-decoding-methods-fo-333815.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333815. Breaking: How to generate text: using different decoding methods for language generation with Transformers
         </a>
         
-        <a href="find-orphan-pages-and-buried-content-build-an-internal-link-graph-322360.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322360. Find Orphan Pages and Buried Content: Build an Internal Link Graph for Your Site
+        <a href="the-reformer-pushing-the-limits-of-language-modeling-333814.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333814. The Reformer - Pushing the limits of language modeling
         </a>
         
-        <a href="breaking-running-an-ai-agent-on-a-local-llm-what-i-measured-on-on-322359.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322359. Breaking: Running an AI Agent on a Local LLM: What I Measured on One GPU
+        <a href="block-sparse-matrices-for-smaller-and-faster-language-models-333813.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333813. Block Sparse Matrices for Smaller and Faster Language Models
         </a>
         
     </div>

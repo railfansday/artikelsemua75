@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: LoRA training scripts of the world, unite!</title>
+    <meta name="description" content="A community derived guide to some of the SOTA practices for SD-XL Dreambooth LoRA fine tuning. We combined the Pivotal Tuning technique used on Replicate's">
+    <meta name="keywords" content="training, images, lora, model, tuning, recent, learning, fine">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/latest-update-lora-training-scripts-of-the-world-unite-333503.html">
+    
+    <meta property="og:title" content="Latest Update: LoRA training scripts of the world, unite!">
+    <meta property="og:description" content="A community derived guide to some of the SOTA practices for SD-XL Dreambooth LoRA fine tuning. We combined the Pivotal Tuning technique used on Replicate's">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/dreambooth_lora_sdxl/thumbnail.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/latest-update-lora-training-scripts-of-the-world-unite-333503.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: LoRA training scripts of the world, unite!">
+    <meta name="twitter:description" content="A community derived guide to some of the SOTA practices for SD-XL Dreambooth LoRA fine tuning. We combined the Pivotal Tuning technique used on Replicate's">
+    <meta name="twitter:image" content="https://huggingface.co/blog/assets/dreambooth_lora_sdxl/thumbnail.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: LoRA training scripts of the world, unite!", "image": ["https://huggingface.co/blog/assets/dreambooth_lora_sdxl/thumbnail.png"], "datePublished": "2024-01-02T00:00:00", "dateModified": "2026-12-06T05:32:57.636288", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/latest-update-lora-training-scripts-of-the-world-unite-333503.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Latest Update: LoRA training scripts of the world, unite!?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Hugging Face."}}, {"@type": "Question", "name": "Which category does 'Latest Update: LoRA training scripts of the world, unite!' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: LoRA training scripts of the world, unite!</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 02 Jan 2024 &bull; ⏱️ 13 min read (2504 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A community derived guide to some of the SOTA practices for SD-XL Dreambooth LoRA fine tuning.</li><li style='margin-bottom:6px;'>We combined the Pivotal Tuning technique used on Replicate's SDXL Cog trainer with the Prodigy optimizer used in the
+Kohya trainer (plus a bunch of other optimizations) to achieve very good results on training Dreambooth LoRAs for SDXL.</li><li style='margin-bottom:6px;'>If you want to skip the technical talk, you can use all the techniques in this blog
+and train on Hugging Face Spaces with a simple UI and curated parameters (that you can meddle with).</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-333503"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-333503"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-333503"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Latest Update: LoRA training scripts of the world, unite!" loading="lazy" src="https://huggingface.co/blog/assets/dreambooth_lora_sdxl/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-333503">A community derived guide to some of the SOTA practices for SD-XL Dreambooth LoRA fine tuning.</p>
+<p>We combined the Pivotal Tuning technique used on Replicate's SDXL Cog trainer with the Prodigy optimizer used in the
+Kohya trainer (plus a bunch of other optimizations) to achieve very good results on training Dreambooth LoRAs for SDXL. Check out the training script on diffusers🧨. Try it out on Colab. <span style="font-size:13px;">(Related: <a href="breaking-distributed-training-train-bartt5-for-summarization-usin-333797.html" style="color:#2563eb; font-weight:600;">Breaking: Distributed Training: Train BART/T5 for Summa...</a>)</span></p>
+<p>If you want to skip the technical talk, you can use all the techniques in this blog
+and train on Hugging Face Spaces with a simple UI and curated parameters (that you can meddle with). <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-333816.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
+<p>According to recent reports, stable Diffusion XL (SDXL) models fine-tuned with LoRA dreambooth achieve incredible results at capturing fresh concepts using only a
+handful of images, while simultaneously maintaining the aesthetic and image quality of SDXL and requiring relatively
+little compute and resources. Check out some of the awesome SDXL
+LoRAs here.In this blog, we'll review some of the popular practices and techniques to make your LoRA finetunes go brrr, and show how you
+can run or train yours now with diffusers!</p>
+<p>According to recent reports, recap: LoRA (Low-Rank Adaptation) is a fine-tuning technique for Stable Diffusion models that makes slight
+adjustments to the crucial cross-attention layers where images and prompts intersect. It achieves quality on par with
+full fine-tuned models while being much faster and requiring less compute. To learn more on how LoRAs work, please see
+our previous post - Using LoRA for Efficient Stable Diffusion Fine-Tuning.</p>
+<p>Recent findings suggest that acknowledgements ❤️: 
+The techniques showcased in this guide – algorithms, training scripts, experiments and explorations – were inspired and built upon the 
+contributions by Nataniel Ruiz: Dreambooth, Rinon Gal: Textual Inversion, Ron Mokady: Pivotal Tuning, Simo Ryu: cog-sdxl, 
+Kohya: sd-scripts, The Last Ben: fast-stable-diffusion. Our most sincere gratitude to them and the rest of the community! 🙌.</p>
+<p>In a recent development, pivotal Tuning is a method that combines Textual Inversion with regular diffusion fine-tuning. For Dreambooth, it is
+customary that you provide a rare token to be your trigger word, say "an sks dog". However, those tokens usually have
+other semantic meaning associated with them and can affect your results. The sks example, popular in the community, is
+actually associated with a weapons brand.</p>
+<p>According to recent reports, to tackle this problem, we insert new tokens into the text encoders of the model, instead of reusing existing ones. We then optimize the newly-inserted token embeddings to represent the new concept: that is Textual Inversion –
+we learn to represent the concept through new "words" in the embedding space. Once we obtain the new token and its
+embeddings to represent it, we can train our Dreambooth LoRA with those token embeddings to get the best of both worlds.</p>
+<p>In our fresh training script, you can do textual inversion training by providing the following arguments.</p>
+<p>Recent findings suggest that when training/fine-tuning a diffusion model (or any machine learning model for that matter), we use optimizers to guide
+us towards the optimal path that leads to convergence of our training objective - a minimum point of our chosen loss
+function that represents a state where the model learned what we are trying to teach it. The standard (and
+state-of-the-art) choices for deep learning tasks are the Adam and AdamW optimizers.</p>
+<p>However, they require the user to meddle a lot with the hyperparameters that pave the path to convergence (such as
+learning rate, weight decay, etc.). This can result in time-consuming experiments that lead to suboptimal outcomes, and
+even if you land on an ideal learning rate, it may still lead to convergence problems if the learning rate is constant
+during training. Some parameters may benefit from more frequent updates to expedite convergence, while others may
+require smaller adjustments to avoid overshooting the optimal value. To tackle this challenge, algorithms with adaptable
+learning rates such as Adafactor and Prodigy have been introduced. These
+methods optimize the algorithm's traversal of the optimization landscape by dynamically adjusting the learning rate for
+each parameter based on their past gradients.</p>
+<p>We chose to focus a bit more on Prodigy as we think it can be especially beneficial for Dreambooth LoRA training!</p>
+<p>When using prodigy it's generally good practice to set-.</p>
+<p>Additional settings that are considered beneficial for diffusion models and specifically LoRA training are:.</p>
+<p>There are additional hyper-parameters you can adjust when training with prodigy
+(like- --prodigy_beta3, prodigy_decouple, prodigy_safeguard_warmup), we will not delve into those in this post,
+but you can learn more about them here.</p>
+<p>Besides pivotal tuning and adaptive optimizers, here are some additional techniques that can impact the quality of your
+trained LoRA, all of them have been incorporated into the new diffusers training script.</p>
+<p>Industry observers note that when optimizing the text encoder, it's been perceived by the community that setting different learning rates for it (
+  versus the learning rate of the UNet) can lead to better quality results - specifically a lower learning rate for
+  the text encoder as it tends to overfit faster. * The importance of different unet and text encoder learning rates is evident when performing pivotal tuning as
+      well- in this case, setting a higher learning rate for the text encoder is perceived to be better. * Notice, however, that when using Prodigy (or adaptive optimizers in general) we start with an identical initial
+      learning rate for all trained parameters, and let the optimizer work it's magic ✨.</p>
+<p>Industry observers note that --train_text_encoder enables full text encoder training (i.e. the weights of the text encoders are fully optimized, as opposed to just optimizing the inserted embeddings we saw in textual inversion (--train_text_encoder_ti)). If you wish the text encoder lr to always match --learning_rate, set --text_encoder_lr=None.</p>
+<p>While it is possible to achieve good results by training on a set of images all captioned with the same instance
+  prompt, e.g. "photo of a  person" or "in the style of " etc, using the same caption may lead to
+  suboptimal results, depending on the complexity of the learned concept, how "familiar" the model is with the concept,
+  and how well the training set captures it.</p>
+<p>Training
+To use custom captioning, first ensure that you have the datasets library installed, otherwise you can install it by -.</p>
+<p>To load the custom captions we need our training set directory to follow the structure of a datasets ImageFolder,
+containing both the images and the corresponding caption for each image.</p>
+<p>Recent findings suggest that training diffusion models often suffers from slow convergence, partly due to conflicting optimization directions
+  between timesteps. Hang et al. found a way to mitigate this problem by introducing
+  the simple Min-SNR-gamma approach. This method adapts loss weights of timesteps based on clamped signal-to-noise
+  ratios, which effectively balances the conflicts among timesteps. * For small datasets, the effects of Min-SNR weighting strategy might not appear to be pronounced, but for larger
+      datasets, the effects will likely be more pronounced. * snr vis
+find this project on Weights and Biases that compares
+      the loss surfaces of the following setups: snr_gamma set to 5.0, 1.0 and None.</p>
+<p>To use Min-SNR gamma, set a value for:.</p>
+<p>It has been revealed that by default --snr_gamma=None, I.e. not used. When enabling --snr_gamma, the recommended value is 5.0.</p>
+<p>Recent findings suggest that this argument refers to the number of times an image from your dataset is repeated in the training set. This differs
+  from epochs in that first the images are repeated, and only then shuffled.</p>
+<p>To enable repeats simply set an integer value &gt; 1 as your repeats count-.</p>
+<p>By default, --repeats=1, i.e. training set is not repeated.</p>
+<p>As the popular saying goes - “Garbage in - garbage out” Training a good Dreambooth LoRA can be done easily using
+only a handful of images, but the quality of these images is very impactful on the fine tuned model.</p>
+<p>Generally, when fine-tuning on an object/subject, we want to make sure the training set contains images that
+portray the object/subject in as many distinct ways we would want to prompt for it as possible.</p>
+<p>For example, if my concept is this red backpack: (available
+in google/dreambooth dataset).</p>
+<p id="sec-mid-333503">I would likely want to prompt it worn by people as well, so having examples like this:.</p>
+<p>Specifically when training on faces, you might want to keep in mind the following things regarding your dataset:.</p>
+<p>In a recent development, if possible, always choose high resolution, high quality images. Blurry or low resolution images can harm the
+tuning process.</p>
+<p>When training on faces, it is recommended that no other faces appear in the training set as we don't want to
+create an ambiguous notion of what is the face we're training on.</p>
+<p>Close-up photos are important to achieve realism, however good full-body shots should also be included to
+improve the ability to generalize to different poses/compositions.</p>
+<p>We recommend avoiding photos where the subject is far away, as most pixels in such images are not related to
+the concept we wish to optimize on, there's not much for the model to learn from these.</p>
+<p>According to recent reports, avoid repeating backgrounds/clothing/poses - aim for variety in terms of lighting, poses, backgrounds, and
+facial expressions. The greater the diversity, the more flexible and generalizable the LoRA would be.</p>
+<p>Industry observers note that prior preservation loss -Prior preservation loss is a method that uses a 
+model’s own generated samples to help 
+it learn how to generate more diverse images. Because these sample images belong to the same class as 
+the images you provided, they help the model retain what it has learned about 
+the class and how it can use what it already knows about the class to make latest 
+compositions. real images for regularization VS model generated ones
+When choosing class images, you can decide between synthetic ones (i.e. generated by the diffusion model) and
+real ones. In favor of using real images, we can argue they improve the fine-tuned model's realism. On the other
+hand, some will argue that using model generated images better serves the purpose of preserving the models 
+knowledge of the class and general aesthetics.</p>
+<p>In a recent development, celebrity lookalike - this is more a comment on the captioning/instance prompt used to train. Some fine
+tuners experienced improvements in their results when prompting with a token identifier + a public person that
+the base model knows about that resembles the person they trained on.</p>
+<p>Training with prior preservation loss.</p>
+<p>--with_prior_preservation - enables training with prior preservation --class_data_dir - path to folder containing class images —-num_class_images - Minimal class images for prior preservation loss. If there are not enough images already present
+in --class_data_dir, additional images will be sampled with --class_prompt.</p>
+<p>To explore the described methods, we experimented with different combinations of these techniques on 
+different objectives (style tuning, faces and objects).</p>
+<p>In order to narrow down the infinite amount of hyperparameters values, we used some of the more popular and common 
+configurations as starting points and tweaked our way from there.</p>
+<p>Huggy Dreambooth LoRA
+First, we were interested in fine-tuning a huggy LoRA which means 
+both teaching an artistic style, and a specific character at the same time. For this example, we curated a high quality Huggy mascot dataset (using Chunte-Lee’s amazing artwork) containing 31 
+images paired with custom captions.</p>
+<p>Y2K Webpage LoRA 
+Let's explore another example, this time training on a dataset composed of 27 screenshots of webpages from the 1990s 
+and early 2000s that we (nostalgically 🥲) scraped from the internet:.</p>
+<p>Sources indicate that this example showcases a slightly different behaviour than the previous. While in both cases we used approximately the same amount of images (i.e. ~30), 
+we noticed that for this style LoRA, the same settings that induced good results for the Huggy LoRA, are overfitting for the webpage style. There.</p>
+<p>Recent findings suggest that for v1, we chose as starting point the settings that worked best for us when training the Huggy LoRA - it was evidently overfit, so we tried to resolve that in the next versions by tweaking --max_train_steps, --repeats, --train_batch_size and --snr_gamma. More specifically, these are the settings we changed between each version (all the rest we kept the same):.</p>
+<p>We found v4, v5 and v6 to strike the best balance:.</p>
+<p>Face LoRA
+When training on face images, we aim for the LoRA to generate images as realistic and similar to the original person as possible,
+while also being able to generalize well to backgrounds and compositions that were not seen in the training set. For this use-case, we used different datasets of Linoy's face composed of 6-10 images, including a set of close-up photos taken all at the same time and a dataset of shots taken at different occasions (changing backgrounds, lighting and outfits) as well as full body shots. We learned that less images with a better curation works better than more images if the images are of mid-to-low quality when it comes to lighting/resolution/focus on subject - less is more: pick your best pictures and use that to train the model! Configurations:.</p>
+<p>Even though few high quality images (in our example, 6) work well, we still need to determine an ideal number of steps to train the model.</p>
+<p>We experimented with few different multipliers on the number of images: 6 x75 = 450 steps / 6 x100 = 600 steps / 6 x120 = 720 steps.</p>
+<p>As you can see below, our preliminary results show that good results are achieved with a 120x multiplier (if the dataset is diverse enough to not overfit, it's preferable to not use the same shooting).</p>
+<p>Inference with models trained with the techniques above should work the same as with any trainer, except that, when we do pivotal tuning, besides the *.safetensors weights of your LoRA, there is also the *.safetensors text embeddings trained with the model
+for the upcoming tokens. In order to do inference with those we add 2 steps to how we would normally load a LoRA:.</p>
+<p>The new script fully supports textual inversion loading with Comfy UI and AUTOMATIC1111 formats!</p>
+<p>AUTOMATIC1111 / SD.Next In AUTOMATIC1111/SD.Next we will load a LoRA and a textual embedding at the same time.</p>
+<p>You can then run inference by prompting a y2k_emb webpage about the movie Mean Girls . You can use the y2k_emb token normally, including increasing its weight by doing (y2k_emb:1.2).</p>
+<p>ComfyUI In ComfyUI we will load a LoRA and a textual embedding at the same time.</p>
+<p>🚀 More features coming soon! We are working on adding even more control and flexibility to our advanced training script. Let us know what features
+you find most helpful!</p>
+<p>🤹 Multi concept LoRAs
+A recent work of Shah et al. introduced ZipLoRAs - a method to 
+merge independently trained style and subject LoRAs in order to achieve generation of any user-provided subject in 
+any user-provided style. mkshing implemented an open source replication available 
+here and it uses the new and improved script.</p>
+<p id="sec-end-333503">Recent findings suggest that hi,Could this be done using Stable Diffusion more advanced models? Couldn't yet implement this with 3.5-large.Thanks!Shay.</p>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/sdxl_lora_advanced_script" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-distributed-training-train-bartt5-for-summarization-usin-333797.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333797. Breaking: Distributed Training: Train BART/T5 for Summarization using 🤗 Transformers and Amazon SageMaker
+        </a>
+        
+        <a href="industry-news-deep-learning-over-the-internet-training-language-m-333789.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333789. Industry News: Deep Learning over the Internet: Training Language Models Collaboratively
+        </a>
+        
+        <a href="train-a-sentence-embedding-model-with-1b-training-pairs-333781.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333781. Train a Sentence Embedding Model with 1B Training Pairs
+        </a>
+        
+        <a href="tech-report-training-codeparrot-from-scratch-333773.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333773. Tech Report: Training CodeParrot 🦜 from Scratch
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

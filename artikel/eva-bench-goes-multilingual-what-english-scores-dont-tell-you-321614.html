@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-321614">It has been revealed that most existing voice agent benchmarks, including the original release of EVA-Bench [1], evaluate agents in English [2][3]. Enterprise voice agents, however, frequently serve callers in many languages, where they face challenges that never arise in English. An agent may confuse a letter with a digit that shares its pronunciation, use a verb form that does not match its configured gender, or alter an English product name that a caller spells out in Hindi. An English-only evaluation never presents an agent with these situations, so it cannot measure how well the voice agent handles them.</p>
-<p>Today we are releasing a multilingual extension of EVA-Bench, EVA-Multilingual, that covers all 213 enterprise scenarios in 9 languages, English and 8 others. This article describes language-specific challenges for voice agents, the changes we made to EVA’s data and metrics to evaluate them, examples of the errors it surfaces, and results for six voice agent systems. <span style="font-size:13px;">(Related: <a href="breaking-running-an-ai-agent-on-a-local-llm-what-i-measured-on-on-322359.html" style="color:#2563eb; font-weight:600;">Breaking: Running an AI Agent on a Local LLM: What I Me...</a>)</span></p>
-<p>Some voice agent challenges are language-agnostic, such as calling the correct tools and managing turn-taking. Others, however, depend on the language being spoken and do not come up in English-only evaluation. Our multilingual release targets three categories of these language-specific challenges:. <span style="font-size:13px;">(Related: <a href="how-ai-image-to-image-and-image-to-video-tools-work-and-how-to-bu-322353.html" style="color:#2563eb; font-weight:600;">How AI Image-to-Image and Image-to-Video Tools Work, an...</a>)</span></p>
+<p>Today we are releasing a multilingual extension of EVA-Bench, EVA-Multilingual, that covers all 213 enterprise scenarios in 9 languages, English and 8 others. This article describes language-specific challenges for voice agents, the changes we made to EVA’s data and metrics to evaluate them, examples of the errors it surfaces, and results for six voice agent systems. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-333816.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
+<p>Some voice agent challenges are language-agnostic, such as calling the correct tools and managing turn-taking. Others, however, depend on the language being spoken and do not come up in English-only evaluation. Our multilingual release targets three categories of these language-specific challenges:. <span style="font-size:13px;">(Related: <a href="breaking-how-to-generate-text-using-different-decoding-methods-fo-333815.html" style="color:#2563eb; font-weight:600;">Breaking: How to generate text: using different decodin...</a>)</span></p>
 <p>Sources indicate that entity recognition. Letters, digits, dates and phone numbers are pronounced differently in each language, and some pronunciations overlap. In Japanese, for example, the letter Q and the digit 9 can both be read as kyū. Callers may spell names using their own language’s letter names, but the name may be stored in romanized form. The agent must convert what it hears into the exact characters a tool expects.</p>
 <p>Grammatical agreement and formality. Many languages mark the speaker’s gender in verb forms. An agent whose verb forms contradict its configured persona, or that switches between masculine and feminine forms mid-call, sounds unnatural to native speakers and can undermine callers’ trust in the service. Where verbs also agree with the person being addressed, as they can in Hindi, the same kind of error can misgender the caller. Many languages also expect a level of formality that English does not express, such as the tu/vous distinction in French or keigo in Japanese. In both cases, an agent can complete a task correctly while using forms that a native speaker would recognize as incorrect or inappropriate.</p>
 <p>Cross-language boundaries. Callers often use English product names and loanwords in otherwise non-English speech. In Hindi, mixing English and Hindi within a single sentence (code-switching) is standard, not an error. Enterprise backends frequently store data in English or romanized form. The agent must carry identifiers between the spoken language and the backend without altering them, translate tool output before reading it to the caller, and distinguish accepted loanwords from responses in the wrong language.</p>
@@ -200,20 +200,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="visual-document-retrieval-goes-multilingual-333102.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333102. Visual Document Retrieval Goes Multilingual
+        </a>
+        
+        <a href="tech-report-what-they-dont-tell-you-about-paternity-leave-331490.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #331490. Tech Report: What They Don’t Tell You About Paternity Leave
+        </a>
+        
+        <a href="ubisoft-reportedly-goes-all-in-on-organization-wide-generative-ai-327226.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #327226. Ubisoft reportedly goes all in on organization-wide generative-AI use, and if developers don't want to use it, they have to explain why in detail
+        </a>
+        
         <a href="breaking-mmbert-modernbert-goes-multilingual-322251.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #322251. Breaking: mmBERT: ModernBERT goes Multilingual
-        </a>
-        
-        <a href="what-they-dont-tell-you-about-paternity-leave-320004.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #320004. What They Don’t Tell You About Paternity Leave
-        </a>
-        
-        <a href="ubisoft-reportedly-goes-all-in-on-company-wide-generative-ai-use--315681.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #315681. Ubisoft reportedly goes all in on company-wide generative-AI use, and if developers don't want to use it, they have to explain why in detail
-        </a>
-        
-        <a href="industry-news-visual-document-retrieval-goes-multilingual-310144.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #310144. Industry News: Visual Document Retrieval Goes Multilingual
         </a>
         
     </div>

@@ -151,8 +151,8 @@
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-322361">Stay up to date with AI tools, model releases, and developer workflows that matter.</p>
 <p>It has been revealed that weekly. Free. One click to leave.</p>
-<p>In a recent development, 7 Day Free Trial. Cancel Anytime. <span style="font-size:13px;">(Related: <a href="ai-for-game-development-creating-a-farming-game-in-5-days-part-1-322331.html" style="color:#2563eb; font-weight:600;">AI for Game Development: Creating a Farming Game in 5 D...</a>)</span></p>
-<p>Recent findings suggest that A self-hosted LLM gateway sits between your app and the model provider, so every call pays for one extra hop. We measured that cost for three open-source gateways: the Langfuse AI Gateway, the LiteLLM proxy and AcruxCore. Each one ran on the same machine, in front of the same OpenAI model. LiteLLM added 61 to 67 ms to every non-streaming call. AcruxCore added 15 to 24 ms. Langfuse's number could not be told apart from zero. <span style="font-size:13px;">(Related: <a href="breaking-running-an-ai-agent-on-a-local-llm-what-i-measured-on-on-322359.html" style="color:#2563eb; font-weight:600;">Breaking: Running an AI Agent on a Local LLM: What I Me...</a>)</span></p>
+<p>In a recent development, 7 Day Free Trial. Cancel Anytime.</p>
+<p>Recent findings suggest that A self-hosted LLM gateway sits between your app and the model provider, so every call pays for one extra hop. We measured that cost for three open-source gateways: the Langfuse AI Gateway, the LiteLLM proxy and AcruxCore. Each one ran on the same machine, in front of the same OpenAI model. LiteLLM added 61 to 67 ms to every non-streaming call. AcruxCore added 15 to 24 ms. Langfuse's number could not be told apart from zero. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-333816.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
 <p>According to recent reports, the bigger lesson was about the measurement itself. Before we controlled for it, one OpenAI network address moved our results by more than any gateway did.</p>
 <p>Each number is the median time a gateway added to a direct OpenAI call, with its 95% interval in brackets. A gateway can log each call, and logging takes time, so we ran the test three times with three logging levels.</p>
 <p>According to recent reports, the direct call took 781 to 831 ms at the median, so even LiteLLM's cost is under 9% of a short call. Read the tables this way:.</p>
@@ -161,7 +161,7 @@
 <p>The second reason is the network path to OpenAI. It does not stay the same between a direct client and a gateway, and that difference can be larger than the gateway itself.</p>
 <p>In a recent development, api.openai.com resolves to more than one address. From our network, DNS returned two Cloudflare addresses, and one was much farther away than the other. We measured both with a script that pins one address at a time:.</p>
 <p>According to recent reports, on a connection that is already open, both addresses answer in the same time. On a upcoming connection, the far address adds about 250 ms, because the TCP and TLS handshakes take that much longer.</p>
-<p>Industry observers note that A gateway keeps its connection to OpenAI open between calls. It pays the setup once and then stays on whichever address it reached first. A client that opens a latest connection for each call pays the setup again on every call. How much it pays depends on which address DNS returns that time.</p>
+<p>Industry observers note that A gateway keeps its connection to OpenAI open between calls. It pays the setup once and then stays on whichever address it reached first. A client that opens a latest connection for each call pays the setup again on every call. How much it pays depends on which address DNS returns that time. <span style="font-size:13px;">(Related: <a href="industry-news-hyperparameter-search-with-transformers-and-ray-tun-333811.html" style="color:#2563eb; font-weight:600;">Industry News: Hyperparameter Search with Transformers ...</a>)</span></p>
 <p>Node's built-in fetch closes an idle connection after about 4 seconds. So a test client that calls OpenAI every few seconds reconnects on almost every call. In our first, uncontrolled run, the Langfuse gateway came out 43 ms faster than calling OpenAI directly. A gateway cannot be faster than the call it forwards. The direct client paid for latest connections, and the gateway did not.</p>
 <p>Recent findings suggest that the fix has two parts. First, pin api.openai.com to one address on every path. In Docker, that is an extra_hosts entry on each gateway container:.</p>
 <p>Sources indicate that second, let the direct client keep its connection open, as a gateway does. With undici, the HTTP client behind Node's fetch, that is a custom Agent:.</p>
@@ -205,20 +205,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="how-much-memory-does-your-agent-actually-need-321945.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #321945. How Much Memory Does Your Agent Actually Need?
+        <a href="does-beta-alanine-boost-strength-training-performance-a-recent-st-332003.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #332003. Does Beta-Alanine Boost Strength Training Performance? A Recent Study Claims Not So Much
         </a>
         
-        <a href="qwen-incidents-show-self-hosted-ai-models-need-stronger-steering-321752.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #321752. Qwen Incidents Show Self-Hosted AI Models Need Stronger Steering
+        <a href="how-much-does-a-million-dollar-life-insurance-policy-cost-331902.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #331902. How Much Does A Million Dollar Life Insurance Policy Cost?
         </a>
         
-        <a href="does-beta-alanine-boost-strength-training-performance-a-recent-st-320578.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #320578. Does Beta-Alanine Boost Strength Training Performance? A Recent Study Says Not So Much
+        <a href="breaking-how-much-does-charging-an-ev-really-cost-this-redditor-c-328344.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #328344. Breaking: How much does charging an EV really cost? This Redditor claims $7 per month
         </a>
         
-        <a href="how-much-does-a-million-dollar-life-insurance-policy-cost-320417.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #320417. How Much Does A Million Dollar Life Insurance Policy Cost?
+        <a href="how-much-range-does-a-7-year-old-ev-lose-heres-what-owners-say-327487.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #327487. How Much Range Does A 7-Year-Old EV Lose? Here’s What Owners Say
         </a>
         
     </div>

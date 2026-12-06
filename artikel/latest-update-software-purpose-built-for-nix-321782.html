@@ -150,15 +150,15 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-321782">Most software presumes that everything around it can change. This is an idea I’m radically challenging with some of my work such as in reducing the startup overhead for dynamically linked binaries.</p>
-<p>Nix is beautiful and immutable. Once built, nothing changes. Any small change you make cascades up through the dependency graph, triggering rebuilds of everything that depends on it, like some fractal pattern unfolding through the store. <span style="font-size:13px;">(Related: <a href="find-orphan-pages-and-buried-content-build-an-internal-link-graph-322360.html" style="color:#2563eb; font-weight:600;">Find Orphan Pages and Buried Content: Build an Internal...</a>)</span></p>
+<p>Nix is beautiful and immutable. Once built, nothing changes. Any small change you make cascades up through the dependency graph, triggering rebuilds of everything that depends on it, like some fractal pattern unfolding through the store.</p>
 <p>Despite this lovely property, most software is not designed to take advantage of it.</p>
 <p>Nixpkgs is Wine for FHS software.</p>
-<p>In a recent development, despite the largess of packages in Nixpkgs, most of them still rely on the compatibility layer to function correctly within the store-model. They are written for a filesystem with /usr/lib and /etc, where files get replaced underneath you, and we run them on Nix through a compatibility layer. <span style="font-size:13px;">(Related: <a href="what-to-check-before-adding-a-tripo-model-to-a-website-322337.html" style="color:#2563eb; font-weight:600;">What to Check Before Adding a Tripo Model to a Website...</a>)</span></p>
+<p>In a recent development, despite the largess of packages in Nixpkgs, most of them still rely on the compatibility layer to function correctly within the store-model. They are written for a filesystem with /usr/lib and /etc, where files get replaced underneath you, and we run them on Nix through a compatibility layer. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-333816.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
 <p>We need to stop writing software WITH Nix but rather FOR Nix.</p>
 <p>What is the Wine compatibility layer for FHS software? It is the substituteInPlace, wrapProgram, patchShebangs, and patchelf tools that adapt software expecting a mutable filesystem to the immutable Nix store.</p>
 <p>We ported the software with Nix. Nobody ported it for Nix.</p>
 <p>Sources indicate that why am I making such a distinction? The difference between “with” and “for” Nix can be profound.</p>
-<p>Software written for Nix can assume immutability, predictable paths, and a fully known dependency graph. It can skip the compatibility layer entirely, leading to faster startup times, simpler code, and fewer runtime surprises.</p>
+<p>Software written for Nix can assume immutability, predictable paths, and a fully known dependency graph. It can skip the compatibility layer entirely, leading to faster startup times, simpler code, and fewer runtime surprises. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-333813.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
 <p>Let’s look at one real program first: ansible from nixpkgs.</p>
 <p>According to recent reports, in order to run ansible, Nixpkgs builds a wrapper script that sets up the environment correctly. It prepends 18 directories to PATH and performs other necessary environment adjustments before invoking the real entry point.</p>
 <p>That “entry point” is the upstream Python script with one line injected by wrap-python.nix:.</p>
@@ -202,20 +202,20 @@ Python already has the fix: PEP 552 defines an unchecked hash mode for sources t
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="latest-update-microsoft-ignite-2026-whats-new-in-azure-the-platfo-310157.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #310157. Latest Update: Microsoft Ignite 2026: What’s new in Azure, the platform purpose-built for AI
+        <a href="microsoft-ignite-2026-whats-fresh-in-azure-the-platform-purpose-b-333126.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333126. Microsoft Ignite 2026: What’s fresh in Azure, the platform purpose-built for AI
         </a>
         
-        <a href="trl-v10-post-training-library-built-to-move-with-the-field-322143.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322143. TRL v1.0: Post-Training Library Built to Move with the Field
+        <a href="jack-of-all-trades-master-of-some-a-multi-purpose-transformer-age-333442.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333442. Jack of All Trades, Master of Some, a Multi-Purpose Transformer Agent
         </a>
         
-        <a href="breaking-costcos-co-founder-built-a-440-billion-retail-giant-than-322074.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322074. Breaking: Costco’s co-founder built a $440 billion retail giant thanks to a major lesson from his first boss
+        <a href="breaking-azure-cobalt-200-vms-now-available-proven-on-real-worklo-333275.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333275. Breaking: Azure Cobalt 200 VMs now available, proven on real workloads and built for the agentic era
         </a>
         
-        <a href="how-an-agent-built-a-3d-paris-gallery-by-chaining-two-hugging-fac-322054.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322054. How an Agent Built a 3D Paris Gallery by Chaining Two Hugging Face Spaces
+        <a href="xboxs-next-halo-game-is-being-built-by-fortnite-and-call-of-duty--333056.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333056. Xbox’s next Halo game is being built by Fortnite and Call of Duty veterans
         </a>
         
     </div>
