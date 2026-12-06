@@ -150,10 +150,10 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-309902">I honestly hadn’t thought about “getting caught” by light-dark() — particularly when leaning heavily on it for this site — but Martin Underhill explains:.</p>
-<p>It has been revealed that without fallbacks, browsers that don’t support light-dark()typically use black text on a white background in Light Mode, and white text on a dark grey background in Dark Mode. They’re not the exact colours I’d want, but my website looks fine.</p>
+<p>It has been revealed that without fallbacks, browsers that don’t support light-dark()typically use black text on a white background in Light Mode, and white text on a dark grey background in Dark Mode. They’re not the exact colours I’d want, but my website looks fine. <span style="font-size:13px;">(Related: <a href="logging-ai-prompts-and-responses-in-java-without-leaking-sensitiv-322356.html" style="color:#2563eb; font-weight:600;">Logging AI Prompts and Responses in Java Without Leakin...</a>)</span></p>
 <p>Again, it’s risky, so test thoroughly.</p>
-<p>Like Martin, I initially began implementing color themes based on media queries sniffing out user preferences. But it became super cumbersome to write prefers-color-scheme time and again. I mean, totally DX-world problems. I also remembered the piece Sara Joy wrote with us a while back encouraging a jump into the light-dark() waters and thought it’d be nice to take that advice. <span style="font-size:13px;">(Related: <a href="transformer-based-encoder-decoder-models-310846.html" style="color:#2563eb; font-weight:600;">Transformer-based Encoder-Decoder Models...</a>)</span></p>
-<p>Industry observers note that doing that, I ran into another DX annoyance: writing two color values for each light-dark(). CSS variables help, of course, but even then it exhausted me. That claims something more about me than the feature, but I digress. So, I took Martin’s process one step further to abstract all the things:. <span style="font-size:13px;">(Related: <a href="industry-news-chicagos-us-attorney-indicates-he-has-nothing-to-hi-310853.html" style="color:#2563eb; font-weight:600;">Industry News: Chicago’s U.S. attorney indicates he has...</a>)</span></p>
+<p>Like Martin, I initially began implementing color themes based on media queries sniffing out user preferences. But it became super cumbersome to write prefers-color-scheme time and again. I mean, totally DX-world problems. I also remembered the piece Sara Joy wrote with us a while back encouraging a jump into the light-dark() waters and thought it’d be nice to take that advice. <span style="font-size:13px;">(Related: <a href="markdown-to-pdf-in-2026-no-install-methods-and-the-rendering-prob-322352.html" style="color:#2563eb; font-weight:600;">Markdown to PDF in 2026: No-Install Methods and the Ren...</a>)</span></p>
+<p>Industry observers note that doing that, I ran into another DX annoyance: writing two color values for each light-dark(). CSS variables help, of course, but even then it exhausted me. That claims something more about me than the feature, but I digress. So, I took Martin’s process one step further to abstract all the things:.</p>
 <p>Very nice, at least for my penchant for laziness. But I ran into another matter because sometimes text needs to go the other direction. Keep abstracting. I could define the background variable which is normally the contrast to text:.</p>
 <p>Works, but using a helper called “surface” on a property controlling color bothers me too. I may be lazy, but I’m a little anal with semantics. Hence:.</p>
 <p id="sec-mid-309902">…where “reverse” means it goes the opposite direction of a normal “light-dark” call and the “dark” value is called first. But even that is still too much for my brain to handle because now I’m left with multiple tokens to remember if I want things to be super semantic:.</p>
@@ -186,6 +186,10 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="latest-update-man-united-are-a-mess-a-team-locked-in-a-spiral-of--312989.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #312989. Latest Update: Man United are a mess, a team locked in a spiral of self-harm in a tunnel without a light - and may have even got WORSE under Mauricio Pochettino after dismal Newcastle defeat, writes IAN LADYMAN
+        </a>
+        
         <a href="latest-update-getting-started-with-sentiment-analysis-using-pytho-310797.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #310797. Latest Update: Getting Started with Sentiment Analysis using Python
         </a>
@@ -194,12 +198,8 @@
             📰 #310122. There’s no baseball, but MLB owners and players are still getting fans caught in the middle
         </a>
         
-        <a href="industry-news-man-united-are-a-mess-a-team-locked-in-a-spiral-of--301021.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #301021. Industry News: Man United are a mess, a team locked in a spiral of self-harm in a tunnel without a light - and may have even got WORSE under Mauricio Pochettino after dismal Newcastle defeat, writes IAN LADYMAN
-        </a>
-        
-        <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-310850.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #310850. How to train a new language model from scratch using Transformers and Tokenizers
+        <a href="logging-ai-prompts-and-responses-in-java-without-leaking-sensitiv-322356.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #322356. Logging AI Prompts and Responses in Java Without Leaking Sensitive Data
         </a>
         
     </div>

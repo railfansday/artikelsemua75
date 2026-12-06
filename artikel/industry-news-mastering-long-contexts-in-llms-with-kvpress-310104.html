@@ -150,10 +150,10 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-310104">It has been revealed that TL;DR: KVPress packs the latest KV cache compression techniques, enabling memory-efficient long-context LLMs. 🚀.</p>
-<p>Recent findings suggest that one of the key features of Large Language Models (LLMs) is their context window—the maximum number of tokens they can process in a single request. As LLMs evolve, their context windows are becoming increasingly larger. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-310850.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
-<p>Larger context windows unlock incredible possibilities:.</p>
+<p>Recent findings suggest that one of the key features of Large Language Models (LLMs) is their context window—the maximum number of tokens they can process in a single request. As LLMs evolve, their context windows are becoming increasingly larger. <span style="font-size:13px;">(Related: <a href="breaking-how-consumer-ai-companions-handle-context-windows-persis-322345.html" style="color:#2563eb; font-weight:600;">Breaking: How Consumer AI Companions Handle Context Win...</a>)</span></p>
+<p>Larger context windows unlock incredible possibilities:. <span style="font-size:13px;">(Related: <a href="industry-news-sizing-gpu-memory-for-a-rag-service-kv-cache-contex-322341.html" style="color:#2563eb; font-weight:600;">Industry News: Sizing GPU Memory for a RAG Service: KV ...</a>)</span></p>
 <p>According to recent reports, however, these extended windows come at a cost—memory taken by the long context in the KV Cache becomes hard to manage. For instance, handling 1M tokens with Llama 3-70B in float16 demands 330GB for KV Cache, rendering it infeasible for many applications.</p>
-<p>Industry observers note that in this blog post, we'll address one solution for this problem: compressing the KV Cache for more efficient generation. To achieve this, we'll explore:. <span style="font-size:13px;">(Related: <a href="industry-news-chicagos-us-attorney-indicates-he-has-nothing-to-hi-310853.html" style="color:#2563eb; font-weight:600;">Industry News: Chicago’s U.S. attorney indicates he has...</a>)</span></p>
+<p>Industry observers note that in this blog post, we'll address one solution for this problem: compressing the KV Cache for more efficient generation. To achieve this, we'll explore:.</p>
 <p>Before getting started, explore KVPress in this Space (you'll find examples at the end if needed):.</p>
 <p>Figure 1: Key Value cache inside the attention module (Source: NVIDIA).</p>
 <p>Sources indicate that in autoregressive models, text generation happens token by token, with each prediction relying on all preceding tokens for context. For example:.</p>
@@ -217,20 +217,20 @@ Size(KV)=2×2×80×8×128×1M=327.6GB.</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="industry-news-i-always-choose-droptail-bibs-for-long-rides-these--308793.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #308793. Industry News: I Always Choose Droptail Bibs for Long Rides. These Cyber Monday Deals Make the Best Ones Easier to Buy
+        <a href="industry-news-smollm3-smol-multilingual-long-context-reasoner-322296.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #322296. Industry News: SmolLM3: smol, multilingual, long-context reasoner
         </a>
         
-        <a href="industry-news-50000-year-old-bones-challenge-long-held-beliefs-ab-306246.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #306246. Industry News: 50,000-Year-Old Bones Challenge Long-Held Beliefs About Ancient Human Diets
+        <a href="industry-news-sygra-the-one-stop-framework-for-building-data-for--322239.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #322239. Industry News: SyGra: The One-Stop Framework for Building Data for LLMs and SLMs
         </a>
         
-        <a href="industry-news-8000-miles-delta-air-lines-11-newly-introduced-ultr-305905.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #305905. Industry News: 8,000 Miles: Delta Air Lines' 11 Newly introduced Ultra-Long Nonstop Routes
+        <a href="industry-news-introducing-anylanguagemodel-one-api-for-local-and--322203.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #322203. Industry News: Introducing AnyLanguageModel: One API for Local and Remote LLMs on Apple Platforms
         </a>
         
-        <a href="industry-news-diablo-4s-long-awaited-tower-and-its-leaderboards-e-304205.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #304205. Industry News: Diablo 4's long-awaited Tower and its Leaderboards enter beta today, and there's no PTR funny business this time
+        <a href="industry-news-glm-52-built-for-long-horizon-tasks-322048.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #322048. Industry News: GLM-5.2: Built for Long-Horizon Tasks
         </a>
         
     </div>
