@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building a Conversational RAG Document Assistant with LangChain, LangGraph, Gemini and ChromaDB | AI Engineering Series #3</title>
+    <meta name="description" content="In the previous two parts of our AI Engineering Series, we built an intelligent AI assistant using FastAPI, LangChain, LangGraph and Gemini, and added pers">
+    <meta name="keywords" content="document, existing, assistant, information, conversation, postgresql, documents, application">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/building-a-conversational-rag-document-assistant-with-langchain-l-344452.html">
+    
+    <meta property="og:title" content="Building a Conversational RAG Document Assistant with LangChain, LangGraph, Gemini and ChromaDB | AI Engineering Series #3">
+    <meta property="og:description" content="In the previous two parts of our AI Engineering Series, we built an intelligent AI assistant using FastAPI, LangChain, LangGraph and Gemini, and added pers">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fuuy8423tpgs65o4t7s9h.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/building-a-conversational-rag-document-assistant-with-langchain-l-344452.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Building a Conversational RAG Document Assistant with LangChain, LangGraph, Gemini and ChromaDB | AI Engineering Series #3">
+    <meta name="twitter:description" content="In the previous two parts of our AI Engineering Series, we built an intelligent AI assistant using FastAPI, LangChain, LangGraph and Gemini, and added pers">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fuuy8423tpgs65o4t7s9h.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Building a Conversational RAG Document Assistant with LangChain, LangGraph, Gemini and ChromaDB | AI Engineeri", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fuuy8423tpgs65o4t7s9h.png"], "datePublished": "2026-12-06T15:14:03", "dateModified": "2026-12-06T15:15:33.576752", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/building-a-conversational-rag-document-assistant-with-langchain-l-344452.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Building a Conversational RAG Document Assistant with LangChain, LangGraph, Gemi?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in AI & Tech originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Building a Conversational RAG Document Assistant with LangCh' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the AI & Tech section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Building a Conversational RAG Document Assistant with LangChain, LangGraph, Gemini and ChromaDB | AI Engineering Series #3</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 6 min read (1135 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In the previous two parts of our AI Engineering Series, we built an intelligent AI assistant using FastAPI, LangChain, LangGraph and Gemini, and added persistent conversation memory using PostgreSQL.</li><li style='margin-bottom:6px;'>In Part 3, we will take our AI assistant to the next level by implementing Retrieval-Augmented Generation (RAG).</li><li style='margin-bottom:6px;'>Our AI assistant will now be able to understand uploaded PDF documents, retrieve relevant information, answer questions with source references and understand conversational follow-up questions.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-344452"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-344452"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-344452"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Building a Conversational RAG Document Assistant with LangChain, LangGraph, Gemini and ChromaDB | AI Engineering Series #3" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fuuy8423tpgs65o4t7s9h.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-344452">In the previous two parts of our AI Engineering Series, we built an intelligent AI assistant using FastAPI, LangChain, LangGraph and Gemini, and added persistent conversation memory using PostgreSQL.</p>
+<p>In Part 3, we will take our AI assistant to the next level by implementing Retrieval-Augmented Generation (RAG). <span style="font-size:13px;">(Related: <a href="3d-asset-generation-ai-for-game-development-3-345253.html" style="color:#2563eb; font-weight:600;">3D Asset Generation: AI for Game Development #3...</a>)</span></p>
+<p>Our AI assistant will now be able to understand uploaded PDF documents, retrieve relevant information, answer questions with source references and understand conversational follow-up questions. <span style="font-size:13px;">(Related: <a href="gemma-3n-fully-available-in-the-open-source-ecosystem-345229.html" style="color:#2563eb; font-weight:600;">Gemma 3n fully available in the open-source ecosystem!...</a>)</span></p>
+<p>GitHub Repository: https://github.com/jayakrishna123/ai-smart-assistant.</p>
+<p>Retrieval-Augmented Generation is an AI technique that combines information retrieval with Large Language Models (LLMs).</p>
+<p>Instead of relying only on the knowledge learned during model training, RAG retrieves relevant information from external knowledge sources and provides it to the LLM before generating an answer.</p>
+<p>For example, imagine uploading an employee leave policy document and asking:.</p>
+<p>Our AI assistant retrieves relevant information from the uploaded documents and generates answers based on that information.</p>
+<p>RAG helps improve answer accuracy, provide domain-specific knowledge and reduce hallucinations.</p>
+<p>In this part, we will implement:.</p>
+<p>Our existing conversation memory implementation will remain unchanged.</p>
+<p>PostgreSQL stores our conversation history, while ChromaDB stores document knowledge.</p>
+<p>Our application has two main workflows.</p>
+<p>PostgreSQL continues to maintain conversation memory throughout the LangGraph workflow.</p>
+<p>Open the existing AI Smart Assistant project.</p>
+<p>Activate the Python virtual environment.</p>
+<p>We will develop our RAG functionality in a separate feature branch without affecting the existing implementation.</p>
+<p>Install the additional Python packages.</p>
+<p>Our existing LangChain, LangGraph, Gemini and PostgreSQL dependencies will continue to be used.</p>
+<p>Traditional databases are commonly used to store and retrieve structured information.</p>
+<p>Vector databases are designed to store numerical representations of data called embeddings and perform similarity searches.</p>
+<p>For our implementation, we are using ChromaDB because it provides:.</p>
+<p>PostgreSQL with the pgvector extension is another option. However, pgvector requires a compatible server extension installation.</p>
+<p>For this implementation, we will continue using PostgreSQL for conversation memory and ChromaDB for document embeddings.</p>
+<p>Create or download two sample PDF documents:.</p>
+<p>The leave policy document contains information such as:.</p>
+<p>The enterprise policy document contains:.</p>
+<p>These are fictional sample policies created for testing our RAG application.</p>
+<p>Action: Add the following configuration.</p>
+<p>Keep the existing Gemini API key, Gemini chat model and PostgreSQL configuration unchanged.</p>
+<p>Never commit your actual .env file to GitHub.</p>
+<p>Embeddings convert text into numerical vectors that represent semantic meaning.</p>
+<p>Although these sentences use different words, they have similar meanings.</p>
+<p>An embedding model converts both sentences into vectors that can be compared using mathematical similarity or distance calculations.</p>
+<p>Our application uses Gemini Embeddings to convert document chunks and user questions into vectors.</p>
+<p>Expected output with the default embedding dimensions:.</p>
+<p>The same Gemini API key can be used for chat generation and embeddings if it has access to both models.</p>
+<p>The persist_directory configuration allows ChromaDB to store embeddings locally.</p>
+<p>Unlike an in-memory vector store, the stored document knowledge remains available after restarting the application.</p>
+<p>Large documents are divided into smaller sections before generating embeddings.</p>
+<p>This process is called text chunking.</p>
+<p>Overlapping text helps preserve information that appears near chunk boundaries.</p>
+<p>Instead of sending the entire PDF to the LLM, we retrieve only the relevant chunks.</p>
+<p>This helps reduce unnecessary context and token consumption.</p>
+<p>This service performs the following operations:.</p>
+<p>Deterministic document and chunk IDs help avoid duplicate entries when the same document is uploaded again with unchanged chunking settings.</p>
+<p>Action: Add the following imports.</p>
+<p>Add a upcoming endpoint below the existing APIs.</p>
+<p>This endpoint supports PDF uploading with basic file validation, a 10 MB file size limit and temporary file cleanup.</p>
+<p>The existing FastAPI application and PostgreSQL lifespan configuration remain unchanged.</p>
+<p>Upload both sample PDF documents.</p>
+<p>The API returns information similar to:.</p>
+<p>The actual chunk count depends on the document content.</p>
+<p>In our implementation, uploading both sample PDF documents resulted in six stored chunks.</p>
+<p id="sec-mid-344452">We now have persistent document knowledge in ChromaDB.</p>
+<p>Semantic search retrieves information based on meaning rather than relying only on exact keyword matching.</p>
+<p>The k=3 parameter retrieves up to three relevant document chunks.</p>
+<p>The output should contain relevant information from the uploaded policy documents.</p>
+<p>Our RAG implementation retrieves relevant document chunks, constructs a contextual prompt and sends it to Gemini for answer generation.</p>
+<p>It also returns document filenames and page numbers.</p>
+<p>Test the RAG service independently:.</p>
+<p>A normal RAG application retrieves documents using the current question.</p>
+<p>However, conversational follow-up questions may not contain enough information for accurate retrieval.</p>
+<p>The word "them" refers to annual leave.</p>
+<p>We can use conversation history to rewrite the question into:.</p>
+<p>This reuses the conversation memory functionality implemented in Part 2.</p>
+<p>The rewritten question is used for semantic retrieval and RAG answer generation.</p>
+<p>Action: Replace the existing code.</p>
+<p>We added two newly introduced state properties:.</p>
+<p>Action: Upgrade the existing IntentResult class.</p>
+<p>Revision the prompt inside the existing classify_intent() function.</p>
+<p>Keep the remaining classifier logic unchanged.</p>
+<p>Our assistant can now classify requests into four categories: coding, email, general and RAG.</p>
+<p>Action: Add the following imports.</p>
+<p>Revision the return statement inside the existing generate_answer() function.</p>
+<p>This prevents previous document references from appearing in unrelated coding, email or general responses.</p>
+<p>The newly introduced RAG node combines conversation history, question rewriting, semantic retrieval and answer generation.</p>
+<p>Action: Replace the existing code.</p>
+<p>Our updated LangGraph workflow:.</p>
+<p>PostgreSQL continues to provide persistent checkpoint memory across the workflow.</p>
+<p>Action: Revision the existing ChatResponse class.</p>
+<p>Action: Upgrade the return statement inside the existing /chat endpoint.</p>
+<p>Update the application version.</p>
+<p>Our existing /chat API now supports document-based question answering without requiring a separate chat endpoint.</p>
+<p>Test 2: Conversational Follow-up.</p>
+<p>The exact response wording and retrieved sources may vary.</p>
+<p>Test 5: Information Not Available.</p>
+<p>This tests how the assistant handles questions when the retrieved context does not contain the answer.</p>
+<p>Test 6: Existing Coding Functionality.</p>
+<p>The assistant should route the request to the coding node with an empty sources list.</p>
+<p>Stop and restart the application.</p>
+<p>Without uploading the PDF documents again, ask another question using an existing conversation thread.</p>
+<p>PostgreSQL preserves conversation history, while ChromaDB preserves document embeddings.</p>
+<p>Ensure that .env and venv/ are also excluded.</p>
+<p>Upgrade the README with the new RAG features and document upload API.</p>
+<p>Before committing, ensure that API keys, database passwords, local vector storage and private documents are not staged.</p>
+<p>Merge the feature branch into main.</p>
+<p>https://github.com/jayakrishna123/ai-smart-assistant.</p>
+<p>We have successfully extended our intelligent AI assistant into a conversational RAG document assistant.</p>
+<p>We have combined conversational memory with external document knowledge to build a more useful AI application.</p>
+<p>Our implementation is designed for learning and local development.</p>
+<p>We will explore advanced retrieval techniques in the upcoming parts.</p>
+<p>In Part 4, we will explore Vector Databases and Semantic Search in greater depth.</p>
+<p>Stay tuned for the next part of our AI Engineering Series.</p>
+<p>If you found this article helpful, feel free to follow me and explore the GitHub repository.</p>
+<p>Happy Learning and Happy Coding!</p>
+<p>Author: Jayakrishna Chadalawada.</p>
+<p>Portfolio: https://jayakrishna.in.</p>
+<p id="sec-end-344452">GitHub: https://github.com/jayakrishna123.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/jayakrishna_chadalawada/building-a-conversational-rag-document-assistant-with-langchain-langgraph-gemini-and-chromadb--25mm" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="building-cost-efficient-enterprise-rag-applications-with-intel-ga-333434.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333434. Building Cost-Efficient Enterprise RAG applications with Intel Gaudi 2 and Intel Xeon
+        </a>
+        
+        <a href="building-the-hugging-face-mcp-server-345219.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #345219. Building the Hugging Face MCP Server
+        </a>
+        
+        <a href="breaking-implementing-mcp-servers-in-python-an-ai-shopping-assist-345203.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #345203. Breaking: Implementing MCP Servers in Python: An AI Shopping Assistant with Gradio
+        </a>
+        
+        <a href="from-zero-to-gpu-a-guide-to-building-and-scaling-production-ready-345190.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #345190. From Zero to GPU: A Guide to Building and Scaling Production-Ready CUDA Kernels
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -150,9 +150,9 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-333493">Open-source LLMs have now reached a performance level that makes them suitable reasoning engines for powering agent workflows: Mixtral even surpasses GPT-3.5 on our benchmark, and its performance could easily be further enhanced with fine-tuning.</p>
-<p>It has been revealed that we've released the simplest agentic library out there: smolagents! Go checkout the smolagents introduction blog here.</p>
-<p>Sources indicate that large Language Models (LLMs) trained for causal language modeling can tackle a wide range of tasks, but they often struggle with basic tasks like logic, calculation, and search. The worst scenario is when they perform poorly in a domain, such as math, yet still attempt to handle all the calculations themselves. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-333816.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
-<p>To overcome this weakness, amongst other approaches, one can integrate the LLM into a system where it can call tools: such a system is called an LLM agent. <span style="font-size:13px;">(Related: <a href="porting-fairseq-wmt19-translation-system-to-transformers-333810.html" style="color:#2563eb; font-weight:600;">Porting fairseq wmt19 translation system to transformer...</a>)</span></p>
+<p>It has been revealed that we've released the simplest agentic library out there: smolagents! Go checkout the smolagents introduction blog here. <span style="font-size:13px;">(Related: <a href="an-introduction-to-q-learning-part-1-345256.html" style="color:#2563eb; font-weight:600;">An Introduction to Q-Learning Part 1...</a>)</span></p>
+<p>Sources indicate that large Language Models (LLMs) trained for causal language modeling can tackle a wide range of tasks, but they often struggle with basic tasks like logic, calculation, and search. The worst scenario is when they perform poorly in a domain, such as math, yet still attempt to handle all the calculations themselves. <span style="font-size:13px;">(Related: <a href="falcon-arabic-a-breakthrough-in-arabic-language-models-345249.html" style="color:#2563eb; font-weight:600;">Falcon-Arabic: A Breakthrough in Arabic Language Models...</a>)</span></p>
+<p>To overcome this weakness, amongst other approaches, one can integrate the LLM into a system where it can call tools: such a system is called an LLM agent.</p>
 <p>In a recent development, in this post, we explain the inner workings of ReAct agents, then show how to build them using the ChatHuggingFace class recently integrated in LangChain. Finally, we benchmark several open-source LLMs against GPT-3.5 and GPT-4.</p>
 <p>The definition of LLM agents is quite broad: LLM agents are all systems that use LLMs as their engine and can perform actions on their environment based on observations. They can use several iterations of the Perception ⇒ Reflexion ⇒ Action cycle to achieve their task and are often augmented with planning or knowledge management systems to enhance their performance. You can find a good review of the Agents landscape in Xi et al., 2023.</p>
 <p>In a recent development, today, we are focusing on ReAct agents. ReAct is an approach to building agents based on the concatenation of two words, "Reasoning" and "Acting." In the prompt, we describe the model, which tools it can use, and ask it to think “step by step” (also called Chain-of-Thought behavior) to blueprint and execute its next actions to reach the final answer.</p>
@@ -215,16 +215,16 @@ This means we prompt them to output their function calls in this format:.</p>
             📰 #333019. Open-source DeepResearch – Freeing our search agents
         </a>
         
-        <a href="announcing-the-open-source-ai-game-jam-333592.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333592. Announcing the Open Source AI Game Jam 🎮
+        <a href="gemma-3n-fully-available-in-the-open-source-ecosystem-345229.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #345229. Gemma 3n fully available in the open-source ecosystem!
         </a>
         
-        <a href="open-source-text-generation-llm-ecosystem-at-hugging-face-333568.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333568. Open-Source Text Generation & LLM Ecosystem at Hugging Face
+        <a href="industry-news-reachy-mini-the-open-source-robot-for-todays-and-to-345220.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #345220. Industry News: Reachy Mini - The Open-Source Robot for Today's and Tomorrow's AI Builders
         </a>
         
-        <a href="results-of-the-open-source-ai-game-jam-333564.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333564. Results of the Open Source AI Game Jam
+        <a href="industry-news-measuring-open-source-llama-nemotron-models-on-deep-345201.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #345201. Industry News: Measuring Open-Source Llama Nemotron Models on DeepResearch Bench
         </a>
         
     </div>

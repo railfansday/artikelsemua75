@@ -161,12 +161,12 @@ speech transcription model for English. The model also demonstrates strong multi
 30% word error rate (WER) on 42 of the 58 languages tested in the Common Voice 15 dataset.</p>
 <p>Industry observers note that while the transcription accuracy is exceptional, the inference time is very slow. A 1 hour audio clip takes upwards of 
 6 minutes to transcribe on a 16GB T4 GPU, even after leveraging inference optimisations like flash attention, 
-half-precision, and chunking. <span style="font-size:13px;">(Related: <a href="industry-news-hyperparameter-search-with-transformers-and-ray-tun-333811.html" style="color:#2563eb; font-weight:600;">Industry News: Hyperparameter Search with Transformers ...</a>)</span></p>
+half-precision, and chunking. <span style="font-size:13px;">(Related: <a href="industry-news-holo1-new-family-of-gui-automation-vlms-powering-gu-345241.html" style="color:#2563eb; font-weight:600;">Industry News: Holo1: New family of GUI automation VLMs...</a>)</span></p>
 <p>In this blog post, we demonstrate how Speculative Decoding can be employed to reduce the 
 inference time of Whisper by a factor of 2, while mathematically ensuring exactly the same outputs are achieved 
 from the model. As a result, this method provides a perfect drop-in replacement for existing Whisper pipelines, since it 
 provides free 2x speed-up while maintaining the same accuracy. For a more streamlined version of the blog post 
-with fewer explanations but all the code, see the accompanying Google Colab. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-333816.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
+with fewer explanations but all the code, see the accompanying Google Colab. <span style="font-size:13px;">(Related: <a href="welcome-gemma-googles-fresh-open-llm-345252.html" style="color:#2563eb; font-weight:600;">Welcome Gemma - Google’s fresh open LLM...</a>)</span></p>
 <p>Recent findings suggest that speculative Decoding was proposed in Fast Inference from Transformers via Speculative Decoding 
 by Yaniv Leviathan et. al. from Google. It works on the premise that a faster, assistant model very often generates the same tokens as a larger main model.</p>
 <p>First, the assistant model auto-regressively generates a sequence of N N N candidate tokens, y^1:N \hat{\boldsymbol{y}}_{1:N} y^​1:N​. In the diagram below, the assistant model generates a sequence of 5 candidate tokens: The quick brown sock jumps.</p>
@@ -307,6 +307,10 @@ for the assisted generation implementation in 🤗 Transformers.</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="tech-report-speculative-decoding-makes-tool-calls-faster-agents-n-344637.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #344637. Tech Report: Speculative Decoding Makes Tool Calls Faster. Agents Need a Cache.
+        </a>
+        
         <a href="powerful-asr-diarization-speculative-decoding-with-hugging-face-i-333437.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #333437. Powerful ASR + diarization + speculative decoding with Hugging Face Inference Endpoints
         </a>
@@ -315,12 +319,8 @@ for the assisted generation implementation in 🤗 Transformers.</p>
             📰 #333205. Industry News: Faster Text Generation with Self-Speculative Decoding
         </a>
         
-        <a href="speculative-decoding-makes-tool-calls-faster-agents-need-a-cache-321768.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #321768. Speculative Decoding Makes Tool Calls Faster. Agents Need a Cache.
-        </a>
-        
-        <a href="faster-training-and-inference-habana-gaudi2-vs-nvidia-a100-80gb-333660.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333660. Faster Training and Inference: Habana Gaudi®2 vs Nvidia A100 80GB
+        <a href="up-to-32x-faster-inference-with-lfm25-dspark-344854.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #344854. Up to 3.2x Faster Inference with LFM2.5-DSpark
         </a>
         
     </div>

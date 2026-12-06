@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-333540">We aim to give a clear overview of the pros and cons of each quantization scheme supported in transformers to help you decide which one you should go for.</p>
-<p>Right now, quantizing models are used for two main purposes:. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-333813.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
-<p>So far, two integration efforts have been made and are natively supported in transformers : bitsandbytes and auto-gptq. Note that some additional quantization schemes are also supported in the 🤗 optimum library, but this is out of scope for this blogpost. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-333816.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
+<p>Right now, quantizing models are used for two main purposes:. <span style="font-size:13px;">(Related: <a href="falcon-arabic-a-breakthrough-in-arabic-language-models-345249.html" style="color:#2563eb; font-weight:600;">Falcon-Arabic: A Breakthrough in Arabic Language Models...</a>)</span></p>
+<p>So far, two integration efforts have been made and are natively supported in transformers : bitsandbytes and auto-gptq. Note that some additional quantization schemes are also supported in the 🤗 optimum library, but this is out of scope for this blogpost. <span style="font-size:13px;">(Related: <a href="fine-tune-xlsr-wav2vec2-for-low-resource-asr-with-transformers-345259.html" style="color:#2563eb; font-weight:600;">Fine-Tune XLSR-Wav2Vec2 for low-resource ASR with 🤗 Tra...</a>)</span></p>
 <p>In a recent development, to learn more about each of the supported schemes, please have a look at one of the resources shared below. Please also have a look at the appropriate sections of the documentation.</p>
 <p>Note also that the details shared below are only valid for PyTorch models, this is at the moment out of scope for Tensorflow and Flax/JAX models.</p>
 <p>Industry observers note that in this section, we will go over the pros and cons of bitsandbytes and gptq quantization. Note that these are based on the feedback from the community and they can evolve over time as some of these features are in the roadmap of the respective libraries.</p>
@@ -210,20 +210,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="tech-report-swift-transformers-reaches-10-and-looks-to-the-future-345171.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #345171. Tech Report: Swift Transformers Reaches 1.0 – and Looks to the Future
+        </a>
+        
+        <a href="tech-report-hugging-face-torchtpu-tpus-natively-344734.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #344734. Tech Report: Hugging Face ❤️ TorchTPU: TPUs, Natively
+        </a>
+        
+        <a href="tech-report-the-downfall-of-the-transformers-franchise-can-be-tra-338074.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #338074. Tech Report: The Downfall Of The Transformers Franchise Can Be Traced Back To One Moment
+        </a>
+        
         <a href="tech-report-fine-tune-vit-for-image-classification-with-transform-333762.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #333762. Tech Report: Fine-Tune ViT for Image Classification with 🤗 Transformers
-        </a>
-        
-        <a href="tech-report-sentence-transformers-is-joining-hugging-face-322220.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322220. Tech Report: Sentence Transformers is joining Hugging Face!
-        </a>
-        
-        <a href="tech-report-training-and-finetuning-multimodal-embedding-reranker-322127.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322127. Tech Report: Training and Finetuning Multimodal Embedding & Reranker Models with Sentence Transformers
-        </a>
-        
-        <a href="tech-report-experimenting-with-the-proposed-cross-origin-storage--322028.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322028. Tech Report: Experimenting with the proposed Cross-Origin Storage API in Transformers.js
         </a>
         
     </div>

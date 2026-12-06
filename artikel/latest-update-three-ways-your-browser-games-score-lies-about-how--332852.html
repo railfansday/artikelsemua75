@@ -150,14 +150,14 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-332852">Industry observers note that I read small browser games for defects, mostly the ones that only appear while someone is playing. This is the class I hit most often. Every line of the code is defensible on its own. The lie only shows up in a played session, on an end screen or a HUD, and it makes the player feel cheated even when the physics were fair.</p>
-<p>Here are the three shapes, what the player sees, and how to reproduce each one without asking a human to play forty rounds.</p>
-<p>Recent findings suggest that the losing branch skips the update, so the summary can read "this run 34.2s, best 0.0s". The two numbers on screen contradict each other, and the player knows it.</p>
+<p>Here are the three shapes, what the player sees, and how to reproduce each one without asking a human to play forty rounds. <span style="font-size:13px;">(Related: <a href="three-mighty-alerts-supporting-hugging-faces-production-infrastru-345224.html" style="color:#2563eb; font-weight:600;">Three Mighty Alerts Supporting Hugging Face’s Productio...</a>)</span></p>
+<p>Recent findings suggest that the losing branch skips the update, so the summary can read "this run 34.2s, best 0.0s". The two numbers on screen contradict each other, and the player knows it. <span style="font-size:13px;">(Related: <a href="how-long-prompts-block-other-requests-optimizing-llm-performance-345233.html" style="color:#2563eb; font-weight:600;">How Long Prompts Block Other Requests - Optimizing LLM ...</a>)</span></p>
 <p>The fix is small: update best on every run end whether the run was won or lost, and render the summary from one object so the two numbers cannot drift apart. The bug is not in the comparison. It is in where the comparison lives.</p>
 <p>Games with a timed lock: you press, the state label notes "gasping", a timer clears the lock after 0.85s, and the label should go back to "ready".</p>
 <p>Sources indicate that the mechanic keeps working. The text does not. After the second round the player stops trusting the HUD, and from there every number on screen looks like a possibility.</p>
 <p>The fix: one function owns both the class and the label. Not one per handler, not one per branch. If two pieces of UI describe the same state, they should come from one write.</p>
 <p>In a recent development, press on the pad, drag off it, let go outside. The element never gets a pointerup, so the game never hears the release, and the state stays held. Some games quietly repair this at the next forced reset. The ones that do not leave the player holding a button that is not held.</p>
-<p id="sec-mid-332852">According to recent reports, the player reads it as "it ignored my release" or "it got stuck". Both are accurate. <span style="font-size:13px;">(Related: <a href="hugging-face-reads-feb-2021-long-range-transformers-333802.html" style="color:#2563eb; font-weight:600;">Hugging Face Reads, Feb. 2021 - Long-range Transformers...</a>)</span></p>
+<p id="sec-mid-332852">According to recent reports, the player reads it as "it ignored my release" or "it got stuck". Both are accurate.</p>
 <p>The fix: listen for pointerup and pointercancel on document (or window), and make pointerleave do something deliberate instead of being an empty handler.</p>
 <p>Recent findings suggest that these are cheap to reproduce headless if you can fake time and input. Two things make it work.</p>
 <p>Sources indicate that first, requestAnimationFrame does not tick in old headless Chromium under --virtual-time-budget, so the game loop never advances and you end up screenshotting a frozen first frame. Shim it in the  before the game loads:.</p>
@@ -189,20 +189,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="tech-report-from-innovation-to-impact-three-ways-school-districts-330622.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #330622. Tech Report: From innovation to impact: Three ways school districts can build a sustainable AI framework
+        <a href="latest-update-building-1ms-reaction-time-cognitive-game-simulator-344477.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #344477. Latest Update: Building 1ms Reaction-Time Cognitive Game Simulators in the Browser
         </a>
         
-        <a href="beyond-the-game-what-schools-must-get-right-about-student-well-be-330243.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #330243. Beyond the game: What schools must get right about student well-being in esports
+        <a href="breaking-from-innovation-to-impact-three-ways-school-districts-ca-342058.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #342058. Breaking: From innovation to impact: Three ways school districts can build a sustainable AI framework
         </a>
         
-        <a href="this-newly-introduced-pve-survival-game-is-basically-like-valheim-327265.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #327265. This newly introduced PvE survival game is basically like Valheim if you were three inches tall, and you can try it for free now
+        <a href="beyond-the-game-what-schools-must-get-right-about-student-well-be-341675.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #341675. Beyond the game: What schools must get right about student well-being in esports
         </a>
         
-        <a href="ex-respawn-studio-gravity-well-unveils-hibernation-following-prev-327257.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #327257. Ex-Respawn studio Gravity Well unveils "hibernation" following previous failure to secure funding and layoffs, but insists "we still believe in the IP and game we were building"
+        <a href="ex-respawn-studio-gravity-well-announces-hibernation-following-pr-338699.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #338699. Ex-Respawn studio Gravity Well announces "hibernation" following previous failure to secure funding and layoffs, but insists "we still believe in the IP and game we were building"
         </a>
         
     </div>

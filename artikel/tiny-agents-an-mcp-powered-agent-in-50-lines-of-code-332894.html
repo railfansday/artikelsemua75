@@ -152,9 +152,9 @@ Tiny Agents in Python.</li><li style='margin-bottom:6px;'>Over the past few week
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-332894">New! (May 23, '25) If you prefer Python, check out the companion post
 Tiny Agents in Python.</p>
-<p>Over the past few weeks, I've been diving into MCP (Model Context Protocol) to understand what the hype around it was all about. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-333816.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
-<p>My TL;DR is that it's fairly simple, but still quite powerful: MCP is a standard API to expose sets of Tools that can be hooked to LLMs. <span style="font-size:13px;">(Related: <a href="simple-considerations-for-simple-people-building-fancy-neural-net-333803.html" style="color:#2563eb; font-weight:600;">Simple considerations for simple people building fancy ...</a>)</span></p>
-<p>It is fairly simple to extend an Inference Client – at HF, we have two official client SDKs: @huggingface/inference in JS, and huggingface_hub in Python – to also act as a MCP client and hook the available tools from MCP servers into the LLM inference.</p>
+<p>Over the past few weeks, I've been diving into MCP (Model Context Protocol) to understand what the hype around it was all about. <span style="font-size:13px;">(Related: <a href="smolvla-efficient-vision-language-action-model-trained-on-lerobot-345242.html" style="color:#2563eb; font-weight:600;">SmolVLA: Efficient Vision-Language-Action Model trained...</a>)</span></p>
+<p>My TL;DR is that it's fairly simple, but still quite powerful: MCP is a standard API to expose sets of Tools that can be hooked to LLMs.</p>
+<p>It is fairly simple to extend an Inference Client – at HF, we have two official client SDKs: @huggingface/inference in JS, and huggingface_hub in Python – to also act as a MCP client and hook the available tools from MCP servers into the LLM inference. <span style="font-size:13px;">(Related: <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-345247.html" style="color:#2563eb; font-weight:600;">Tiny Agents in Python: a MCP-powered agent in ~70 lines...</a>)</span></p>
 <p>But while doing that, came my second realization:.</p>
 <p>Once you have an MCP Client, an Agent is literally just a while loop on top of it.</p>
 <p>In this short article, I will walk you through how I implemented it in Typescript (JS), how you can adopt MCP too and how it's going to make Agentic AI way simpler going forward.</p>
@@ -237,20 +237,20 @@ Tiny Agents in Python.</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-322323.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322323. Tiny Agents in Python: a MCP-powered agent in ~70 lines of code
+        <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-345247.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #345247. Tiny Agents in Python: a MCP-powered agent in ~70 lines of code
         </a>
         
-        <a href="industry-news-open-sourcing-knowledge-distillation-code-and-weigh-333560.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333560. Industry News: Open-sourcing Knowledge Distillation Code and Weights of SD-Small and SD-Tiny
+        <a href="breaking-agents-are-sessions-not-requests-size-gke-node-pools-for-344834.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #344834. Breaking: Agents are sessions, not requests: size GKE node pools for AI agent sessions
         </a>
         
-        <a href="our-transformers-code-agent-beats-the-gaia-benchmark-333386.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333386. Our Transformers Code Agent beats the GAIA benchmark 🏅
+        <a href="securing-your-agents-a-hands-on-guide-to-agent-anomaly-detection-344829.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #344829. Securing Your Agents: A Hands-On Guide to Agent Anomaly Detection
         </a>
         
-        <a href="tech-report-power-bi-mcp-server-how-to-brief-an-ai-agent-to-build-333287.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333287. Tech Report: Power BI MCP server: how to brief an AI agent to build accurate measures
+        <a href="getting-the-source-right-not-just-the-fact-source-aware-verificat-344787.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #344787. Getting the Source Right, Not Just the Fact: Source-Aware Verification for MCP Agents
         </a>
         
     </div>

@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-333507">In a recent development, there is a second iteration (Feb 2026) of the blog post where we cover how the transformers library has built around MoEs to make them "first class citizens" of the library and the Hub. Here is the link to the post: Mixture of Experts (MoEs) in Transformers.</p>
-<p>With the release of Mixtral 8x7B (announcement, model card), a class of transformer has become the hottest topic in the open AI community: Mixture of Experts, or MoEs for short. In this blog post, we take a look at the building blocks of MoEs, how they’re trained, and the tradeoffs to consider when serving them for inference. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-333816.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
-<p>According to recent reports, the scale of a model is one of the most key axes for better model quality. Given a fixed computing budget, training a larger model for fewer steps is better than training a smaller model for more steps. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-333813.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
+<p>With the release of Mixtral 8x7B (announcement, model card), a class of transformer has become the hottest topic in the open AI community: Mixture of Experts, or MoEs for short. In this blog post, we take a look at the building blocks of MoEs, how they’re trained, and the tradeoffs to consider when serving them for inference. <span style="font-size:13px;">(Related: <a href="smolvla-efficient-vision-language-action-model-trained-on-lerobot-345242.html" style="color:#2563eb; font-weight:600;">SmolVLA: Efficient Vision-Language-Action Model trained...</a>)</span></p>
+<p>According to recent reports, the scale of a model is one of the most key axes for better model quality. Given a fixed computing budget, training a larger model for fewer steps is better than training a smaller model for more steps. <span style="font-size:13px;">(Related: <a href="codeagents-structure-a-better-way-to-execute-actions-345244.html" style="color:#2563eb; font-weight:600;">CodeAgents + Structure: A Better Way to Execute Actions...</a>)</span></p>
 <p>Sources indicate that mixture of Experts enable models to be pretrained with far less compute, which means you can dramatically scale up the model or dataset size with the same compute budget as a dense model. In particular, a MoE model should achieve the same quality as its dense counterpart much faster during pretraining.</p>
 <p>So, what exactly is a MoE? In the context of transformer models, a MoE consists of two main elements:.</p>
 <p>So, to recap, in MoEs we replace every FFN layer of the transformer model with an MoE layer, which is composed of a gate network and a certain number of experts.</p>
@@ -262,20 +262,20 @@ Expert Capacity=(number of expertstokens per batch​)×capacity factor.</
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="latest-update-mixture-of-experts-moes-in-transformers-345086.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #345086. Latest Update: Mixture of Experts (MoEs) in Transformers
+        </a>
+        
+        <a href="introducing-mellum2-a-12b-mixture-of-experts-model-by-jetbrains-345024.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #345024. Introducing Mellum2: A 12B Mixture-of-Experts Model by JetBrains
+        </a>
+        
+        <a href="tech-report-welcome-muse-spark-open-open-weight-frontier-multimod-344757.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #344757. Tech Report: Welcome Muse Spark Open: open-weight frontier multimodal mixture-of-experts model from Meta
+        </a>
+        
         <a href="welcome-mixtral-a-sota-mixture-of-experts-on-hugging-face-333506.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #333506. Welcome Mixtral - a SOTA Mixture of Experts on Hugging Face
-        </a>
-        
-        <a href="tech-report-segmoe-segmind-mixture-of-diffusion-experts-333483.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333483. Tech Report: SegMoE: Segmind Mixture of Diffusion Experts
-        </a>
-        
-        <a href="mixture-of-experts-moes-in-transformers-322158.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322158. Mixture of Experts (MoEs) in Transformers
-        </a>
-        
-        <a href="industry-news-introducing-mellum2-a-12b-mixture-of-experts-model--322073.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #322073. Industry News: Introducing Mellum2: A 12B Mixture-of-Experts Model by JetBrains
         </a>
         
     </div>

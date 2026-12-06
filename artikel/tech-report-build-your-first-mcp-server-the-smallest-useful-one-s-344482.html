@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Build Your First MCP Server: The Smallest Useful One, Step by Step</title>
+    <meta name="description" content="Originally published at https://meetblogging.tech/blog/build-your-first-mcp-server/. It has been revealed that you can read about the Model Context Protoco">
+    <meta name="keywords" content="server, tool, client, does, should, model, recent, build">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/tech-report-build-your-first-mcp-server-the-smallest-useful-one-s-344482.html">
+    
+    <meta property="og:title" content="Tech Report: Build Your First MCP Server: The Smallest Useful One, Step by Step">
+    <meta property="og:description" content="Originally published at https://meetblogging.tech/blog/build-your-first-mcp-server/. It has been revealed that you can read about the Model Context Protoco">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5k0vgc6yyyo3pezgdisy.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/tech-report-build-your-first-mcp-server-the-smallest-useful-one-s-344482.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Build Your First MCP Server: The Smallest Useful One, Step by Step">
+    <meta name="twitter:description" content="Originally published at https://meetblogging.tech/blog/build-your-first-mcp-server/. It has been revealed that you can read about the Model Context Protoco">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5k0vgc6yyyo3pezgdisy.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Build Your First MCP Server: The Smallest Useful One, Step by Step", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5k0vgc6yyyo3pezgdisy.png"], "datePublished": "2026-12-06T15:09:38", "dateModified": "2026-12-06T15:15:34.998994", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/tech-report-build-your-first-mcp-server-the-smallest-useful-one-s-344482.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Tech Report: Build Your First MCP Server: The Smallest Useful One, Step by Step?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Tech Report: Build Your First MCP Server: The Smallest Usefu' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Build Your First MCP Server: The Smallest Useful One, Step by Step</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 8 min read (1599 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Originally published at https://meetblogging.tech/blog/build-your-first-mcp-server/.</li><li style='margin-bottom:6px;'>It has been revealed that you can read about the Model Context Protocol for a week and still not know the one thing that matters: what a server actually does when a model calls it.</li><li style='margin-bottom:6px;'>According to recent reports, this tutorial builds exactly that: a TypeScript MCP server exposing a single word_count tool for Markdown drafts inside one allowed folder.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-344482"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-344482"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-344482"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: Build Your First MCP Server: The Smallest Useful One, Step by Step" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5k0vgc6yyyo3pezgdisy.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-344482">Originally published at https://meetblogging.tech/blog/build-your-first-mcp-server/.</p>
+<p>It has been revealed that you can read about the Model Context Protocol for a week and still not know the one thing that matters: what a server actually does when a model calls it. Building the smallest useful server yourself answers that in about an hour — one tool, one file, nothing that can break anything you own. <span style="font-size:13px;">(Related: <a href="smolvla-efficient-vision-language-action-model-trained-on-lerobot-345242.html" style="color:#2563eb; font-weight:600;">SmolVLA: Efficient Vision-Language-Action Model trained...</a>)</span></p>
+<p>According to recent reports, this tutorial builds exactly that: a TypeScript MCP server exposing a single word_count tool for Markdown drafts inside one allowed folder. The code follows the official TypeScript SDK documentation as checked in November 2026 — which matters, because the SDK is now on v2 and most older tutorials install a v1 package whose API no longer matches. Step 2 flags the difference so you do not walk into it.</p>
+<p>The whole build, in five lines:. <span style="font-size:13px;">(Related: <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-345247.html" style="color:#2563eb; font-weight:600;">Tiny Agents in Python: a MCP-powered agent in ~70 lines...</a>)</span></p>
+<p>When you are ready to choose third-party servers instead of building, pair this with MCP servers actually worth installing.</p>
+<p>Sources indicate that no API key, no account, no external service. The tool runs entirely on your machine, on purpose: a first server should be incapable of surprising you.</p>
+<p>Industry observers note that A first server with five tools teaches you five half-lessons. One tool teaches you the whole lifecycle: definition, input validation, error handling, logging, and client configuration. Pick a job that is:.</p>
+<p>Word counting a draft, checking a file exists, or listing posts missing frontmatter all qualify. Sending email, moving money, or deleting files do not. The rest of this tutorial uses word_count; the shape is identical whatever read-only job you pick.</p>
+<p>In a recent development, create the project and install the SDK. These commands follow the official TypeScript SDK quickstart:.</p>
+<p>Sources indicate that two details in that block do real work. type=module matters because the SDK ships ES modules only. And the package name matters more: @modelcontextprotocol/server is the current v2 SDK. The older @modelcontextprotocol/sdk package is v1 — still published and patched, but its server.tool() API was replaced by registerTool in v2, and code written for one does not run on the other unchanged. Most tutorials published before 2026 install v1. This one does not.</p>
+<p>Recent findings suggest that tsx runs the TypeScript directly during development, so there is no build step while you iterate. You will still compile once in Step 5, because a client config should point at a stable file.</p>
+<p>Sources indicate that save this as src/index.ts. It is the complete server — a working skeleton, not a fragment:.</p>
+<p>It has been revealed that how it fits together: registerTool takes a name, a config (description plus one Zod inputSchema), and an async handler. From that single schema the SDK derives the JSON Schema the model sees, validates arguments before your handler runs, and types the handler's arguments for you. The handler returns content — a list of typed blocks, one text block here. serveStdio owns the transport: it reads requests on stdin, writes responses on stdout, and calls your factory to build the server instance.</p>
+<p>Three details matter more than everything else combined:.</p>
+<p>It has been revealed that the tool description is user interface for a model. Write it like you would brief a careful assistant, because that is literally what it is — vague descriptions are the top reason a working tool never gets called.</p>
+<p>It has been revealed that when a client connects, it asks your server for its tool list (tools/list), and the model receives each tool's name, description and input schema — not your code. When the model decides to call word_count, the client sends a tools/call request with arguments the SDK has already validated against your Zod schema. Everything else in this tutorial follows from that split: the schema is a contract, the description is a sales pitch, and the handler is the only part that touches your files.</p>
+<p>The factory shape is there for the same reason. serveStdio calls createServer to build the instance that serves a connection, so the same factory can later serve HTTP connections without restructuring — each connection gets its own server instance rather than sharing state by accident.</p>
+<p id="sec-mid-344482">Before any client config enters the picture, test the server with the MCP Inspector, the official debugging UI. It launches your server, connects over stdio, and lets you call tools by hand:.</p>
+<p>You should see the Inspector open in your browser with word_count in its tools list. Before calling anything, read what the Inspector shows for the tool: the description and the JSON Schema it derived from your Zod object. That is exactly what a model's client will present to the model, so if the schema looks wrong here — a missing description on filename, a field that should be required but is not — fix it in the code now rather than after a client has cached the old version.</p>
+<p>In a recent development, expected result: a text response in the form my-post.md: 842 words, and a count you can verify by opening the file yourself. Also try a file that does not exist: the Inspector should show an error result, and the server should stay alive. If both hold, the server works — anything that goes wrong after this point is client configuration, not server code. The deeper testing approach, including protocol-level checks, is in testing MCP servers.</p>
+<p>Compile the server once, so the client points at a stable JavaScript file:.</p>
+<p>Recent findings suggest that run npm run build, then add the server to your client's MCP configuration. Use absolute paths — clients launch servers from unpredictable working directories, and a relative path is the most common reason a working server "does not exist":.</p>
+<p>In a recent development, restart the client and ask the agent to list its tools. You should see word_count with your description. If it is missing, the troubleshooting section below is ordered by how often each cause occurs.</p>
+<p>Most first servers "work" in the demo and misbehave in real sessions. Run this checklist before you rely on yours:.</p>
+<p>It has been revealed that the path-escape test is not paranoia. Your model will eventually generate a strange argument — not from malice, just from a messy prompt — and your server should fail closed. Note that in this skeleton the escape attempt is refused twice over: basename reduces ../../secret.txt to secret.txt inside the allowed folder (where it does not exist, so the read fails), and the prefix check would refuse a path that still landed outside.</p>
+<p>In a recent development, when word_count has survived a week of real use, add the next tool — a natural second is missing_frontmatter, which lists drafts lacking a title or description. Add one, re-run the full Step 6 checklist, bump the version in the McpServer constructor. Resist the bundle instinct: a server that does three related things for one folder is a tool; a server that does fifteen unrelated things is a liability you now maintain.</p>
+<p>Two growth paths branch off here. Your second MCP server covers what demos skip — error shapes an agent can act on, versioning, and input validation done properly. And when you want the server to expose data and reusable prompts, not just tools, MCP server resources and prompts is the next read. At the point your server needs to run while your laptop is closed, or be shared with a collaborator, you have outgrown stdio — that step is covered in hosting MCP servers and MCP in production.</p>
+<p>What language should my first MCP server use? TypeScript, if you have no strong preference — the official SDK is the most documented, and most example servers you will read are written in it. Python is a close second; building an MCP server in Python follows the same smallest-useful shape in that ecosystem, where SDK v2 renamed the high-level class from FastMCP to MCPServer.</p>
+<p>In a recent development, how long does a first server take? An hour or two for the one-tool skeleton in this article, including the testing pass. If it takes a weekend, the tool you chose is too big for a first build.</p>
+<p>Sources indicate that what should my one tool be? Something read-only, local, and useful to you weekly: listing notes, searching your own docs, checking a folder of drafts. Read-only matters — your first server should be incapable of breaking anything.</p>
+<p>Sources indicate that why test in the Inspector before connecting a client? Because it separates the two failure families. If the tool works in the Inspector, the server is right and any remaining problem is client configuration. If it fails there too, you debug one small program instead of guessing which layer broke.</p>
+<p>When does a server need to be remote instead of stdio? When it must run while your laptop is closed, serve several people, or sit next to the data it reads. Until one of those is true, stdio is simpler, safer, and easier to debug — and the MCP registry guide covers what changes when you eventually publish one.</p>
+<p>According to recent reports, build the skeleton above today, point it at a harmless drafts folder, and pass all seven tests in the checklist. You will understand MCP better after that hour than after a week of reading about it — and you will own a tool shaped exactly like your workflow, which no registry listing can offer.</p>
+<p id="sec-end-344482">According to recent reports, I kept reading MCP explainers and still didn't get what a server does when a model calls it — so I built the smallest useful one. One tool, SDK v2, Inspector test included.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/yangkai/build-your-first-mcp-server-the-smallest-useful-one-step-by-step-28hc" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-power-bi-mcp-server-how-to-brief-an-ai-agent-to-build-333287.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333287. Tech Report: Power BI MCP server: how to brief an AI agent to build accurate measures
+        </a>
+        
+        <a href="tech-report-run-a-vllm-server-on-hf-jobs-in-one-command-344972.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #344972. Tech Report: Run a vLLM Server on HF Jobs in One Command
+        </a>
+        
+        <a href="tech-report-i-flew-one-of-the-first-latest-delta-one-flights-here-337521.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #337521. Tech Report: I Flew One of the First ‘Latest’ Delta One Flights. Here’s What Actually Changed
+        </a>
+        
+        <a href="latest-update-how-to-build-an-mcp-server-with-gradio-332881.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #332881. Latest Update: How to Build an MCP Server with Gradio
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

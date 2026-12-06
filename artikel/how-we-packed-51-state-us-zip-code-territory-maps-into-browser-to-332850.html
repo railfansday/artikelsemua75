@@ -150,10 +150,10 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-332850">Building a U.S. sales territory map usually pushes you toward hosted map tiles, per-load billing, and a backend geocoder. For a spreadsheet workflow where a sales ops manager pastes 500 ZIP codes and drags regions between reps, paying per map load or uploading customer revenue tables to a third-party server is overkill.</p>
-<p>According to recent reports, while building MapByZip, we moved all boundary loading, spreadsheet parsing, and revenue rollups into the browser using static Census TopoJSON assets. Below are the four engineering problems that actually slowed us down and the exact setup we kept. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-333816.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
-<p>Industry observers note that there are over 33,000 U.S. ZIP Code Tabulation Areas (ZCTAs). Even after aggressive Douglas-Peucker simplification, shipping every 5-digit ZCTA polygon in one national GeoJSON or TopoJSON file creates a massive initial download and stalls mobile browsers before the first paint. <span style="font-size:13px;">(Related: <a href="industry-news-hyperparameter-search-with-transformers-and-ray-tun-333811.html" style="color:#2563eb; font-weight:600;">Industry News: Hyperparameter Search with Transformers ...</a>)</span></p>
+<p>According to recent reports, while building MapByZip, we moved all boundary loading, spreadsheet parsing, and revenue rollups into the browser using static Census TopoJSON assets. Below are the four engineering problems that actually slowed us down and the exact setup we kept.</p>
+<p>Industry observers note that there are over 33,000 U.S. ZIP Code Tabulation Areas (ZCTAs). Even after aggressive Douglas-Peucker simplification, shipping every 5-digit ZCTA polygon in one national GeoJSON or TopoJSON file creates a massive initial download and stalls mobile browsers before the first paint. <span style="font-size:13px;">(Related: <a href="industry-news-holo1-new-family-of-gui-automation-vlms-powering-gu-345241.html" style="color:#2563eb; font-weight:600;">Industry News: Holo1: New family of GUI automation VLMs...</a>)</span></p>
 <p>Instead of one bundle, we split our static public/geo/ directory into four separate boundary tiers:.</p>
-<p>When a user switches to 5-digit ZIP mode, the app only fetches the state shards intersecting the current viewport or the states present in their spreadsheet, keeping a small LRU cache in memory so panning back does not re-download anything.</p>
+<p>When a user switches to 5-digit ZIP mode, the app only fetches the state shards intersecting the current viewport or the states present in their spreadsheet, keeping a small LRU cache in memory so panning back does not re-download anything. <span style="font-size:13px;">(Related: <a href="kv-cache-from-scratch-in-nanovlm-345239.html" style="color:#2563eb; font-weight:600;">KV Cache from scratch in nanoVLM...</a>)</span></p>
 <p>Sharding polygons by state creates a lookup problem: if a user pastes 02108 or 94107, the app needs to know which state shard to fetch and where to pan the camera before downloading any geometry.</p>
 <p id="sec-mid-332850">We precomputed a single zcta-index.json (1.34 MB) that stores every valid ZCTA as a compact tuple of scaled integers:.</p>
 <p>Storing [west, south, width, height] as integers scaled by bboxScale cuts repeated floating-point digits out of the JSON. Unpacking it in memory takes a few milliseconds:.</p>
@@ -192,12 +192,12 @@
             📰 #332996. How to Pass an API Key to a Remote MCP Server in Cursor, Claude Code and MCP Inspector
         </a>
         
-        <a href="how-we-sped-up-transformer-inference-100x-for-api-customers-333808.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333808. How we sped up transformer inference 100x for 🤗 API customers
+        <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-345247.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #345247. Tiny Agents in Python: a MCP-powered agent in ~70 lines of code
         </a>
         
-        <a href="fit-more-and-train-faster-with-zero-via-deepspeed-and-fairscale-333807.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333807. Fit More and Train Faster With ZeRO via DeepSpeed and FairScale
+        <a href="3lm-a-benchmark-for-arabic-llms-in-stem-and-code-345202.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #345202. 📚 3LM: A Benchmark for Arabic LLMs in STEM and Code
         </a>
         
     </div>

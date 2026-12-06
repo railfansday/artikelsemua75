@@ -150,7 +150,7 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-332855">If you have ever built software for logistics, e-commerce supply chains, or ERP integrations, you have probably run into strings like MSCU5289104 or COSU6418293010.</p>
-<p>At first glance, validating a shipping container number and routing a user to the right ocean carrier looks like a simple regex problem. Once you handle real-world shipments across 90+ carriers, you promptly hit edge cases: check digits, leased equipment prefixes, and wildly inconsistent Bill of Lading (B/L) formats. <span style="font-size:13px;">(Related: <a href="simple-considerations-for-simple-people-building-fancy-neural-net-333803.html" style="color:#2563eb; font-weight:600;">Simple considerations for simple people building fancy ...</a>)</span></p>
+<p>At first glance, validating a shipping container number and routing a user to the right ocean carrier looks like a simple regex problem. Once you handle real-world shipments across 90+ carriers, you promptly hit edge cases: check digits, leased equipment prefixes, and wildly inconsistent Bill of Lading (B/L) formats.</p>
 <p>Here is how ISO 6346 container validation actually works in code, where simple prefix matching breaks down, and how we structured a free lookup tool to handle it cleanly.</p>
 <p>Every standard intermodal ocean container number has 11 characters:.</p>
 <p>Letters A–Z map to numbers starting at 10, skipping multiples of 11 (11, 22, 33). Each of the first 10 characters is multiplied by 2^i, summed, and taken modulo 11 (with 10 wrapping to 0):.</p>
@@ -158,7 +158,7 @@
 <p>A static prefix-to-carrier map works for carrier-owned boxes (MSCU -&gt; MSC, MSKU -&gt; Maersk, CMAU -&gt; CMA CGM, ONEU -&gt; ONE, HLXU -&gt; Hapag-Lloyd).</p>
 <p>The trap is leased containers. Prefixes like TCKU / TGHU (Textainer), TRHU / TTNU (Triton), CAIU (CAI), and FBIU (Florens) identify the leasing company, not the ocean carrier moving the cargo. A naive prefix table either fails or points to the wrong line; you need to resolve the current lessee carrier or fall back to the Bill of Lading or booking number.</p>
 <p>Unlike ISO 6346 container numbers, B/L and booking formats vary completely by carrier:.</p>
-<p>We packaged this rule set into Lines Tracking, a free web tool and browser extension covering 90+ ocean carriers:.</p>
+<p>We packaged this rule set into Lines Tracking, a free web tool and browser extension covering 90+ ocean carriers:. <span style="font-size:13px;">(Related: <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-345247.html" style="color:#2563eb; font-weight:600;">Tiny Agents in Python: a MCP-powered agent in ~70 lines...</a>)</span></p>
 <p id="sec-end-332855">If you have built logistics integrations or dealt with quirky carrier B/L patterns, I would love to hear what edge cases tripped you up!</p>
 <p style="margin-top: 25px;">
 <a href="https://dev.to/linestracking/how-container-number-validation-works-iso-6346-and-why-carrier-identification-gets-tricky-1l82" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
@@ -183,20 +183,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="validation-culture-gets-worse-330558.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #330558. Validation culture gets worse
+        <a href="validation-culture-gets-worse-341980.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #341980. Validation culture gets worse
         </a>
         
-        <a href="perceiver-io-a-scalable-fully-attentional-model-that-works-on-any-333772.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333772. Perceiver IO: a scalable, fully-attentional model that works on any modality
+        <a href="your-ai-pipeline-works-but-can-you-trust-it-345049.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #345049. Your AI Pipeline Works. But Can You Trust It?
         </a>
         
-        <a href="latest-update-how-hugging-face-accelerated-development-of-witty-w-333633.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333633. Latest Update: How Hugging Face Accelerated Development of Witty Works Writing Assistant
+        <a href="how-sd-card-photo-and-video-recovery-works-a-practical-guide-with-345010.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #345010. How SD Card Photo and Video Recovery Works: A Practical Guide With a JPEG Carving Example
         </a>
         
-        <a href="introducing-the-hugging-face-llm-inference-container-for-amazon-s-333593.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333593. Introducing the Hugging Face LLM Inference Container for Amazon SageMaker
+        <a href="pokemon-gets-luxury-fashion-collection-featuring-500-pikachu-heel-345005.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #345005. Pokemon gets luxury fashion collection featuring $500 Pikachu heels
         </a>
         
     </div>
