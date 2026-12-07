@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-344557">The llama.cpp × AMD Benchmark dashboard is available on Hugging Face. It lets you track prompt processing and text generation performance across llama.cpp builds, models, and quantizations, so you can explore how local inference performs on AMD Ryzen and Radeon hardware.</p>
-<p>According to recent reports, local inference performance changes as models, kernels, and builds evolve. We want those changes to be easy to inspect for any AMD developer: pick a hardware, a model and a build, compare quantizations, and follow performance over time. The benchmark workflow and underlying results are public, so you can also inspect how we benchmark inference performance. <span style="font-size:13px;">(Related: <a href="falcon-arabic-a-breakthrough-in-arabic-language-models-345249.html" style="color:#2563eb; font-weight:600;">Falcon-Arabic: A Breakthrough in Arabic Language Models...</a>)</span></p>
-<p>Industry observers note that you can choose Hardware, Model, and llama.cpp build in the Configuration sidebar. The current hardware choices are Radeon 8060S (gfx1151) and Radeon AI Pro R9700S (gfx1201). <span style="font-size:13px;">(Related: <a href="dell-enterprise-hub-is-all-you-need-to-build-ai-on-premises-345246.html" style="color:#2563eb; font-weight:600;">Dell Enterprise Hub is all you need to build AI on prem...</a>)</span></p>
+<p>According to recent reports, local inference performance changes as models, kernels, and builds evolve. We want those changes to be easy to inspect for any AMD developer: pick a hardware, a model and a build, compare quantizations, and follow performance over time. The benchmark workflow and underlying results are public, so you can also inspect how we benchmark inference performance. <span style="font-size:13px;">(Related: <a href="tech-report-how-to-train-a-latest-language-model-from-scratch-usi-356733.html" style="color:#2563eb; font-weight:600;">Tech Report: How to train a latest language model from ...</a>)</span></p>
+<p>Industry observers note that you can choose Hardware, Model, and llama.cpp build in the Configuration sidebar. The current hardware choices are Radeon 8060S (gfx1151) and Radeon AI Pro R9700S (gfx1201). <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
 <p>The dashboard demonstrates two separate tests, both measured in tokens per second:.</p>
 <p>In a recent development, both tests start at context depth zero (n_depth=0). PP512 measures processing 512 input tokens without generation; TG128 measures generating 128 tokens without a pre-existing context. The plotted value is the mean throughput (avg_ts). These are useful reference workloads, while the Context scaling tab lets you explore token generation throughput as the context grows.</p>
 <p>In a recent development, we benchmark the prebuilt binaries distributed through llama-install.sh, the build and installation project behind llama.app. The public gfx1151 and gfx1201 workflows are scheduled weekly and run the standard benchmarks using the llama-bench tool  with Flash Attention on and off, with 10 repetitions per configuration.</p>
@@ -186,20 +186,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="llama-2-on-amazon-sagemaker-a-benchmark-356449.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356449. Llama 2 on Amazon SageMaker a Benchmark
+        </a>
+        
+        <a href="serving-a-local-llm-to-several-users-ollama-lm-studio-llamacpp-an-356252.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356252. Serving a Local LLM to Several Users: Ollama, LM Studio, llama.cpp and vLLM Benchmarked
+        </a>
+        
+        <a href="industry-news-introducing-the-amd-5th-gen-epyc-cpu-356251.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356251. Industry News: Introducing the AMD 5th Gen EPYC™ CPU
+        </a>
+        
         <a href="new-in-llamacpp-model-management-345123.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #345123. New in llama.cpp: Model Management
-        </a>
-        
-        <a href="ggml-and-llamacpp-join-hf-to-ensure-the-long-term-progress-of-loc-345087.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #345087. GGML and llama.cpp join HF to ensure the long-term progress of Local AI
-        </a>
-        
-        <a href="breaking-transformers-now-runs-llamacpp-quants-344800.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344800. Breaking: Transformers now runs llama.cpp quants
-        </a>
-        
-        <a href="llama-2-on-amazon-sagemaker-a-benchmark-333532.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333532. Llama 2 on Amazon SageMaker a Benchmark
         </a>
         
     </div>

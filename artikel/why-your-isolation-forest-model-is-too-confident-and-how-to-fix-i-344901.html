@@ -152,12 +152,12 @@
 <p id="sec-start-344901">Stay up to date with AI tools, model releases, and developer workflows that matter.</p>
 <p>Weekly. Free. One click to leave.</p>
 <p>7 Day Free Trial. Cancel Anytime.</p>
-<p>It has been revealed that A model that flags an anomaly with a "0.95 confidence" sounds authoritative. Most of the time, that number means almost nothing. It's an ordinal rank dressed up as a probability, and teams build alerting thresholds on it as if it weren't. <span style="font-size:13px;">(Related: <a href="dell-enterprise-hub-is-all-you-need-to-build-ai-on-premises-345246.html" style="color:#2563eb; font-weight:600;">Dell Enterprise Hub is all you need to build AI on prem...</a>)</span></p>
-<p>In this guide we'll cover why Isolation Forest scores aren't calibrated, build a simple fix using isotonic regression, and show why that fix needs refreshing on a schedule, not just once.</p>
+<p>It has been revealed that A model that flags an anomaly with a "0.95 confidence" sounds authoritative. Most of the time, that number means almost nothing. It's an ordinal rank dressed up as a probability, and teams build alerting thresholds on it as if it weren't. <span style="font-size:13px;">(Related: <a href="tech-report-how-to-train-a-latest-language-model-from-scratch-usi-356733.html" style="color:#2563eb; font-weight:600;">Tech Report: How to train a latest language model from ...</a>)</span></p>
+<p>In this guide we'll cover why Isolation Forest scores aren't calibrated, build a simple fix using isotonic regression, and show why that fix needs refreshing on a schedule, not just once. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
 <p>Isolation Forest works by randomly partitioning the feature space and measuring how few splits it takes to isolate a point. Points that separate rapidly (short average path length across trees) are flagged as anomalies. The anomaly score is a monotonic transform of that path length, it tells you relative ordering, not a calibrated probability of "this is actually anomalous.".</p>
 <p>Two consequences follow directly from how the score is built:.</p>
 <p>Recent findings suggest that this matters a lot in practice. Teams build alerting thresholds around these scores, assume stability over time, and get surprised when the same threshold behaves completely differently after a retrain on slightly different data.</p>
-<p>Start with a standard Isolation Forest trained on your feature set. Nothing unusual here, this is the model whose raw scores we'll calibrate in the next step. <span style="font-size:13px;">(Related: <a href="smolvla-efficient-vision-language-action-model-trained-on-lerobot-345242.html" style="color:#2563eb; font-weight:600;">SmolVLA: Efficient Vision-Language-Action Model trained...</a>)</span></p>
+<p>Start with a standard Isolation Forest trained on your feature set. Nothing unusual here, this is the model whose raw scores we'll calibrate in the next step.</p>
 <p>Recent findings suggest that the fix: wrap the raw scores in a calibration layer that maps them to empirical probabilities based on a labeled (or semi-labeled) validation set. Isotonic regression is a good default here because it makes no assumption about the shape of the score-to-probability relationship beyond monotonicity, which matches what Isolation Forest actually gives you.</p>
 <p>In a recent development, before trusting the calibrated scores in production, check them against a held-out set of labeled examples the calibrator never saw. On a quick synthetic test (2,000 points, 5% true anomaly rate), here's how raw scores compared to calibrated probabilities at a few cutoffs:.</p>
 <p id="sec-mid-344901">In a recent development, A calibrator fit once on a validation snapshot doesn't stay accurate forever. Production traffic drifts user behavior changes, newly introduced features add new kinds of "normal," and seasonal patterns shift what counts as an outlier. The Isolation Forest's path-length geometry usually stays fairly stable, but the mapping from score to probability is the thing that goes stale first.</p>
@@ -194,20 +194,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="how-to-prune-a-christmas-tree-fix-a-too-tall-too-wide-or-lopsided-342638.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #342638. How to Prune a Christmas Tree – Fix a Too-Tall, Too-Wide, or Lopsided Tree for the Perfect Shape
+        <a href="how-to-prune-a-christmas-tree-fix-a-too-tall-too-wide-or-lopsided-354064.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #354064. How to Prune a Christmas Tree – Fix a Too-Tall, Too-Wide, or Lopsided Tree for the Perfect Shape
         </a>
         
-        <a href="for-model-alice-mcgrath-diors-dublin-show-was-a-homecoming-too-341235.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #341235. For Model Alice McGrath, Dior’s Dublin Show Was a Homecoming, Too
+        <a href="breaking-for-model-alice-mcgrath-diors-dublin-show-was-a-homecomi-352653.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #352653. Breaking: For Model Alice McGrath, Dior’s Dublin Show Was a Homecoming, Too
         </a>
         
-        <a href="too-funded-to-fail-crypto-needs-a-forest-fire-339519.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #339519. Too funded to fail: Crypto needs a forest fire
+        <a href="tech-report-too-funded-to-fail-crypto-needs-a-forest-fire-351031.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #351031. Tech Report: Too funded to fail: Crypto needs a forest fire
         </a>
         
-        <a href="mauricio-pochettino-has-a-noble-idea-but-manchester-united-might--334691.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #334691. Mauricio Pochettino has a noble idea but Manchester United might be too toxic to fix
+        <a href="mauricio-pochettino-has-a-noble-idea-but-manchester-united-might--346213.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #346213. Mauricio Pochettino has a noble idea but Manchester United might be too toxic to fix
         </a>
         
     </div>

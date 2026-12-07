@@ -154,16 +154,16 @@
 <p>7 Day Free Trial. Cancel Anytime.</p>
 <p>Sources indicate that picture a keyboard user shopping for leggings. They tab through 40 product tiles, press "See more" twice, and open the 63rd item. It isn't quite right, so they press Back.</p>
 <p>Sources indicate that A mouse user lands roughly where they left off. The keyboard user's focus is back at the top of the page, on the skip link or the logo. A screen reader user hears the page title and starts over from the header. To get back to tile 63, they have to tab past the navigation, the filters, and 62 products, and only if the "See more" content is still there.</p>
-<p>It has been revealed that this happens on most product listing pages (PLPs), and an automated scanner won't flag it. Every element on the page passes. What's missing is the journey. This post explains why it happens and how to fix it with a small, framework-agnostic pattern.</p>
+<p>It has been revealed that this happens on most product listing pages (PLPs), and an automated scanner won't flag it. Every element on the page passes. What's missing is the journey. This post explains why it happens and how to fix it with a small, framework-agnostic pattern. <span style="font-size:13px;">(Related: <a href="industry-news-my-journey-to-a-serverless-transformers-pipeline-on-356717.html" style="color:#2563eb; font-weight:600;">Industry News: My Journey to a serverless transformers ...</a>)</span></p>
 <p>Browsers handle Back by restoring scroll position, which is a purely visual cue. Keyboard focus and a screen reader's reading position aren't reliably restored. Which one breaks depends on how the page was built:.</p>
-<p>In a recent development, • Multi-page apps (classic server-rendered PLPs). A Back that misses the back/forward cache (bfcache) reloads the page from scratch. Scroll may come back, but focus starts at the document. A bfcache hit keeps the DOM, but browsers and screen readers still vary in where focus and the virtual cursor land. <span style="font-size:13px;">(Related: <a href="breaking-ai-for-game-development-creating-a-farming-game-in-5-day-345254.html" style="color:#2563eb; font-weight:600;">Breaking: AI for Game Development: Creating a Farming G...</a>)</span></p>
+<p>In a recent development, • Multi-page apps (classic server-rendered PLPs). A Back that misses the back/forward cache (bfcache) reloads the page from scratch. Scroll may come back, but focus starts at the document. A bfcache hit keeps the DOM, but browsers and screen readers still vary in where focus and the virtual cursor land. <span style="font-size:13px;">(Related: <a href="tech-report-how-to-train-a-latest-language-model-from-scratch-usi-356733.html" style="color:#2563eb; font-weight:600;">Tech Report: How to train a latest language model from ...</a>)</span></p>
 <p>•  Single-page apps (React, Next.js, Vue). The router re-renders the grid on popstate. The old tile element no longer exists, so the focus that was on it is gone and moves to body.</p>
 <p>It has been revealed that •  "See more" and infinite scroll. Tiles loaded by a click exist only in memory. After Back, the page often renders just the first batch, so the tile the user opened isn't in the DOM at all. Scroll restoration fails too, and focus has nowhere to go.</p>
 <p>A sighted mouse user can scan the grid and find their place again. A keyboard or screen reader user can only find it by moving through every element before it.</p>
 <p>The task still works by keyboard, but only by tabbing back through dozens of stops. That's the cost this fix removes.</p>
 <p>According to recent reports, treat this as a usability defect with WCAG backing, not a checkbox. That's how to frame it for product owners too: mouse owners already get this behavior, and keyboard and screen reader users don't.</p>
 <p>1. Remember which product the user opened and how many tiles were loaded, just before they leave the PLP.</p>
-<p>2. Detect that they arrived back via Back or Forward, not from a fresh link. <span style="font-size:13px;">(Related: <a href="welcome-gemma-googles-fresh-open-llm-345252.html" style="color:#2563eb; font-weight:600;">Welcome Gemma - Google’s fresh open LLM...</a>)</span></p>
+<p>2. Detect that they arrived back via Back or Forward, not from a fresh link.</p>
 <p>3. Rebuild the grid to the same depth, including tiles revealed by "See more.".</p>
 <p>4. Focus the link inside the original tile, scroll it into view, and clear the saved state.</p>
 <p>Listen for clicks on the grid. Pressing Enter on a link also fires click, so this one listener covers both keyboard and mouse owners. Key the saved state to the PLP's URL so a return to a different category doesn't pick it up.</p>
@@ -289,20 +289,20 @@ next.firstLink?.focus(); // move focus to the first new tile
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="saturn-comes-back-more-than-once-in-your-lifetime-heres-what-to-k-343599.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #343599. Saturn Comes Back More Than Once in Your Lifetime. Here’s What to Know About Your Second Saturn Return.
+        <a href="industry-news-saturn-comes-back-more-than-once-in-your-lifetime-h-355033.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #355033. Industry News: Saturn Comes Back More Than Once in Your Lifetime. Here’s What to Know About Your Second Saturn Return.
         </a>
         
-        <a href="report-liverpool-to-make-surprise-return-for-29-year-old-left-bac-335564.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #335564. Report: Liverpool to make surprise return for 29-year-old left-back
+        <a href="it-is-not-cyber-related-chase-blamed-a-software-bug-for-its-nov-1-351364.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #351364. ‘It is not cyber-related’: Chase blamed a software bug for its Nov. 16 outage. Customers hit with fees still have to ask for their money back
         </a>
         
-        <a href="back-to-the-future-evaluating-ai-agents-on-predicting-future-even-345212.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #345212. Back to The Future: Evaluating AI Agents on Predicting Future Events
+        <a href="back-to-testing-shiba-inus-shytoshi-kusama-goes-quiet-after-brief-351044.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #351044. Back to Testing? Shiba Inu’s Shytoshi Kusama Goes Quiet After Brief X Return
         </a>
         
-        <a href="ninja-confirms-end-to-regular-streaming-to-focus-on-raising-his-d-344998.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344998. Ninja confirms end to regular streaming to focus on raising his daughter
+        <a href="report-liverpool-to-make-surprise-return-for-29-year-old-left-bac-347109.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #347109. Report: Liverpool to make surprise return for 29-year-old left-back
         </a>
         
     </div>

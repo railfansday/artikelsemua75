@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-344474">While a robot's low-level controls run on board, the AI models driving them often can't. Vision-Language-Action models (VLAs) are presently the standard for this kind of task, effectively being the "brain" of the robot. All of these compete for computing and memory on a board already busy enough running the controller's stack (movement, perception, energy management etc.). The cloud is the usual workaround, but it ties every decision to a network link that adds delay and can drop out. Our solution? Ash, a compact VLA built by applying our CompactifAI technology to π0.5, one of the leading open-source robotic models pioneered by Physical Intelligence. It comes in two versions, Ash-Droid and Ash-Libero, both about 60% smaller than the original. Each scores higher on public benchmarks and runs in 40-50% less time with half the memory. Most importantly, it fits on an off-the-shelf edge computer, where the original, as released, runs out of memory.</p>
-<p>Models: Ash-Droid and Ash-Libero. <span style="font-size:13px;">(Related: <a href="falcon-arabic-a-breakthrough-in-arabic-language-models-345249.html" style="color:#2563eb; font-weight:600;">Falcon-Arabic: A Breakthrough in Arabic Language Models...</a>)</span></p>
-<p>According to recent reports, * With stock PyTorch and TensorRT on JetPack 6.2.1, at full precision. See the speed section for details. <span style="font-size:13px;">(Related: <a href="accelerating-pytorch-transformers-with-intel-sapphire-rapids-part-345255.html" style="color:#2563eb; font-weight:600;">Accelerating PyTorch Transformers with Intel Sapphire R...</a>)</span></p>
+<p>Models: Ash-Droid and Ash-Libero. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-356730.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
+<p>According to recent reports, * With stock PyTorch and TensorRT on JetPack 6.2.1, at full precision. See the speed section for details. <span style="font-size:13px;">(Related: <a href="industry-news-hugging-face-on-pytorch-xla-tpus-356722.html" style="color:#2563eb; font-weight:600;">Industry News: Hugging Face on PyTorch / XLA TPUs...</a>)</span></p>
 <p>In a recent development, benchmark scores are from our own runs of both models. The parameter count of π0.5 is that of its released checkpoint. Latency is with TensorRT; where the original has two values, they are its DROID and LIBERO versions.</p>
 <p>A language model can live in a data center. A robot model usually cannot. It has to answer several times per second, on the computer inside the robot, next to the cameras and the motors.</p>
 <p>The best open robot models were built on large GPUs. π0.5, released by Physical Intelligence, has 3.62 billion parameters in its released checkpoint. That is a lot to fit on embedded hardware, and every parameter costs memory and time in the control loop.</p>
@@ -217,20 +217,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="paligemma-googles-cutting-edge-open-vision-language-model-356348.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356348. PaliGemma – Google's Cutting-Edge Open Vision Language Model
+        </a>
+        
+        <a href="latest-update-what-is-amazon-ergo-the-open-weights-ai-model-built-350806.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #350806. Latest Update: What Is Amazon Ergo? The Open-Weights AI Model Built for Coding
+        </a>
+        
         <a href="multiverse-computing-releases-compact-ash-models-for-8-gb-edge-bo-344678.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #344678. Multiverse Computing Releases Compact Ash Models for 8 GB Edge Boards
         </a>
         
-        <a href="what-is-amazon-ergo-the-open-weights-ai-model-built-for-coding-339313.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #339313. What Is Amazon Ergo? The Open-Weights AI Model Built for Coding
-        </a>
-        
-        <a href="paligemma-googles-cutting-edge-open-vision-language-model-333430.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333430. PaliGemma – Google's Cutting-Edge Open Vision Language Model
-        </a>
-        
-        <a href="smolvla-efficient-vision-language-action-model-trained-on-lerobot-345242.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #345242. SmolVLA: Efficient Vision-Language-Action Model trained on Lerobot Community Data
+        <a href="tech-report-how-to-train-a-latest-language-model-from-scratch-usi-356733.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356733. Tech Report: How to train a latest language model from scratch using Transformers and Tokenizers
         </a>
         
     </div>

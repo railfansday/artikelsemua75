@@ -152,9 +152,9 @@
 <p id="sec-start-344654">I recently got a small microcontroller, and I thought it would be a good opportunity to learn the fundamentals of ARM-based microcontrollers at a deeper level, and how to write Rust code for them.</p>
 <p>Throughout this post, I will go over how to create a Rust application for a microcontroller without relying on any third-party solutions. I will try not to assume any prior knowledge of microcontrollers or Rust on the reader’s part, so I hope you can follow along even if you are not familiar with them (though the post will not teach you Rust).</p>
 <p>All the code in this post can be found in this repository, and many code blocks include a direct link to a specific revision of the corresponding file.</p>
-<p>First thing, we need to know what kind of hardware we are targeting. In my case, I have a Microchip PIC32CM PL10 Curiosity Nano Evaluation Kit, which includes the PIC32CM6408PL10048 microcontroller, a “Nano Debugger” USB interface (for powering and accessing the debug and serial ports of the microcontroller), an LED, a button and a capacitive touch button. <span style="font-size:13px;">(Related: <a href="industry-news-holo1-new-family-of-gui-automation-vlms-powering-gu-345241.html" style="color:#2563eb; font-weight:600;">Industry News: Holo1: New family of GUI automation VLMs...</a>)</span></p>
-<p>The microcontroller is the main point of attention. The first thing we need to know about it is its Instruction Set Architecture (ISA). The ISA defines what instructions the microcontroller CPU is capable of running, and how they are encoded and organized in machine code. <span style="font-size:13px;">(Related: <a href="director-of-machine-learning-insights-345258.html" style="color:#2563eb; font-weight:600;">Director of Machine Learning Insights...</a>)</span></p>
-<p>When we compile Rust or C code to binary, it compiles down to a particular ISA. Different CPU implementations may use different micro-architectures, and may even include extra instructions and extensions on top of the baseline ISA, but the same binary will work on them regardless.</p>
+<p>First thing, we need to know what kind of hardware we are targeting. In my case, I have a Microchip PIC32CM PL10 Curiosity Nano Evaluation Kit, which includes the PIC32CM6408PL10048 microcontroller, a “Nano Debugger” USB interface (for powering and accessing the debug and serial ports of the microcontroller), an LED, a button and a capacitive touch button.</p>
+<p>The microcontroller is the main point of attention. The first thing we need to know about it is its Instruction Set Architecture (ISA). The ISA defines what instructions the microcontroller CPU is capable of running, and how they are encoded and organized in machine code. <span style="font-size:13px;">(Related: <a href="latest-update-understanding-bigbirds-block-sparse-attention-356715.html" style="color:#2563eb; font-weight:600;">Latest Update: Understanding BigBird's Block Sparse Att...</a>)</span></p>
+<p>When we compile Rust or C code to binary, it compiles down to a particular ISA. Different CPU implementations may use different micro-architectures, and may even include extra instructions and extensions on top of the baseline ISA, but the same binary will work on them regardless. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
 <p>Recent findings suggest that most desktop and server computers today use the x86-64 ISA, or, more specifically, some extension of the baseline. Our microcontroller is ARM based: it includes the CPU core implementation ARM Cortex-M0+, which uses the ARMv6-M instruction set architecture (which is one of the many ISAs defined by ARM).</p>
 <p>Besides the ISA, this core implementation also specifies some memory mapped core peripherals (like an interrupt controller, and a timer), and the microcontroller overall specifies many other peripherals (GPIO controllers, more timers, serial interfaces, etc.).</p>
 <p>By default, the Rust compiler builds for the same ISA as the platform it is currently running on. To tell the compiler to build for another ISA we need to pass a target tuple (historically called target triples) to it. The target tuple specifies not only the ISA, but the overall platform (which includes calling conventions, the binary interface, system libraries, etc.). For example, Windows and GNU/Linux may run on the same ISA, but they are identified by different target tuples (x86_64-pc-windows-msvc vs x86_64-unknown-linux-gnu).</p>
@@ -359,20 +359,20 @@ the panic_handler we declared at the start of the post13.</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="tech-report-how-to-train-a-latest-language-model-from-scratch-usi-356733.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356733. Tech Report: How to train a latest language model from scratch using Transformers and Tokenizers
+        </a>
+        
+        <a href="tech-report-training-codeparrot-from-scratch-356690.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356690. Tech Report: Training CodeParrot 🦜 from Scratch
+        </a>
+        
+        <a href="releasing-outlines-core-010-structured-generation-in-rust-and-pyt-356237.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356237. Releasing Outlines-core 0.1.0: structured generation in Rust and Python
+        </a>
+        
         <a href="kv-cache-from-scratch-in-nanovlm-345239.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #345239. KV Cache from scratch in nanoVLM
-        </a>
-        
-        <a href="bringing-robotics-ai-to-embedded-platforms-dataset-recording-vla--345081.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #345081. Bringing Robotics AI to Embedded Platforms: Dataset Recording, VLA Fine‑Tuning, and On‑Device Optimizations
-        </a>
-        
-        <a href="steam-game-lets-you-build-your-own-gpu-from-scratch-344902.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344902. Steam game lets you build your own GPU from scratch
-        </a>
-        
-        <a href="sibylline-ltd-embedded-threat-intelligence-analyst-341879.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #341879. Sibylline Ltd: Embedded Threat Intelligence Analyst
         </a>
         
     </div>

@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-344733">It has been revealed that I wanted to learn more about SIMD. The best camera programming language is the one that's with you that you know. For me that is Dart, and its SIMD support was incomplete, so I learned by contributing many missing pieces. ~100 PRs later, Dart's SIMD story is meaningfully better, and I know enough to write about it. Everything here works on Dart 3.14.</p>
-<p>In this post, we take one small problem, ASCII validation, and rewrite it one step at a time, from a scalar loop to a vectorized one, and see how fast it gets. Each section is a single idea you can carry to other languages, and you don't even need real SIMD for those ideas to apply to your language, but more on that later. <span style="font-size:13px;">(Related: <a href="falcon-arabic-a-breakthrough-in-arabic-language-models-345249.html" style="color:#2563eb; font-weight:600;">Falcon-Arabic: A Breakthrough in Arabic Language Models...</a>)</span></p>
-<p>Industry observers note that before you can build something, you need to understand it. Everyone agrees what ASCII is, but not everyone agrees what to do when something isn't ASCII. <span style="font-size:13px;">(Related: <a href="dell-enterprise-hub-is-all-you-need-to-build-ai-on-premises-345246.html" style="color:#2563eb; font-weight:600;">Dell Enterprise Hub is all you need to build AI on prem...</a>)</span></p>
+<p>In this post, we take one small problem, ASCII validation, and rewrite it one step at a time, from a scalar loop to a vectorized one, and see how fast it gets. Each section is a single idea you can carry to other languages, and you don't even need real SIMD for those ideas to apply to your language, but more on that later. <span style="font-size:13px;">(Related: <a href="tech-report-how-to-train-a-latest-language-model-from-scratch-usi-356733.html" style="color:#2563eb; font-weight:600;">Tech Report: How to train a latest language model from ...</a>)</span></p>
+<p>Industry observers note that before you can build something, you need to understand it. Everyone agrees what ASCII is, but not everyone agrees what to do when something isn't ASCII. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
 <p>It has been revealed that every ASCII character fits in seven bits, so a valid ASCII byte has its high bit clear. A byte is non-ASCII exactly when b &amp; 0x80 is non-zero. Validating a buffer is asking that one question over every byte, and the whole post is about asking it faster. ASCII validation is worth optimizing because it is the fast path in UTF-8 decoding. In practice, you should use simdutf for UTF-8, but I'm getting ahead of myself. It's also a good warm-up. Your language might add overhead you don't see, such as bounds checks the compiler fails to eliminate, and starting with a format much simpler than UTF-8 shows you how much you can squeeze out of the language before the format itself gets in the way.</p>
 <p>It has been revealed that everyone agrees on the bytes 0x00 to 0x7F. What a decoder labeled "ASCII" does with the bytes 0x80 to 0xFF is a different story, and it depends on who wrote the decoder:.</p>
 <p>For the rest of this post, ASCII means the strict reading, where a byte is ASCII exactly when its high bit is clear.</p>
@@ -224,20 +224,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="industry-news-holo1-new-family-of-gui-automation-vlms-powering-gu-345241.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #345241. Industry News: Holo1: New family of GUI automation VLMs powering GUI agent Surfer-H
+        <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356732. Industry News: How to generate text: using different decoding methods for language generation with Transformers
         </a>
         
-        <a href="industry-news-welcome-the-nvidia-llama-nemotron-nano-vlm-to-huggi-345228.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #345228. Industry News: Welcome the NVIDIA Llama Nemotron Nano VLM to Hugging Face Hub
+        <a href="industry-news-hugging-face-on-pytorch-xla-tpus-356722.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356722. Industry News: Hugging Face on PyTorch / XLA TPUs
         </a>
         
-        <a href="industry-news-reachy-mini-the-open-source-robot-for-todays-and-to-345220.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #345220. Industry News: Reachy Mini - The Open-Source Robot for Today's and Tomorrow's AI Builders
+        <a href="industry-news-retrieval-augmented-generation-with-huggingface-tra-356721.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356721. Industry News: Retrieval Augmented Generation with Huggingface Transformers and Ray
         </a>
         
-        <a href="industry-news-measuring-open-source-llama-nemotron-models-on-deep-345201.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #345201. Industry News: Measuring Open-Source Llama Nemotron Models on DeepResearch Bench
+        <a href="industry-news-my-journey-to-a-serverless-transformers-pipeline-on-356717.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356717. Industry News: My Journey to a serverless transformers pipeline on Google Cloud
         </a>
         
     </div>

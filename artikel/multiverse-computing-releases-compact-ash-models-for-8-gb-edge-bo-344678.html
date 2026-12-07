@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-344678">Multiverse Computing announced Ash on December 4, 2026: Ash-Droid and Ash-Libero, two compact models derived from Physical Intelligence’s π0.5. With 1.51 billion and 1.46 billion parameters, respectively, both ran on an 8 GB NVIDIA Jetson Orin Nano Super in the company’s tests.</p>
-<p>Both are vision-language-action models, which convert camera images and written instructions into robot movements. Multiverse measured TensorRT decisions at 230 milliseconds for Ash-Droid and 221 milliseconds for Ash-Libero on the Jetson without quantization, using about 2.9 GB of peak memory with the whole board drawing around 21 W. Under the same stock, full-precision setup, the original π0.5 ran out of memory; no quantized or specially optimized original was tested. <span style="font-size:13px;">(Related: <a href="falcon-arabic-a-breakthrough-in-arabic-language-models-345249.html" style="color:#2563eb; font-weight:600;">Falcon-Arabic: A Breakthrough in Arabic Language Models...</a>)</span></p>
-<p>According to recent reports, raspberry Pi results show the remaining latency constraint. With INT8 and SmoothQuant applied to both models on an 8 GB Raspberry Pi 5, Multiverse reports that Ash-Droid took 7.1 seconds per decision and used 3.8 GB, against 16.9 seconds and 5.3 GB for the original. Ash-Droid’s speed there is too slow for most closed-loop control. <span style="font-size:13px;">(Related: <a href="tech-report-falcon-h1-a-family-of-hybrid-head-language-models-red-345248.html" style="color:#2563eb; font-weight:600;">Tech Report: Falcon-H1: A Family of Hybrid-Head Languag...</a>)</span></p>
+<p>Both are vision-language-action models, which convert camera images and written instructions into robot movements. Multiverse measured TensorRT decisions at 230 milliseconds for Ash-Droid and 221 milliseconds for Ash-Libero on the Jetson without quantization, using about 2.9 GB of peak memory with the whole board drawing around 21 W. Under the same stock, full-precision setup, the original π0.5 ran out of memory; no quantized or specially optimized original was tested. <span style="font-size:13px;">(Related: <a href="tech-report-how-to-train-a-latest-language-model-from-scratch-usi-356733.html" style="color:#2563eb; font-weight:600;">Tech Report: How to train a latest language model from ...</a>)</span></p>
+<p>According to recent reports, raspberry Pi results show the remaining latency constraint. With INT8 and SmoothQuant applied to both models on an 8 GB Raspberry Pi 5, Multiverse reports that Ash-Droid took 7.1 seconds per decision and used 3.8 GB, against 16.9 seconds and 5.3 GB for the original. Ash-Droid’s speed there is too slow for most closed-loop control. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-356730.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
 <p>Sources indicate that ash-Droid is the generalist, derived from a π0.5 variant trained on DROID real-robot data, while Ash-Libero is the specialist derived from the version tuned on 40 LIBERO tasks on one simulated tabletop. Their input and output interfaces match the corresponding π0.5 variants, so client code written for those checkpoints can remain unchanged.</p>
 <p>Multiverse describes Ash as CompactifAI’s first public application to a robot model, cutting Ash-Droid’s parameter count by 58.3% and Ash-Libero’s by 59.7% from the released 3.62-billion-parameter π0.5 checkpoint. Their weight files are 3.02 GB and 2.92 GB, respectively, down from 7.47 GB.</p>
 <p>The process begins with tensor-network analysis to determine how far individual components can be reduced. Compression is then adapted to each component, followed by retraining with the full-size model acting as a teacher. A final fine-tuning stage uses data selected to address weaknesses in the original models.</p>
@@ -192,20 +192,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="latest-update-fine-tuning-florence-2-microsofts-cutting-edge-visi-356324.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356324. Latest Update: Fine-tuning Florence-2 - Microsoft's Cutting-edge Vision Language Models
+        </a>
+        
+        <a href="latest-update-falcon-edge-a-series-of-powerful-universal-fine-tun-355772.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #355772. Latest Update: Falcon-Edge: A series of powerful, universal, fine-tunable 1.58bit language models.
+        </a>
+        
         <a href="latest-update-granite-docling-v2-compact-vision-language-models-f-344526.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #344526. Latest Update: Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion
         </a>
         
         <a href="ash-a-leading-physical-ai-model-built-for-the-edge-344474.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #344474. Ash: a leading Physical AI model built for the edge
-        </a>
-        
-        <a href="latest-update-fine-tuning-florence-2-microsofts-cutting-edge-visi-333391.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333391. Latest Update: Fine-tuning Florence-2 - Microsoft's Cutting-edge Vision Language Models
-        </a>
-        
-        <a href="falcon-edge-a-series-of-powerful-universal-fine-tunable-158bit-la-332866.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #332866. Falcon-Edge: A series of powerful, universal, fine-tunable 1.58bit language models.
         </a>
         
     </div>

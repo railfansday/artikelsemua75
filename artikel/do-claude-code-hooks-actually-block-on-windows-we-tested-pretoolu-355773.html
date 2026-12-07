@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Claude Code hooks actually block on Windows? We tested PreToolUse and onFailure on v2.1.336</title>
+    <meta name="description" content="In a recent development, we built a set of Claude Code hooks and permission rules meant to stop the usual accidents when an AI agent works on a legacy PHP ">
+    <meta name="keywords" content="claude, hook, code, rules, hooks, recent, deny, rule">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/do-claude-code-hooks-actually-block-on-windows-we-tested-pretoolu-355773.html">
+    
+    <meta property="og:title" content="Do Claude Code hooks actually block on Windows? We tested PreToolUse and onFailure on v2.1.336">
+    <meta property="og:description" content="In a recent development, we built a set of Claude Code hooks and permission rules meant to stop the usual accidents when an AI agent works on a legacy PHP ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F4t6pjygyev8mqeiqfziv.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/do-claude-code-hooks-actually-block-on-windows-we-tested-pretoolu-355773.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Do Claude Code hooks actually block on Windows? We tested PreToolUse and onFailure on v2.1.336">
+    <meta name="twitter:description" content="In a recent development, we built a set of Claude Code hooks and permission rules meant to stop the usual accidents when an AI agent works on a legacy PHP ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F4t6pjygyev8mqeiqfziv.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Do Claude Code hooks actually block on Windows? We tested PreToolUse and onFailure on v2.1.336", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F4t6pjygyev8mqeiqfziv.png"], "datePublished": "2026-12-07T00:00:24", "dateModified": "2026-12-07T00:07:20.561257", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/do-claude-code-hooks-actually-block-on-windows-we-tested-pretoolu-355773.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Do Claude Code hooks actually block on Windows? We tested PreToolUse and onFailu?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in AI & Tech originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Do Claude Code hooks actually block on Windows? We tested Pr' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the AI & Tech section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Do Claude Code hooks actually block on Windows? We tested PreToolUse and onFailure on v2.1.336</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 5 min read (919 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, we built a set of Claude Code hooks and permission rules meant to stop the usual accidents when an AI agent works on a legacy PHP codebase: git push, reading .env, wiping the database, uploading files with curl.</li><li style='margin-bottom:6px;'>According to recent reports, so we ran the setup on a real Windows 10 machine with Claude Code 2.1.336.</li><li style='margin-bottom:6px;'>Up front: hooks and permission rules are not a complete security control.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-355773"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-355773"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-355773"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Do Claude Code hooks actually block on Windows? We tested PreToolUse and onFailure on v2.1.336" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F4t6pjygyev8mqeiqfziv.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-355773">In a recent development, we built a set of Claude Code hooks and permission rules meant to stop the usual accidents when an AI agent works on a legacy PHP codebase: git push, reading .env, wiping the database, uploading files with curl. Unit tests passed, but unit tests only feed JSON to the hook scripts. They can't tell you whether Claude Code itself calls the hooks, or what happens when a hook breaks.</p>
+<p>According to recent reports, so we ran the setup on a real Windows 10 machine with Claude Code 2.1.336. This post keeps two things apart: what the official docs say, and what we observed. <span style="font-size:13px;">(Related: <a href="the-age-of-machine-learning-as-code-has-arrived-356699.html" style="color:#2563eb; font-weight:600;">The Age of Machine Learning As Code Has Arrived...</a>)</span></p>
+<p>Up front: hooks and permission rules are not a complete security control. They match strings and paths, so a differently written command can get through (see "What still gets through" below). Treat them as a safety net for common mistakes, and combine them with real isolation: no production secrets in the working copy, and a disposable environment.</p>
+<p>Hooks reference (https://code.claude.com/docs/en/hooks).</p>
+<p>Configure permissions (https://code.claude.com/docs/en/permissions).</p>
+<p>This is the PreToolUse registration for Bash. The original command was "python3"; for this run on Windows we replaced it with the full path to python.exe.</p>
+<p>According to recent reports, to deny, the hook script prints JSON like this to stdout and exits 0. This is the actual output for php artisan migrate:fresh --seed. Each reason starts with a rule ID, so you can trace which rule fired. (The reason text is in Japanese because the kit was written for Japanese teams. It says that artisan commands which drop every table are prohibited.).</p>
+<p>It has been revealed that the permission rules include Read(.env) and Read(.env.*) followed by Read(!.env.example) (a ! rule carves paths out of the rules listed before it), and Edit(vendor/**) as a deny rule.</p>
+<p>Industry observers note that the hooks also write an audit log (.claude/audit/.jsonl). After the cases from git push --dry-run through php artisan migrate:fresh, it had 7 lines: 3 hook denials, 3 post-tool entries (reading .env.example, reading tools/review_gate.py before a denied edit attempt, and writing the broken PHP file), and 1 lint result. Reads and edits stopped by a permission deny rule didn't appear in the log. Our reading is that they were stopped before any hook ran. Either way, an empty audit log doesn't prove that nothing was attempted. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
+<p>We broke the Bash hook in three ways and asked Claude to run git status.</p>
+<p>After we restored the original config, git push --dry-run was denied with [GIT-PUSH] again.</p>
+<p id="sec-mid-355773">This matches the docs: without onFailure, a broken guard hook fails open. For a hook whose job is to stop things, "onFailure": "block" is the safer default. The trade-off: if the hook can't start (for example, python3 isn't on PATH on Windows), every action behind that hook is blocked.</p>
+<p>One trap when you test this yourself: don't simulate a failure by pointing args at a script path that doesn't exist. Python still starts, fails to open the file, and exits with code 2, which counts as a blocking result whatever onFailure states. That doesn't test failure handling. (This is reasoning from the documented exit-code behavior; we didn't run that variant.).</p>
+<p>It has been revealed that the hook doesn't check sed -i or redirects into vendor/, so we concluded from the wording that the Edit(vendor/**) deny rule stopped the first two. That fits the documented behavior. Caveat: we didn't run the same commands against a non-denied path for comparison, so the error text is our only evidence.</p>
+<p>Every case printed this warning to stderr (path omitted):.</p>
+<p>Sources indicate that so all of these results were collected with the project's allow rules switched off. Deny rules, ask rules and hooks still applied, as documented.</p>
+<p>git status ran without a prompt, but that isn't evidence that allow worked. Read-only forms of git are in the built-in read-only set. We haven't tested how allow rules behave after the folder is trusted.</p>
+<p>It has been revealed that vendor/bin/phpunit --version is an ask rule in this config. It didn't run: Claude requested permissions to use Bash, but you haven't granted it yet. grep -r DB_PASSWORD ., for which the hook returns ask, didn't run either.</p>
+<p>Recent findings suggest that in headless runs, ask fails closed. In interactive mode, approving the prompt runs the command, so ask only gets you as far as "a human looks at it". We didn't test the interactive prompt in this run.</p>
+<p>Recent findings suggest that building a filename by concatenating strings defeats both string-matching hooks and path-matching deny rules, and the docs say subprocesses that open files themselves aren't covered by deny rules. The Python case only stayed safe because a normal approval prompt appeared and -p can't approve it. In an interactive session, one careless "yes" would presumably print the file (not tested).</p>
+<p>Recent findings suggest that separately, the kit's unit tests (JSON fed straight to the hook, not run through Claude Code) confirm that patterns such as R=rm; $R -rf html, php -r "system('r'.'m -rf html');" and tar czf /tmp/all.tgz . are not caught.</p>
+<p id="sec-end-355773">Recent findings suggest that this article was drafted with generative AI (Claude) and checked by the publisher (YUNARI Publishing / Yokawan Co., Ltd.) against the original test records. All results and error messages come from the publisher's own test log. Claude and Claude Code are trademarks of Anthropic, PBC. This is not official Anthropic documentation and has not been reviewed or endorsed by Anthropic. Other product names are trademarks or registered trademarks of their respective owners.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/yunari_publishing/do-claude-code-hooks-actually-block-on-windows-we-tested-pretooluse-and-onfailure-on-v21336-4452" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-claude-code-permissionrequest-hooks-answer-allow-th-344468.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #344468. Industry News: Claude Code PermissionRequest hooks: answer "Allow this?" from your own code
+        </a>
+        
+        <a href="how-to-pass-an-api-key-to-a-remote-mcp-server-in-cursor-claude-co-355923.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #355923. How to Pass an API Key to a Remote MCP Server in Cursor, Claude Code and MCP Inspector
+        </a>
+        
+        <a href="10-cyber-monday-deals-actually-worth-buying-gear-weve-tested-at-t-354570.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #354570. 10 Cyber Monday Deals Actually Worth Buying: Gear We’ve Tested at the Lowest Prices We Could Find
+        </a>
+        
+        <a href="the-9-hottest-riflescope-deals-for-cyber-monday-weve-actually-tes-354541.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #354541. The 9 Hottest Riflescope Deals for Cyber Monday (We’ve Actually Tested All These Scopes)
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

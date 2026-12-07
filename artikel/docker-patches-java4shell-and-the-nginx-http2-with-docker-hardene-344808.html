@@ -150,12 +150,12 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-344808">OpenJDK and Oracle disclosed Java4Shell (CVE-2026-114938) on November 17, and NGINX released fixes for two HTTP/2 flaws the next day. Docker began publishing fixed images for both in the Docker Hardened Images (DHI) catalog starting that same day.</p>
-<p>It has been revealed that what we know about Java4Shell is that it’s a memory-corruption bug in the Java runtime that can let an attacker with no credentials run code inside a Java application. Many container images contain a Java runtime, including application images that bundle their own, so it affects teams well beyond the ones that write Java.</p>
-<p>It has been revealed that docker Hardened Images are the trusted foundation your applications should run on, because a flaw in the runtime inside an image is fixed only when that image is rebuilt, and Docker rebuilds its hardened images as soon as upstream fixes become available. Fixed images for the Amazon Corretto, SapMachine and Azul Zulu runtimes and for NGINX are in the catalog today, with Eclipse Temurin following as soon as Adoptium completes its fixed builds. <span style="font-size:13px;">(Related: <a href="gemma-3n-fully-available-in-the-open-source-ecosystem-345229.html" style="color:#2563eb; font-weight:600;">Gemma 3n fully available in the open-source ecosystem!...</a>)</span></p>
+<p>It has been revealed that what we know about Java4Shell is that it’s a memory-corruption bug in the Java runtime that can let an attacker with no credentials run code inside a Java application. Many container images contain a Java runtime, including application images that bundle their own, so it affects teams well beyond the ones that write Java. <span style="font-size:13px;">(Related: <a href="tech-report-fine-tuning-clip-with-remote-sensing-satellite-images-356700.html" style="color:#2563eb; font-weight:600;">Tech Report: Fine tuning CLIP with Remote Sensing (Sate...</a>)</span></p>
+<p>It has been revealed that docker Hardened Images are the trusted foundation your applications should run on, because a flaw in the runtime inside an image is fixed only when that image is rebuilt, and Docker rebuilds its hardened images as soon as upstream fixes become available. Fixed images for the Amazon Corretto, SapMachine and Azul Zulu runtimes and for NGINX are in the catalog today, with Eclipse Temurin following as soon as Adoptium completes its fixed builds. <span style="font-size:13px;">(Related: <a href="the-partnership-amazon-sagemaker-and-hugging-face-356716.html" style="color:#2563eb; font-weight:600;">The Partnership: Amazon SageMaker and Hugging Face...</a>)</span></p>
 <p>It has been revealed that to decode Base64 swiftly, the HotSpot JVM uses a hand-written routine built on AVX-512 instructions. That routine miscalculates a length when the input ends in unexpected padding and writes up to 62 bytes past the end of a buffer on the Java heap. Calif, the researchers who found it, turned that into heap disclosure and remote code execution.</p>
 <p>Recent findings suggest that they demonstrated code execution before authentication against default installations of Keycloak, Jira, Confluence, Artifactory, Jenkins and PingFederate, and after authentication against Kafka, Solr, Elasticsearch, Gerrit and Spinnaker. They note there is no universal exploit: each application needs its own, and they have not published those. As of November 18 there are no public reports of exploitation in the wild.</p>
 <p>It has been revealed that oracle rates the concern 8.1 (High) under CVSS 3.1. The researchers rate it 9.2 (Critical) under CVSS 4.0. CISA has issued an alert urging immediate patching.</p>
-<p>All three of these must be true. <span style="font-size:13px;">(Related: <a href="three-mighty-alerts-supporting-hugging-faces-production-infrastru-345224.html" style="color:#2563eb; font-weight:600;">Three Mighty Alerts Supporting Hugging Face’s Productio...</a>)</span></p>
+<p>All three of these must be true.</p>
 <p>In a recent development, to check a host’s CPU, run this on the host or Kubernetes node. Hardened runtime images have no shell, so it will not run inside the container.</p>
 <p>grep -m1 ‘^flags’ /proc/cpuinfo | tr ‘ ‘ ‘\n’ | grep -E ‘^(avx512f|avx512bw|avx512vbmi|bmi2)$’.</p>
 <p>The host is affected if all four flags are printed.</p>
@@ -252,20 +252,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="generate-images-with-claude-and-hugging-face-345189.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #345189. Generate Images with Claude and Hugging Face
+        <a href="tech-report-fine-tuning-clip-with-remote-sensing-satellite-images-356700.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356700. Tech Report: Fine tuning CLIP with Remote Sensing (Satellite) images and captions
         </a>
         
-        <a href="latest-update-unlock-the-power-of-images-with-ai-sheets-345158.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #345158. Latest Update: Unlock the power of images with AI Sheets
+        <a href="latest-update-introducing-textimage-augmentation-for-document-ima-356302.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356302. Latest Update: Introducing TextImage Augmentation for Document Images
         </a>
         
-        <a href="5-things-most-developers-get-wrong-when-turning-images-into-html-345070.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #345070. 5 Things Most Developers Get Wrong When Turning Images into HTML
+        <a href="motorolas-razr-flex-foldable-leaks-in-real-life-images-with-fold--356210.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356210. Motorola’s ‘Razr Flex’ foldable leaks in real-life images with Fold 8 shape, almost no crease
         </a>
         
-        <a href="studio-quality-product-images-without-the-studio-the-power-of-ai-344995.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344995. Studio-Quality Product Images Without the Studio: The Power of AI
+        <a href="industry-news-announcing-docker-vmm-ga-355847.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #355847. Industry News: Announcing Docker VMM GA
         </a>
         
     </div>

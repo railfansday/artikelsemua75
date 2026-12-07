@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building a Supabase storage client with retry in React Native</title>
+    <meta name="description" content="📚 Supabase Security series — read it in full on warrendeleon.com, where new parts land first. This post builds the storage client: profile picture upload a">
+    <meta name="keywords" content="client, retry, auth, supabase, user, storage, upload, file">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/building-a-supabase-storage-client-with-retry-in-react-native-355759.html">
+    
+    <meta property="og:title" content="Building a Supabase storage client with retry in React Native">
+    <meta property="og:description" content="📚 Supabase Security series — read it in full on warrendeleon.com, where new parts land first. This post builds the storage client: profile picture upload a">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fwarrendeleon.com%2Fimages%2Fblog%2Fsupabase-storage-client.webp">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/building-a-supabase-storage-client-with-retry-in-react-native-355759.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Building a Supabase storage client with retry in React Native">
+    <meta name="twitter:description" content="📚 Supabase Security series — read it in full on warrendeleon.com, where new parts land first. This post builds the storage client: profile picture upload a">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fwarrendeleon.com%2Fimages%2Fblog%2Fsupabase-storage-client.webp">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Building a Supabase storage client with retry in React Native", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fwarrendeleon.com%2Fimages%2Fblog%2Fsupabase-storage-client.webp"], "datePublished": "2026-12-07T00:01:52", "dateModified": "2026-12-07T00:07:19.628462", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/building-a-supabase-storage-client-with-retry-in-react-native-355759.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Building a Supabase storage client with retry in React Native?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Building a Supabase storage client with retry in React Nativ' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Building a Supabase storage client with retry in React Native</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 10 min read (2051 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>📚 Supabase Security series — read it in full on warrendeleon.com, where new parts land first.</li><li style='margin-bottom:6px;'>This post builds the storage client: profile picture upload and delete against Supabase Storage's REST API, with exponential-backoff retry on transient failures.</li><li style='margin-bottom:6px;'>The rest of the post is what makes that policy work for real uploads: file reading, idempotency on retries, the timeouts, and the error-message mapping.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-355759"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-355759"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-355759"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Building a Supabase storage client with retry in React Native" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fwarrendeleon.com%2Fimages%2Fblog%2Fsupabase-storage-client.webp" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-355759">📚 Supabase Security series — read it in full on warrendeleon.com, where new parts land first.</p>
+<p>This post builds the storage client: profile picture upload and delete against Supabase Storage's REST API, with exponential-backoff retry on transient failures. It's part 4 of the Supabase-without-the-SDK series; parts 2 and 3 covered the auth client and the token refresh response interceptor.</p>
+<p>The rest of the post is what makes that policy work for real uploads: file reading, idempotency on retries, the timeouts, and the error-message mapping.</p>
+<p>Sources indicate that fair question. Both are widely used, both work, and for a generic HTTP client they're the right call. The reason the storage client uses its own loop is narrow: the retry decision is tightly coupled to Supabase-specific 4xx semantics (a 413 from Supabase Storage genuinely won't get better with another attempt, a 422 means a schema problem, a 401 has already been handled by the response interceptor before the retry loop sees it), and the idempotency depends on the x-upsert: true header that only this endpoint understands. A reusable retry library would have you configure all of that anyway. The hand-written version is forty lines, easy to read in a code review, and lives next to the code it serves. If you want a generic policy across many clients, reach for the library. For one tightly-scoped flow, the loop below is the better trade.</p>
+<p>Source: src/httpClients/SupabaseStorageClient.ts.</p>
+<p>The setup below was written against:.</p>
+<p>The bucket configuration on the Supabase dashboard:.</p>
+<p>react-native-fs reads the file from the local filesystem and returns its bytes. It's a native module: pod install on iOS, autolinked on Android. base-64 gives you a portable atob for the binary decode; Hermes exposes atob as a global on recent React Native, but the package is the safe fallback when older runtimes are in the matrix. <span style="font-size:13px;">(Related: <a href="hugging-face-reads-feb-2021-long-range-transformers-356719.html" style="color:#2563eb; font-weight:600;">Hugging Face Reads, Feb. 2021 - Long-range Transformers...</a>)</span></p>
+<p>Axios and react-native-config carry over from part 2; both clients share them.</p>
+<p>The auth client and the storage client both hit the same Supabase project, but they shouldn't share an Axios instance:.</p>
+<p>Industry observers note that two instances, two configurations. Each one stays simple because it only carries the headers and behaviour appropriate for its own endpoints. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
+<p>Recent findings suggest that the 30-second timeout is the only configuration that materially differs from the auth client. Profile picture uploads on a 4G connection routinely take 5–15 seconds; on a degraded connection 25 seconds isn't unreasonable. A 10-second timeout would fail uploads that would have succeeded.</p>
+<p>Recent findings suggest that the token-attachment interceptor mirrors the one in the auth client: read the current access token, attach it as a Bearer header. In production code you'll want to share an in-memory token cache between the two clients (SupabaseAuthClient.getAccessToken() in the live repo) so the Keychain biometric prompt only fires once. The simplified version below reads from SecureStore directly to keep the snippet self-contained.</p>
+<p>The 401 handler is the same shape as the one in the token refresh post, but delegated to the auth client rather than re-implemented:.</p>
+<p>The _retry flag prevents infinite loops if the refresh succeeds but the second call also gets a 401 (unlikely in practice, but the flag costs nothing).</p>
+<p>🚩 refreshSession() must be single-flight. This handler delegates concurrency control to the auth client. Five concurrent storage 401s become five calls to SupabaseAuthClient.refreshSession(). If refreshSession() itself is not single-flight, you've reproduced the exact race condition the previous post exists to prevent, just on the storage path instead of the auth path. The fix is to gate inside refreshSession() itself rather than inside the auth client's response interceptor:.</p>
+<p>_doRefresh() is nothing newly introduced: it's the previous post's try block extracted into a named method, so the auth interceptor and refreshSession() can share it:.</p>
+<p>Sources indicate that with that wrapper, every concurrent caller (the auth client's own interceptor, the storage client's interceptor, anything else that calls refreshSession() directly) shares the same in-flight promise. One network refresh per token-expiry window, regardless of how many subsystems were affected. The pattern in the token refresh post puts the gate inside the auth interceptor; lifting it up to the method level is the version that scales beyond a single client.</p>
+<p>The path includes the user ID. Storage paths in Supabase look like ${userId}/profile-${timestamp}.jpg. The user ID prefix is what RLS policies on the bucket use to keep users writing only to their own folder. The timestamp prevents accidental overwrites and makes old uploads garbage-collectable from the URL alone.</p>
+<p>It has been revealed that the file is read as base64, then converted to a binary buffer. RNFS supports 'utf8', 'ascii', and 'base64'. Base64 is the right choice for binary data because the alternatives mangle non-text bytes. Axios needs binary for the upload body, so the base64 string is decoded back to a Uint8Array inside uploadWithRetry below. The double conversion costs a few milliseconds and is worth it for the platform consistency.</p>
+<p>According to recent reports, the successful URL gets cached in EncryptedStore. That's the URL the profile screen displays. Caching it means the screen renders the new picture immediately on the next render, without waiting for a profile refetch.</p>
+<p>Industry observers note that the function returns a result object instead of throwing on failure. Upload is a user action. The UI needs to show a "try again" message, not crash. Returning { success: false, error } lets the caller render an error toast and carry on; throwing would force every caller into a try/catch.</p>
+<p>The retry policy is the part worth understanding.</p>
+<p id="sec-mid-355759">Three attempts. With base delay 1 second and exponential backoff (1s, 2s, 4s), the worst case adds 7 seconds of wall-clock time before failing. That's tolerable for a user action.</p>
+<p>The 4xx-vs-5xx split matters. A 401 is a stale token, handled by the response interceptor before the retry loop sees it. A 403 is "you don't have permission", retrying changes nothing. A 413 is "file too large", another permanent condition. A 422 is a validation error, same again. None of these get better with a second attempt; the loop throws immediately so the user sees a clear error instead of waiting through three pointless retries.</p>
+<p>In a recent development, 5xx errors and network errors are different. A 503 from a Supabase region during a brief outage, or a TCP reset on a flaky cell signal, often resolves on the next attempt. Those go through the backoff.</p>
+<p>Industry observers note that two 4xx codes are exceptions: 408 (the server timed the request out) and 429 (rate limited). Both describe a temporary state, so the loop sends them through the backoff with the 5xx family. A 429 can carry a Retry-After header naming the exact wait; this client doesn't read it, and the exponential schedule stands in for it. Honouring the header is the natural next refinement if rate limits show up in your telemetry.</p>
+<p>The general rule under both branches: retry idempotent operations on transient failures. Idempotent means the same call twice has the same effect as once; x-upsert: true makes that true for this upload. Transient means a temporary condition likely to resolve on its own.</p>
+<p>It has been revealed that x-upsert: true makes the upload idempotent. Without it, the second attempt would 409 because the path already exists. With it, the upload either succeeds or fails the same way every time, so retrying is safe.</p>
+<p>Recent findings suggest that the base64-to-binary conversion happens inside the loop. It looks wasteful, but the conversion is fast (a few milliseconds for a profile picture) and keeping it inside the loop avoids holding a giant Uint8Array in memory for the entire backoff window if attempt 1 fails.</p>
+<p>Delete is a single DELETE request. There's no retry loop because the operation is short, idempotent (deleting an already-deleted file returns 404), and a failed delete on the user side rarely matters. The actual cleanup of orphaned files happens server-side via a database trigger, covered briefly below.</p>
+<p>A 404 on delete means the file was already gone, so the branch above treats it as success. But it never does so silently: the logWarning is the trace. If every delete starts 404-ing, your filename construction is wrong, your bucket configuration changed, or someone else's user ID is in your path. The warning log is what surfaces all three.</p>
+<p>A common bug pattern: user uploads picture A, then picture B, then their bucket has both and you've leaked storage. The naive fix is to delete A from the client before uploading B, which fails when the client crashes between the two operations.</p>
+<p>The pattern that actually works: a database trigger. When the profile_picture key in the user's metadata changes, the trigger inserts the old URL into a cleanup_queue table. A scheduled Edge Function reads the queue and deletes the orphaned files. The client never has to coordinate the two operations.</p>
+<p>The full SQL for the trigger and the Edge Function lives in the final post in this series on RLS and backend security; they're related concerns and easier to read together.</p>
+<p>A pure function. Public buckets serve files at a predictable URL pattern, so there's no need to ask the server for the URL after upload. The filename is the URL.</p>
+<p>One deliberate difference from the auth client: no typed error class. The auth client throws AuthError because callers branch on the code (email_not_confirmed routes to a verification screen, rate_limit_exceeded to a toast). Storage callers don't branch; they show a message and offer a retry. So the public methods never throw, the result object carries a ready-to-render message string, and getErrorMessage is the one place Supabase's status codes get translated into user-facing copy.</p>
+<p>In a recent development, the 5xx retry test takes ~1 second of wall-clock because the first backoff sleep is 1 second. To keep tests fast, override RETRY_BASE_DELAY_MS in the test setup, or use jest.useFakeTimers() to advance time without waiting. Real time is fine for one or two tests; if you have a dozen retry tests, fake timers are worth the setup.</p>
+<p>Don't drop the user ID from the path. The path ${userId}/${filename} is what makes the RLS policy (storage.foldername(name))[1] = auth.uid()::text work. Without that prefix, the policy can't tell which user owns the file, and the bucket either rejects every write or accepts writes you didn't intend.</p>
+<p>Don't forget x-upsert: true if you want retries to be safe. Without it, the second attempt of an upload that already partially completed returns 409 Conflict. The retry loop sees that as a "won't retry on 4xx" error and gives up. With it, the upload either succeeds cleanly or fails cleanly, regardless of how many attempts ran.</p>
+<p>According to recent reports, don't read the file before checking the auth state. RNFS will read the file and return the base64 even if there's no session; the upload then fails with 401 after the file has been loaded into memory. Check SecureStore.get(SecureStoreKey.ACCESS_TOKEN) first, fail fast if it's missing, and only read the file once you know the request will at least be attempted.</p>
+<p>Industry observers note that don't ignore the timeout in the upload error message. A 30-second timeout firing isn't necessarily a permanent failure. The user-facing message ("Upload timed out. Please check your connection.") suggests a retry is safe to attempt manually. Don't conflate timeout with "the file is bad".</p>
+<p>Recent findings suggest that don't try to delete the old picture from the client. It looks correct ("delete A, upload B") and fails at the worst time: a crash between the two operations leaves the user with no picture at all. Use a server-side cleanup queue triggered by the metadata enhancement; the client only ever uploads, never tries to coordinate two operations.</p>
+<p>Both clients now have token attachment, response handling, and mapped error messages. The next concern is the network underneath them. By default, an Axios call goes through whatever certificate the operating system trusts, which means a malicious certificate authority (or a corporate MITM proxy with the right root cert installed) can read every token, every email, every file URL the app exchanges with Supabase.</p>
+<p>The next post in the series covers certificate pinning: locking the HTTP layer to specific public-key pins so the app refuses to talk to anyone but the real Supabase, even on a network that thinks it can intercept TLS.</p>
+<p id="sec-end-355759">Each post in this series is filed under the supabase tag at warrendeleon.com.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/warrendeleon/building-a-supabase-storage-client-with-retry-in-react-native-4p5" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="llm-inference-on-edge-a-fun-and-easy-guide-to-run-llms-via-react--355921.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #355921. LLM Inference on Edge: A Fun and Easy Guide to run LLMs via React Native on your Phone!
+        </a>
+        
+        <a href="building-an-mcp-server-for-seo-data-query-googlebot-logs-from-cla-355876.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #355876. Building an MCP Server for SEO Data: Query Googlebot Logs From Claude or Another AI Client
+        </a>
+        
+        <a href="storage-platform-engineer-at-supabase-353345.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #353345. Storage Platform Engineer at Supabase
+        </a>
+        
+        <a href="simple-considerations-for-simple-people-building-fancy-neural-net-356720.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356720. Simple considerations for simple people building fancy neural networks
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

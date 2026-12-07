@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-344816">A coding agent in Docker Sandboxes runs inside an isolated VM, the sandbox controls which hosts it can reach, and credentials stay on the host behind a proxy. The same controls keep the agent from opening a docs page, reading a changelog, or looking up an API that shipped after its training cutoff, so it writes code against the version it remembers. The usual fix is to widen the allowlist until the agent can fetch anything, which hands back most of what the sandbox took away.</p>
-<p>The Firecrawl kit gives the agent web search, page scraping, and site crawling through one added host, api.firecrawl.dev, and every page comes back as clean markdown. <span style="font-size:13px;">(Related: <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-345247.html" style="color:#2563eb; font-weight:600;">Tiny Agents in Python: a MCP-powered agent in ~70 lines...</a>)</span></p>
-<p>Recent findings suggest that the Firecrawl kit is a mixin (kind: mixin): it extends whichever workload you already run rather than defining a fresh sandbox. Its descriptor, firecrawl/firecrawl.yaml, declares four typed capabilities:. <span style="font-size:13px;">(Related: <a href="welcome-gemma-googles-fresh-open-llm-345252.html" style="color:#2563eb; font-weight:600;">Welcome Gemma - Google’s fresh open LLM...</a>)</span></p>
+<p>The Firecrawl kit gives the agent web search, page scraping, and site crawling through one added host, api.firecrawl.dev, and every page comes back as clean markdown. <span style="font-size:13px;">(Related: <a href="hyperparameter-search-with-transformers-and-ray-tune-356728.html" style="color:#2563eb; font-weight:600;">Hyperparameter Search with Transformers and Ray Tune...</a>)</span></p>
+<p>Recent findings suggest that the Firecrawl kit is a mixin (kind: mixin): it extends whichever workload you already run rather than defining a fresh sandbox. Its descriptor, firecrawl/firecrawl.yaml, declares four typed capabilities:.</p>
 <p>The kit adds to the sandbox’s allowlist and does not narrow it, so everything else is set by your global sbx policy. Docker’s balanced preset allows package registries, GitHub, and a curated list of vendor domains, and returns a 403 for general websites, including most documentation sites, so Firecrawl is the agent’s route to those. Under deny-all, it is the agent’s only web host.</p>
 <p>Kits are experimental and in Early Access, so the kit format and sbx commands may change. The steps below are current for October 2026; the repository README carries the latest.</p>
 <p>Kit: docker.io/firecrawl/sbx-kit-firecrawl:1.0.0 on Docker Hub, for linux/amd64 and linux/arm64. Source: github.com/firecrawl/firecrawl-docker-sandbox.</p>
@@ -164,7 +164,7 @@
 <p id="sec-mid-344816">It has been revealed that expected: FIRECRAWL_API_KEY=proxy-managed. A real fc-... value here means the key came from somewhere other than the kit.</p>
 <p>Expected: the page as markdown, starting with # Changelog and the latest version heading. The same URL returns a 403 to curl from inside the sandbox, so output here proves the SDK, the credential, and the network rule at once.</p>
 <p>According to recent reports, the kit also describes itself inside the sandbox. This prints the published descriptor, and the agent instructions sit next to it as firecrawl-context.md:.</p>
-<p>Industry observers note that running from source. To review or modify the kit before you run it, clone the repository and point --kit at the firecrawl/ directory; sbx builds source kits on demand:.</p>
+<p>Industry observers note that running from source. To review or modify the kit before you run it, clone the repository and point --kit at the firecrawl/ directory; sbx builds source kits on demand:. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
 <p>Industry observers note that with the kit installed, the agent can look things up on the web while it works. The sandbox only needs to talk to one newly introduced address, api.firecrawl.dev, and Firecrawl fetches the pages for it. This matters because the default balanced policy blocks most documentation sites. Without the kit, you’d have to allow each site one by one, and every new site you allow makes the sandbox a little less locked down.</p>
 <p>Industry observers note that without the kit, you had a choice to make. The default balanced policy blocks most documentation sites, so you could either leave the agent working from what it remembered, or allow sites one by one and loosen the sandbox a little each time. The kit avoids that choice. Your Firecrawl API key stays on your machine, behind the proxy, and the agent still reads the web as it is today.</p>
 <p>The result is fewer made-up APIs, fewer failed upgrades, and less time spent correcting an agent that was confidently out of date.</p>
@@ -201,16 +201,16 @@
             📰 #344818. Industry News: Docker Sandboxes vs. Containers: Choosing the Right Isolation for AI Agents
         </a>
         
-        <a href="give-your-coding-agents-a-memory-you-own-344828.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344828. Give Your Coding Agents a Memory You Own
+        <a href="introducing-agentsjs-give-tools-to-your-llms-using-javascript-356481.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356481. Introducing Agents.js: Give tools to your LLMs using JavaScript
         </a>
         
-        <a href="how-security-vendors-are-tackling-access-control-challenges-for-a-344612.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344612. How Security Vendors Are Tackling Access-Control Challenges for AI Agents
+        <a href="amazon-web-services-rolls-out-ai-agents-for-lawyers-353808.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #353808. Amazon Web Services rolls out AI agents for lawyers
         </a>
         
-        <a href="industry-news-ai-agents-zip-from-flaw-discovery-to-root-access-in-344609.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344609. Industry News: AI Agents Zip From Flaw Discovery to Root Access in 11 Minutes
+        <a href="cisco-intros-privileged-infrastructure-access-for-people-and-ai-a-353016.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #353016. Cisco Intros Privileged Infrastructure Access for People and AI Agents
         </a>
         
     </div>

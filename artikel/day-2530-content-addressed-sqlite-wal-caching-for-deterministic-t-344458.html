@@ -151,14 +151,14 @@
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-344458">📚 Ordered Python &amp; AI Reliability Curriculum — Days 01 to 25 (Click to Expand).</p>
 <p>Full ordered archive &amp; interactive reader: faultlessai.whop.site.</p>
-<p>Batch classification pipelines, syndication taggers, and embedding indexers frequently evaluate identical inputs across re-runs. Yet hashing str(payload_dict) or un-normalized JSON misses cache hits whenever dictionary key insertion order, trailing whitespace, or float formatting (1.0 vs 1) varies slightly—while unbounded disk caches serve stale results forever. <span style="font-size:13px;">(Related: <a href="kv-cache-from-scratch-in-nanovlm-345239.html" style="color:#2563eb; font-weight:600;">KV Cache from scratch in nanoVLM...</a>)</span></p>
-<p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:. <span style="font-size:13px;">(Related: <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-345247.html" style="color:#2563eb; font-weight:600;">Tiny Agents in Python: a MCP-powered agent in ~70 lines...</a>)</span></p>
+<p>Batch classification pipelines, syndication taggers, and embedding indexers frequently evaluate identical inputs across re-runs. Yet hashing str(payload_dict) or un-normalized JSON misses cache hits whenever dictionary key insertion order, trailing whitespace, or float formatting (1.0 vs 1) varies slightly—while unbounded disk caches serve stale results forever. <span style="font-size:13px;">(Related: <a href="tech-report-train-a-sentence-embedding-model-with-1b-training-pai-356698.html" style="color:#2563eb; font-weight:600;">Tech Report: Train a Sentence Embedding Model with 1B T...</a>)</span></p>
+<p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:.</p>
 <p>In this empirical reliability teardown—Eliminating redundant paid API calls with canonical JSON key normalization, SHA-256 digests, and TTL-aware SQLite WAL lookups (upstream reference: Python 3 Standard Library Docs)—we design, execute, and verify a self-contained Python 3.11+ standard-library implementation that enforces deterministic invariants under realistic contention and fault injection.</p>
 <p>Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:.</p>
 <p>If you want drop-in scheduling locks (IdempotentCronRunner) and HTTP Retry-After circuit breakers ready to protect your existing scripts today at zero cost, download the Complete 21-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License) and run its unit tests locally alongside this lesson.</p>
 <p>Every module in this 30-day series uses zero third-party packages (pip install count = 0) so the exact code below runs cleanly on stock Python 3.11+ across Linux VMs, macOS workstations, and GitHub Actions runners:.</p>
 <p id="sec-mid-344458">Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:.</p>
-<p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:.</p>
+<p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-356730.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
 <p>Inspecting the captured metrics above highlights three engineering properties that hold consistently in live deployments:.</p>
 <p>Notice how structuring the verification harness around explicit numeric invariants—rather than eyeballs on log lines—turns operational assumptions into fast regression checks that finish in tens of milliseconds on every commit.</p>
 <p>Restrict deterministic SQLite caching to temperature == 0 classifications, embeddings, and deterministic tool lookups—and only insert into response_cache after schema validation passes so transient upstream errors are never memoized.</p>
@@ -192,16 +192,16 @@
             📰 #345072. Latest Update: Build a Domain-Specific Embedding Model in Under a Day
         </a>
         
-        <a href="latest-update-real-time-ai-sound-generation-on-arm-a-personal-too-345240.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #345240. Latest Update: Real-Time AI Sound Generation on Arm: A Personal Tool for Creative Freedom
+        <a href="tech-report-train-a-sentence-embedding-model-with-1b-training-pai-356698.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356698. Tech Report: Train a Sentence Embedding Model with 1B Training Pairs
         </a>
         
-        <a href="training-and-finetuning-sparse-embedding-models-with-sentence-tra-345227.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #345227. Training and Finetuning Sparse Embedding Models with Sentence Transformers
+        <a href="industry-news-introducing-the-data-measurements-tool-an-interacti-356693.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356693. Industry News: Introducing the Data Measurements Tool: an Interactive Tool for Looking at Datasets
         </a>
         
-        <a href="parquet-content-defined-chunking-345206.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #345206. Parquet Content-Defined Chunking
+        <a href="mteb-massive-text-embedding-benchmark-356599.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356599. MTEB: Massive Text Embedding Benchmark
         </a>
         
     </div>

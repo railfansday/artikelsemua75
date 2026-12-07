@@ -167,7 +167,7 @@ trying to have a metronome run correctly. I made a typing delay experiment to se
 for typing alone some people got really antsy around 200ms (shout out
 to the section of the population who thought they were heroes because they could
 tolerate infinity delay because of how bad ssh latency is. That’s not heroic,
-that’s Stockholm syndrome. Complain to your sys admins).</p>
+that’s Stockholm syndrome. Complain to your sys admins). <span style="font-size:13px;">(Related: <a href="simple-considerations-for-simple-people-building-fancy-neural-net-356720.html" style="color:#2563eb; font-weight:600;">Simple considerations for simple people building fancy ...</a>)</span></p>
 <p>Recent findings suggest that when I changed that to an audio delay experiment,
 musicians started complaining around 40ms. And that was just audio delay, not
 an actual metronome. Imagine that fucking with your audio too! So, keeping time is really key – but how do we actually do that in JavaScript?</p>
@@ -180,7 +180,7 @@ should read). In
 particular, for audio things, there’s a third option: using the Web Audio clock – Chris Wilson has a great blog post
 about how to do your own audio scheduling which is an oldie but a goodie! (turns out
 not much changes in 4 years in the Web Audio spec world). Anyway, I wanted to
-compare these three approaches, and see how bad the latency was. <span style="font-size:13px;">(Related: <a href="codeagents-structure-a-better-way-to-execute-actions-345244.html" style="color:#2563eb; font-weight:600;">CodeAgents + Structure: A Better Way to Execute Actions...</a>)</span></p>
+compare these three approaches, and see how bad the latency was. <span style="font-size:13px;">(Related: <a href="tech-report-how-to-train-a-latest-language-model-from-scratch-usi-356733.html" style="color:#2563eb; font-weight:600;">Tech Report: How to train a latest language model from ...</a>)</span></p>
 <p>Me being me, I made a whole demo to
 test and compare these approaches. I built
 3 kinds of metronomes:.</p>
@@ -197,7 +197,7 @@ an actual metronome i guess. In this case, the difference between successive tic
 ok for all metronomes – I mean, why wouldn’t it be? You’re not scrolling, you’re
 not doing any work, what’s there to block the ticks? There’s still a bit of variance between
 each ticks, but that’s because we know we can’t schedule anything (except for the Web Audio
-clock) to be exactly 0.5s away. <span style="font-size:13px;">(Related: <a href="how-long-prompts-block-other-requests-optimizing-llm-performance-345233.html" style="color:#2563eb; font-weight:600;">How Long Prompts Block Other Requests - Optimizing LLM ...</a>)</span></p>
+clock) to be exactly 0.5s away.</p>
 <p>According to recent reports, here we are doing 0.5 seconds of fake work on the main thread, after each tick. This
 is where things get really dodgy. Because that fake work is blocking, that means that all
 the metronome callbacks are kind of screwed, and their ticks are delayed by at least 0.5s. In the second metronome, even though we’re calling setInterval() in a Worker, it makes no difference because the work from the previous tick is blocking, so it automatically delays the next tick. In the Web Audio case, we can hear the ticks correctly (the green line), but the callback (which you would use to display things to the screen), is delayed for the same reason
@@ -240,20 +240,20 @@ me steal his horrific “block for a fixed time” sample code (it’s this. I k
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="how-to-build-an-accessible-multi-step-form-a-practical-guide-with-344941.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344941. How to Build an Accessible Multi Step Form: A Practical Guide With a Vanilla JavaScript Example
+        <a href="introducing-agentsjs-give-tools-to-your-llms-using-javascript-356481.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356481. Introducing Agents.js: Give tools to your LLMs using JavaScript
         </a>
         
-        <a href="building-a-social-engagement-dashboard-with-javascript-measure-in-344858.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344858. Building a Social Engagement Dashboard With JavaScript: Measure Interactions Beyond Likes
+        <a href="building-a-javascript-media-analytics-dashboard-with-html5-audio--355957.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #355957. Building a JavaScript Media Analytics Dashboard With HTML5 Audio and Video Events
         </a>
         
-        <a href="breaking-how-baseline-can-help-you-ship-less-javascript-344003.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344003. Breaking: How Baseline Can Help You Ship Less JavaScript
+        <a href="choosing-the-right-browser-storage-for-javascript-applications-lo-355866.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #355866. Choosing the Right Browser Storage for JavaScript Applications: localStorage, sessionStorage, and IndexedDB
         </a>
         
-        <a href="introducing-agentsjs-give-tools-to-your-llms-using-javascript-333563.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #333563. Introducing Agents.js: Give tools to your LLMs using JavaScript
+        <a href="how-baseline-can-help-you-ship-less-javascript-355466.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #355466. How Baseline Can Help You Ship Less JavaScript
         </a>
         
     </div>

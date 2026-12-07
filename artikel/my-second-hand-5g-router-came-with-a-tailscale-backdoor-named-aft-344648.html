@@ -151,10 +151,10 @@
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-344648">Industry observers note that late November 2026, I bought a used 5G router off BazoÅ¡.cz. When it indicated up, I SSHâd in to see what was running and noticed it was already connected to someone elseâs Tailscale network â configured as an exit node, advertising my home LAN (192.168.1.0/24) as a subnet route, with key expiry turned off. The machine name in that tailnet was telstra-black- followed by my surname.</p>
 <p>The node was created on 25 November at 13:59 Czech time. Thatâs the day I first messaged the seller on BazoÅ¡, a full day before we even agreed on the sale.</p>
-<p>Hereâs what happened, what else was hiding in the firmware (including a passwordless root shell listening on every interface), and how to check yours if you bought one of these. Part 2 covers nuking all of it and porting Linux 6.12 + OpenWrt 25.12 to the board.</p>
+<p>Hereâs what happened, what else was hiding in the firmware (including a passwordless root shell listening on every interface), and how to check yours if you bought one of these. Part 2 covers nuking all of it and porting Linux 6.12 + OpenWrt 25.12 to the board. <span style="font-size:13px;">(Related: <a href="latest-update-porting-fairseq-wmt19-translation-system-to-transfo-356727.html" style="color:#2563eb; font-weight:600;">Latest Update: Porting fairseq wmt19 translation system...</a>)</span></p>
 <p>The Telstra 5G Modem 2 (Arcadyan AW1000 Ultra) is an Australian carrier router built around a MediaTek T750 (MT6890), a Fibocom FG360 5G modem, two MT7915 Wi-Fi 6 radios, a 2.5G WAN port, a 4-port switch, and 16 GB of eMMC. Ex-Telstra units pop up all over Europe as âunlockedâ 5G routers, usually flashed with some modified firmware and a local carrier tweak â in my case for O2 Connect.</p>
 <p>Under the hood itâs a vendor OpenWrt 19.07.7 on Linux 4.19.190, with root SSH enabled.</p>
-<p>Industry observers note that I replied to the BazoÅ¡ listing on 25 November (the contact form passes your name and email to the seller). The next afternoon we agreed over email on the black âV2â for â¬160 (~4,000 CZK), âbrand new, under warrantyâ, plus 500 CZK for the O2 Connect tweak and an unexplained âbackup solutionâ, shipped via ZÃ¡silkovna. <span style="font-size:13px;">(Related: <a href="industry-news-holo1-new-family-of-gui-automation-vlms-powering-gu-345241.html" style="color:#2563eb; font-weight:600;">Industry News: Holo1: New family of GUI automation VLMs...</a>)</span></p>
+<p>Industry observers note that I replied to the BazoÅ¡ listing on 25 November (the contact form passes your name and email to the seller). The next afternoon we agreed over email on the black âV2â for â¬160 (~4,000 CZK), âbrand new, under warrantyâ, plus 500 CZK for the O2 Connect tweak and an unexplained âbackup solutionâ, shipped via ZÃ¡silkovna. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
 <p>Looking back, one line from his email that afternoon aged pretty badly (translated from Slovak):.</p>
 <p>Seller, 26 Nov 16:37: [â¦] On request I can set up practically anything else, since the router supports installing all kinds of OpenWrt packages, from ad blocking to your own VPN running on the router.</p>
 <p>Going by the timestamps on the router itself, a VPN to his network had already been running on it for 27 hours when he wrote that.</p>
@@ -164,7 +164,7 @@
 <p>Thatâs not an accidental leftover test login:.</p>
 <p>The overlay file timestamps reconstruct 25 November pretty cleanly (Czech time):.</p>
 <p>So it was joined to the tailnet and named after me the day I messaged him, before Iâd even agreed to buy it. A factory reset would have wiped the login since the state lives in the writable overlay â though Tailscale is also baked into the read-only rootfs on these units, so itâs always sitting right there.</p>
-<p>There were seven other devices in that same tailnet. A few looked like normal personal gear (Android phones, a couple of Windows PCs), and three were routers â all online, all advertising themselves as exit nodes:. <span style="font-size:13px;">(Related: <a href="latest-update-real-time-ai-sound-generation-on-arm-a-personal-too-345240.html" style="color:#2563eb; font-weight:600;">Latest Update: Real-Time AI Sound Generation on Arm: A ...</a>)</span></p>
+<p>There were seven other devices in that same tailnet. A few looked like normal personal gear (Android phones, a couple of Windows PCs), and three were routers â all online, all advertising themselves as exit nodes:.</p>
 <p>According to recent reports, same model, same naming pattern, and a typo (testra) that makes it pretty obvious it was typed by hand. Iâm obviously not publishing the other buyerâs surname, but if you bought a black Telstra 5G Modem 2 from a Slovak seller in early November, go check your router.</p>
 <p>In a recent development, right after saving the logs, I emailed him asking why Tailscale was installed and named telstra-black-[my surname]. Highlights from his replies (translated from Slovak):.</p>
 <p>Firstly, thatâs not my email, and secondly, when you write to someone, you say hello first ;-).</p>
@@ -214,20 +214,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="breaking-cftc-loses-second-bid-to-shield-kalshi-as-new-york-judge-344862.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344862. Breaking: CFTC loses second bid to shield Kalshi as New York judge weighs order with national reach
+        <a href="your-second-phone-case-is-free-during-otterboxs-cyber-week-bogo-s-356245.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356245. Your second phone case is free during Otterbox’s Cyber Week BOGO sale
         </a>
         
-        <a href="second-circuit-clears-amended-dmca-claim-against-openai-to-procee-344631.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344631. Second Circuit Clears Amended DMCA Claim Against OpenAI to Proceed
+        <a href="story-first-tools-second-a-practical-workflow-for-ai-generated-sh-356227.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356227. Story First, Tools Second: A Practical Workflow for AI-Generated Short Dramas
         </a>
         
-        <a href="second-norwegian-energy-company-breached-in-2-days-344629.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344629. Second Norwegian Energy Company Breached in 2 Days
+        <a href="samsungs-second-one-ui-95-beta-is-rolling-out-with-these-fixes-356081.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #356081. Samsung’s second One UI 9.5 beta is rolling out with these fixes
         </a>
         
-        <a href="which-branch-of-your-azure-estate-moved-a-three-level-cost-check--344465.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344465. Which branch of your Azure estate moved? A three-level cost check you can do by hand
+        <a href="latest-update-the-vitamin-d-schedule-that-came-out-ahead-for-slee-355727.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #355727. Latest Update: The Vitamin D Schedule That Came Out Ahead For Sleep
         </a>
         
     </div>
