@@ -151,11 +151,11 @@
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-355857">It has been revealed that chrome 157 implemented text-overflow:  following Firefox 9, which was released in, uhhh… 2011. Safari 27.3 Beta has also shipped it, so we can expect it to be Baseline soon.</p>
 <p>But what does text-overflow:  do, exactly? Well, text-overflow: ellipsis adds an ellipsis (…) to the end of the line box, replacing however many characters it takes up. This is unlike text-overflow: clip (the default value), which adds nothing.</p>
-<p>First, the text must overflow a block container in its inline direction. That’s why I’ve declared inline-size: 170px in that last example, which, assuming that the writing-mode computes to horizontal-tb, determines the width. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-356730.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
+<p>First, the text must overflow a block container in its inline direction. That’s why I’ve declared inline-size: 170px in that last example, which, assuming that the writing-mode computes to horizontal-tb, determines the width. <span style="font-size:13px;">(Related: <a href="tech-report-how-long-prompts-block-other-requests-optimizing-llm--368131.html" style="color:#2563eb; font-weight:600;">Tech Report: How Long Prompts Block Other Requests - Op...</a>)</span></p>
 <p>It has been revealed that next, white-space: nowrap prevents text wrapping, causing overflow whenever there’s no room for the text in the inline direction. Yes, this means that text-overflow is for single-line text (for multi-line text, you want line-clamp).</p>
 <p>The overflow must be set to anything but visible.</p>
 <p>And finally, text-overflow: "—" adds an em dash (—) to the end of the line box while truncating however many characters it takes up.</p>
-<p>Note that the string can be blank (text-overflow: ""). This truncates any overflowing characters without replacing them, unlike the default text-overflow: clip, which can leave fractional characters behind.</p>
+<p>Note that the string can be blank (text-overflow: ""). This truncates any overflowing characters without replacing them, unlike the default text-overflow: clip, which can leave fractional characters behind. <span style="font-size:13px;">(Related: <a href="no-gpu-left-behind-unlocking-efficiency-with-co-located-vllm-in-t-368144.html" style="color:#2563eb; font-weight:600;">No GPU left behind: Unlocking Efficiency with Co-locate...</a>)</span></p>
 <p>It has been revealed that the key is making it obvious that the text is truncated. We can, again, use an em dash as they’re are typically for interruptions and abrupt cut-offs of dialogue.</p>
 <p>There’s text-overflow: "…", but this is pretty much the same thing as text-overflow: ellipsis. However, […] can be used to truncate quotes while signaling that it’s an editorial omission or design decision, not the end of the quoted text. If we want it to be clickable, something akin to [read more] (with the square brackets looking like a makeshift button) is a common format. However, the text-overflow string isn’t clickable, and since square brackets already mean something, I don’t recommend this format.</p>
 <p>Other common bracketed interpolations include [truncated], [sic], [snip], and [excerpt], so text-overflow:  lends itself to more use cases than you might think.</p>
@@ -167,7 +167,7 @@
 <p>Elements that are being scrolled or focused elements with editable content fall back to text-overflow: clip so that owners can see the text in full when trying to interact with it. However, this behavior can differ between browsers.</p>
 <p>text-overflow:  enables us to look beyond ellipses, towards custom strings that indicate why the text was truncated. Also, the single-value syntax respects direction, so it’s logical too.</p>
 <p>It has been revealed that but that’s not all; we also have text-overflow: fade() and] fade on the way. text-overflow: fade(1em) would begin fading the line 1em from the end of the line box whereas text-overflow: fade(10%) would begin fading it 10% from the end, and in any case be completely transparent by the end. text-overflow: fade does the same thing but allows the user agent to determine the value.</p>
-<p>Industry observers note that the line-clamp property is essentially the same as text-overflow, except that it’s for multi-line text. It can, however, only truncate the last line (not the first line), and it doesn’t seem as if it’ll support either fade() or fade. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
+<p>Industry observers note that the line-clamp property is essentially the same as text-overflow, except that it’s for multi-line text. It can, however, only truncate the last line (not the first line), and it doesn’t seem as if it’ll support either fade() or fade.</p>
 <p id="sec-end-355857">Recent findings suggest that either way, once all of their features are supported by web browsers, I think text-overflow and line-clamp will become quite useful. We’ve been playing with line-clamping for a long while now and it’s nice to have new tricks for it.</p>
 <p style="margin-top: 25px;">
 <a href="https://css-tricks.com/css-text-overflow-strings/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
@@ -192,20 +192,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #356732. Industry News: How to generate text: using different decoding methods for language generation with Transformers
+        <a href="textquests-how-good-are-llms-at-text-based-video-games-368086.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #368086. TextQuests: How Good are LLMs at Text-Based Video Games?
         </a>
         
-        <a href="breaking-guiding-text-generation-with-constrained-beam-search-in--356677.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #356677. Breaking: Guiding Text Generation with Constrained Beam Search in 🤗 Transformers
+        <a href="training-design-for-text-to-image-models-lessons-from-ablations-367990.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #367990. Training Design for Text-to-Image Models: Lessons from Ablations
         </a>
         
-        <a href="faster-text-generation-with-tensorflow-and-xla-356630.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #356630. Faster Text Generation with TensorFlow and XLA
+        <a href="breaking-prx-part-3-training-a-text-to-image-model-in-24h-367975.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #367975. Breaking: PRX Part 3 — Training a Text-to-Image Model in 24h!
         </a>
         
-        <a href="mteb-massive-text-embedding-benchmark-356599.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #356599. MTEB: Massive Text Embedding Benchmark
+        <a href="real-life-horse-behind-umamusumes-win-variation-dies-aged-18-367858.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #367858. Real-life horse behind Umamusume’s Win Variation dies aged 18
         </a>
         
     </div>

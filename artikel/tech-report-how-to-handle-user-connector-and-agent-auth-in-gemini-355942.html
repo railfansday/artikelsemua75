@@ -141,8 +141,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p>When using the out-of-the-box Gemini Enterprise web application, identity and access management happen behind the scenes. Employees sign in through Google Identity or Workforce Identity Federation (such as Microsoft Entra ID or Okta), search results automatically respect per-user access controls (ACLs), and third-party login prompts for Federated Connectors or custom agents appear automatically in the chat UI.</p>
-<p>According to recent reports, in practice, however, many enterprises build their own Customer UI to embed Gemini Enterprise into an internal portal, intranet, or line-of-business application. To do this, Customer BE calls the Gemini Enterprise StreamAssist API. <span style="font-size:13px;">(Related: <a href="few-shot-learning-in-practice-gpt-neo-and-the-accelerated-inferen-356710.html" style="color:#2563eb; font-weight:600;">Few-shot learning in practice: GPT-Neo and the 🤗 Accele...</a>)</span></p>
-<p>The moment an application builds a custom UI and calls the StreamAssist API directly, the three authentication flows that the built-in web app handled automatically become the responsibility of Customer UI and Customer BE:.</p>
+<p>According to recent reports, in practice, however, many enterprises build their own Customer UI to embed Gemini Enterprise into an internal portal, intranet, or line-of-business application. To do this, Customer BE calls the Gemini Enterprise StreamAssist API. <span style="font-size:13px;">(Related: <a href="tech-report-dell-enterprise-hub-is-all-you-need-to-build-ai-on-pr-368149.html" style="color:#2563eb; font-weight:600;">Tech Report: Dell Enterprise Hub is all you need to bui...</a>)</span></p>
+<p>The moment an application builds a custom UI and calls the StreamAssist API directly, the three authentication flows that the built-in web app handled automatically become the responsibility of Customer UI and Customer BE:. <span style="font-size:13px;">(Related: <a href="how-to-build-a-unified-lead-tracking-pipeline-for-web-forms-and-p-368123.html" style="color:#2563eb; font-weight:600;">How to Build a Unified Lead Tracking Pipeline for Web F...</a>)</span></p>
 <p>This guide walks through the architecture, component flows, and runnable code for all three layers (Figure 1):.</p>
 <p style="margin-top: 25px;">
 <a href="https://developers.googleblog.com/how-to-handle-user-connector-and-agent-auth-in-gemini-enterprise-with-a-custom-ui/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
@@ -167,20 +167,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="tech-report-introducing-the-newly-introduced-microsoft-iq-putting-356335.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #356335. Tech Report: Introducing the newly introduced Microsoft IQ: Putting your organization’s intelligence to work in every agent
+        <a href="tech-report-dell-enterprise-hub-is-all-you-need-to-build-ai-on-pr-368149.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #368149. Tech Report: Dell Enterprise Hub is all you need to build AI on premises
         </a>
         
-        <a href="how-to-securely-connect-internal-cloud-run-mcp-servers-to-gemini--355918.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #355918. How to securely connect internal Cloud Run MCP servers to Gemini Enterprise
+        <a href="beyond-llms-why-scalable-enterprise-ai-adoption-depends-on-agent--367924.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #367924. Beyond LLMs: Why Scalable Enterprise AI Adoption Depends on Agent Logic
         </a>
         
-        <a href="tech-report-from-files-to-cited-answers-in-one-api-call-managed-i-355895.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #355895. Tech Report: From Files to Cited Answers in One API Call: Managed Ingestion and SearchDocuments in Agent Retrieval
+        <a href="tech-report-gemini-4-neon-pushes-usage-to-all-time-highs-sundar-p-367741.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #367741. Tech Report: Gemini 4 Neon pushes usage to ‘all time highs,’ Sundar Pichai notes
         </a>
         
-        <a href="tech-report-matching-ai-modality-to-user-intent-designing-the-rig-355505.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #355505. Tech Report: Matching AI Modality To User Intent: Designing The Right Interface
+        <a href="tech-report-the-agent-mentioned-it-was-done-the-database-disagree-367713.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #367713. Tech Report: The Agent Mentioned It Was Done. The Database Disagreed.
         </a>
         
     </div>

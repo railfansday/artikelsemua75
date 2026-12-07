@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-355754">According to recent reports, A support copilot sends the same 3,094 tokens of system prompt, tool schemas, policy text and examples on every single request. In the simulation below, that identical traffic costs $1.71 per 1,000 requests under one prompt layout and $13.66 under another. Same model, same token count, no retries, no cache outage — an 8x spread that lives entirely in where you put each string.</p>
-<p>In a recent development, worse: the most expensive layout bills 25% more than turning the cache off. It reads nothing from the cache and still pays the write premium on 11.5 million tokens. And it is what you get from the most natural code shape there is — build a dict, put the timestamp in it, json.dumps, send. <span style="font-size:13px;">(Related: <a href="hugging-face-reads-feb-2021-long-range-transformers-356719.html" style="color:#2563eb; font-weight:600;">Hugging Face Reads, Feb. 2021 - Long-range Transformers...</a>)</span></p>
-<p>Industry observers note that I built a small simulator to measure this instead of arguing about it, then ran the accounting over a log of 11,523 requests the way you would over your own provider usage. Everything below is reproducible in standard-library Python, no API keys, no spend. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
+<p>In a recent development, worse: the most expensive layout bills 25% more than turning the cache off. It reads nothing from the cache and still pays the write premium on 11.5 million tokens. And it is what you get from the most natural code shape there is — build a dict, put the timestamp in it, json.dumps, send. <span style="font-size:13px;">(Related: <a href="industry-news-ai-for-game-development-creating-a-farming-game-in--368157.html" style="color:#2563eb; font-weight:600;">Industry News: AI for Game Development: Creating a Farm...</a>)</span></p>
+<p>Industry observers note that I built a small simulator to measure this instead of arguing about it, then ran the accounting over a log of 11,523 requests the way you would over your own provider usage. Everything below is reproducible in standard-library Python, no API keys, no spend. <span style="font-size:13px;">(Related: <a href="industry-news-welcome-gemma-googles-new-open-llm-368155.html" style="color:#2563eb; font-weight:600;">Industry News: Welcome Gemma - Google’s new open LLM...</a>)</span></p>
 <p>The rules are less mysterious than the marketing suggests, and they are the same shape across providers:.</p>
 <p>Industry observers note that I modelled two profiles, because they fail differently: explicit-5m (write 1.25x, read 0.1x, 5-minute TTL, refreshed on use) and auto-10m (no write premium, read 0.25x, 10-minute TTL). Prices are written in micro-USD per 1,000 tokens so the arithmetic stays integer, and they are assumptions to check against your provider's pricing page, not quotes. The ratios are what matter; the absolute numbers move.</p>
 <p>One prompt shape, measured block by block:.</p>
@@ -204,20 +204,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="industry-news-train-your-first-decision-transformer-356612.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #356612. Industry News: Train your first Decision Transformer
+        <a href="industry-news-everyones-saying-the-same-thing-about-spotify-wrapp-366771.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #366771. Industry News: Everyone's saying the same thing about Spotify Wrapped's Audio Twin feature
         </a>
         
-        <a href="industry-news-testing-access-token-revocation-in-microsoft-entra--355786.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #355786. Industry News: Testing Access Token Revocation in Microsoft Entra ID and Microsoft Graph
+        <a href="industry-news-6-myths-about-max-heart-rate-cyclists-need-to-stop--366554.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #366554. Industry News: 6 Myths About Max Heart Rate Cyclists Need to Stop Believing
         </a>
         
-        <a href="chatgpt-ads-hit-a-3b-run-rate-as-openai8217s-growth-stalls-353222.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #353222. ChatGPT Ads Hit a $3B Run Rate as OpenAI&#8217;s Growth Stalls
+        <a href="breaking-chatgpt-ads-hit-a-3b-run-rate-as-openai8217s-growth-stal-364705.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #364705. Breaking: ChatGPT Ads Hit a $3B Run Rate as OpenAI&#8217;s Growth Stalls
         </a>
         
-        <a href="industry-news-edtech-stakeholders-urge-support-for-e-rate-353128.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #353128. Industry News: Edtech stakeholders urge support for E-Rate
+        <a href="industry-news-steel-solar-panel-frames-hit-the-mainstream-363359.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #363359. Industry News: Steel solar panel frames hit the mainstream
         </a>
         
     </div>

@@ -150,16 +150,16 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-355759">📚 Supabase Security series — read it in full on warrendeleon.com, where new parts land first.</p>
-<p>This post builds the storage client: profile picture upload and delete against Supabase Storage's REST API, with exponential-backoff retry on transient failures. It's part 4 of the Supabase-without-the-SDK series; parts 2 and 3 covered the auth client and the token refresh response interceptor.</p>
+<p>This post builds the storage client: profile picture upload and delete against Supabase Storage's REST API, with exponential-backoff retry on transient failures. It's part 4 of the Supabase-without-the-SDK series; parts 2 and 3 covered the auth client and the token refresh response interceptor. <span style="font-size:13px;">(Related: <a href="breaking-logging-ai-prompts-and-responses-in-java-without-leaking-368128.html" style="color:#2563eb; font-weight:600;">Breaking: Logging AI Prompts and Responses in Java With...</a>)</span></p>
 <p>The rest of the post is what makes that policy work for real uploads: file reading, idempotency on retries, the timeouts, and the error-message mapping.</p>
-<p>Sources indicate that fair question. Both are widely used, both work, and for a generic HTTP client they're the right call. The reason the storage client uses its own loop is narrow: the retry decision is tightly coupled to Supabase-specific 4xx semantics (a 413 from Supabase Storage genuinely won't get better with another attempt, a 422 means a schema problem, a 401 has already been handled by the response interceptor before the retry loop sees it), and the idempotency depends on the x-upsert: true header that only this endpoint understands. A reusable retry library would have you configure all of that anyway. The hand-written version is forty lines, easy to read in a code review, and lives next to the code it serves. If you want a generic policy across many clients, reach for the library. For one tightly-scoped flow, the loop below is the better trade.</p>
+<p>Sources indicate that fair question. Both are widely used, both work, and for a generic HTTP client they're the right call. The reason the storage client uses its own loop is narrow: the retry decision is tightly coupled to Supabase-specific 4xx semantics (a 413 from Supabase Storage genuinely won't get better with another attempt, a 422 means a schema problem, a 401 has already been handled by the response interceptor before the retry loop sees it), and the idempotency depends on the x-upsert: true header that only this endpoint understands. A reusable retry library would have you configure all of that anyway. The hand-written version is forty lines, easy to read in a code review, and lives next to the code it serves. If you want a generic policy across many clients, reach for the library. For one tightly-scoped flow, the loop below is the better trade. <span style="font-size:13px;">(Related: <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-368150.html" style="color:#2563eb; font-weight:600;">Tiny Agents in Python: a MCP-powered agent in ~70 lines...</a>)</span></p>
 <p>Source: src/httpClients/SupabaseStorageClient.ts.</p>
 <p>The setup below was written against:.</p>
 <p>The bucket configuration on the Supabase dashboard:.</p>
-<p>react-native-fs reads the file from the local filesystem and returns its bytes. It's a native module: pod install on iOS, autolinked on Android. base-64 gives you a portable atob for the binary decode; Hermes exposes atob as a global on recent React Native, but the package is the safe fallback when older runtimes are in the matrix. <span style="font-size:13px;">(Related: <a href="hugging-face-reads-feb-2021-long-range-transformers-356719.html" style="color:#2563eb; font-weight:600;">Hugging Face Reads, Feb. 2021 - Long-range Transformers...</a>)</span></p>
+<p>react-native-fs reads the file from the local filesystem and returns its bytes. It's a native module: pod install on iOS, autolinked on Android. base-64 gives you a portable atob for the binary decode; Hermes exposes atob as a global on recent React Native, but the package is the safe fallback when older runtimes are in the matrix.</p>
 <p>Axios and react-native-config carry over from part 2; both clients share them.</p>
 <p>The auth client and the storage client both hit the same Supabase project, but they shouldn't share an Axios instance:.</p>
-<p>Industry observers note that two instances, two configurations. Each one stays simple because it only carries the headers and behaviour appropriate for its own endpoints. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
+<p>Industry observers note that two instances, two configurations. Each one stays simple because it only carries the headers and behaviour appropriate for its own endpoints.</p>
 <p>Recent findings suggest that the 30-second timeout is the only configuration that materially differs from the auth client. Profile picture uploads on a 4G connection routinely take 5–15 seconds; on a degraded connection 25 seconds isn't unreasonable. A 10-second timeout would fail uploads that would have succeeded.</p>
 <p>Recent findings suggest that the token-attachment interceptor mirrors the one in the auth client: read the current access token, attach it as a Bearer header. In production code you'll want to share an in-memory token cache between the two clients (SupabaseAuthClient.getAccessToken() in the live repo) so the Keychain biometric prompt only fires once. The simplified version below reads from SecureStore directly to keep the snippet self-contained.</p>
 <p>The 401 handler is the same shape as the one in the token refresh post, but delegated to the auth client rather than re-implemented:.</p>
@@ -218,6 +218,10 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="industry-news-storage-platform-engineer-at-supabase-364975.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #364975. Industry News: Storage Platform Engineer at Supabase
+        </a>
+        
         <a href="llm-inference-on-edge-a-fun-and-easy-guide-to-run-llms-via-react--355921.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #355921. LLM Inference on Edge: A Fun and Easy Guide to run LLMs via React Native on your Phone!
         </a>
@@ -226,12 +230,8 @@
             📰 #355876. Building an MCP Server for SEO Data: Query Googlebot Logs From Claude or Another AI Client
         </a>
         
-        <a href="storage-platform-engineer-at-supabase-353345.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #353345. Storage Platform Engineer at Supabase
-        </a>
-        
-        <a href="simple-considerations-for-simple-people-building-fancy-neural-net-356720.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #356720. Simple considerations for simple people building fancy neural networks
+        <a href="building-the-hugging-face-mcp-server-368114.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #368114. Building the Hugging Face MCP Server
         </a>
         
     </div>

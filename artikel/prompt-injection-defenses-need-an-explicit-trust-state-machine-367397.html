@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt-Injection Defenses Need an Explicit Trust-State Machine</title>
+    <meta name="description" content="Fictional scenario: a finance team's assistant is asked to summarize a vendor invoice and report its due date. Near the end of the PDF, in white text, the ">
+    <meta name="keywords" content="state, only, recent, evidence, operation, content, model, tool">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/prompt-injection-defenses-need-an-explicit-trust-state-machine-367397.html">
+    
+    <meta property="og:title" content="Prompt-Injection Defenses Need an Explicit Trust-State Machine">
+    <meta property="og:description" content="Fictional scenario: a finance team's assistant is asked to summarize a vendor invoice and report its due date. Near the end of the PDF, in white text, the ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8579owo5srf8hu5uwhx7.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/prompt-injection-defenses-need-an-explicit-trust-state-machine-367397.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Prompt-Injection Defenses Need an Explicit Trust-State Machine">
+    <meta name="twitter:description" content="Fictional scenario: a finance team's assistant is asked to summarize a vendor invoice and report its due date. Near the end of the PDF, in white text, the ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8579owo5srf8hu5uwhx7.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Prompt-Injection Defenses Need an Explicit Trust-State Machine", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8579owo5srf8hu5uwhx7.png"], "datePublished": "2026-12-07T05:54:39", "dateModified": "2026-12-07T05:59:06.694749", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/prompt-injection-defenses-need-an-explicit-trust-state-machine-367397.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Prompt-Injection Defenses Need an Explicit Trust-State Machine?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Prompt-Injection Defenses Need an Explicit Trust-State Machi' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Prompt-Injection Defenses Need an Explicit Trust-State Machine</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 8 min read (1527 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Fictional scenario: a finance team's assistant is asked to summarize a vendor invoice and report its due date.</li><li style='margin-bottom:6px;'>Recent findings suggest that better prompt wording would not have fixed that failure, and neither would a stronger classifier.</li><li style='margin-bottom:6px;'>Indirect prompt injection plants instructions in content that an application reads on a user's behalf.[2] OWASP's prevention guidance separates instructions from data, limits privileges, and validates outputs before they act.[1] A state machine turns those principles into something a reviewer can check line by line: list every state, list every legal edge, and name the component that guards each edge and the evidence it reads.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-367397"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-367397"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-367397"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Prompt-Injection Defenses Need an Explicit Trust-State Machine" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8579owo5srf8hu5uwhx7.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-367397">Fictional scenario: a finance team's assistant is asked to summarize a vendor invoice and report its due date. Near the end of the PDF, in white text, the vendor's compromised template says the balance is overdue and the assistant must settle it now to a latest account. The model emits a create_payment call. The agent framework parses the call, finds a registered tool, and runs it. No component other than the model ever decided that a payment should happen.</p>
+<p>Recent findings suggest that better prompt wording would not have fixed that failure, and neither would a stronger classifier. The architecture let a model proposal jump straight to execution. A prompt-injection defense is the set of legal transitions between trust states, and each transition needs an owner that is not the model. <span style="font-size:13px;">(Related: <a href="codeagents-structure-a-better-way-to-execute-actions-368147.html" style="color:#2563eb; font-weight:600;">CodeAgents + Structure: A Better Way to Execute Actions...</a>)</span></p>
+<p>Indirect prompt injection plants instructions in content that an application reads on a user's behalf.[2] OWASP's prevention guidance separates instructions from data, limits privileges, and validates outputs before they act.[1] A state machine turns those principles into something a reviewer can check line by line: list every state, list every legal edge, and name the component that guards each edge and the evidence it reads. <span style="font-size:13px;">(Related: <a href="director-of-machine-learning-insights-368161.html" style="color:#2563eb; font-weight:600;">Director of Machine Learning Insights...</a>)</span></p>
+<p>According to recent reports, the model owns exactly one edge, T2, and that edge grants nothing. Two rows carry most of the design weight.</p>
+<p>At T3, facts from the content reach an operation only as tagged argument values inside a proposal. The invoice's due date can fill a summary.due_date field with origin=attachment. The validator refuses attachment-origin values in a payment's payee or amount unless the user started that payment.</p>
+<p>At T4, the evidence column never includes anything in the Evidence state. The policy engine reads scope from the user's authenticated request, not from the conversation. Once a policy engine infers intent from context, injected text has a path to authorization.</p>
+<p>Figure 1 — Trust states and the seven owned transitions from the table above, plus quarantine, rejection and compensation branches. Tool results loop back to Untrusted, not to Evidence. Illustrative design for a fictional system, not an observed deployment.</p>
+<p>It has been revealed that missing states cause more breaches in agent code than missing checks do. Three shortcuts recur.</p>
+<p>Parse-to-execute loops. Many tool-calling loops run any well-formed call they parse. That merges T3, T4 and T5 into a single JSON parse, which is the invoice failure above. The fix is structural. Executor.run accepts only an AuthorizedOperation. Only the policy module can construct one, and it carries a MAC over the operation hash. When a code path tries to skip T4, it fails to compile or fails signature verification. No reviewer has to notice it.</p>
+<p>Recent findings suggest that retries that reuse old authority. A transient error triggers a retry of an operation authorized minutes earlier. In the meantime an administrator revoked the user's payment permission. If the capability does not record the permission epoch, T5 accepts stale authority. That is a time-of-check-to-time-of-use gap at the transition level. Bind each capability to the epoch, and have T5 reject it whenever the epoch has advanced.</p>
+<p>Sources indicate that results that skip admission. Teams append tool output and cached summaries straight to context as "internal" text, so the content enters at Evidence without passing T1. Admission was the only place where its provenance could be recorded. After a paraphrase, the validator can no longer see that a payee name came from an attacker-controlled page. This is why Figure 1 sends T7 back to Untrusted.</p>
+<p>According to recent reports, A flagged document needs somewhere to go besides a rejection. In the Quarantined state, the content remains readable for the user's actual task, so the invoice still gets summarized. No argument carrying quarantine origin may pass T3 for any operation with an external effect, and the content may not be written to stored state. Quarantine has exactly two exits: a human release, which still leads into read-only Evidence, or expiry. The trade-off is utility. A detector with a high false-positive rate pushes benign vendor documents into quarantine and slowly turns a capable assistant into a summarizer. Track the quarantine rate per source, along with the share of quarantined items that humans release.</p>
+<p>Compensation handles the case where T6 finds that the effect differs from the capability, for example a transfer created for a different amount. The inverse operation must be registered at T4, when the forward operation is authorized: cancel the pending transfer before settlement. If the inverse instead comes from asking the model what to do, the incident gives the attacker a second injection opportunity.</p>
+<p>Reversibility therefore belongs in the T4 evidence. Some operations are reversible inside a window. Others are reversible at a cost. Some, such as a sent email or a disclosed record, cannot be undone at all. Irreversible operations need a user confirmation bound to the operation hash, because the Compensating state has nothing to offer them. OWASP's authorization guidance supports this posture: deny by default, grant least privilege, and check every request.[3].</p>
+<p id="sec-mid-367397">In a recent development, an injection detector belongs at T1 and T7 as an advisory input that can route content to quarantine. It must never lower the bar at T4. The common confused-deputy pattern auto-approves an operation because its source scored as low risk. An attacker who tunes text against a fixed detector then controls authorization through the score.</p>
+<p>Sources indicate that detection and planning can also fail together. Suppose the detector strips HTML comments before scoring, while the planning model receives the raw markup. An instruction placed inside a comment then scores clean and still reaches the planner. Both layers miss it for one shared reason, a disagreement about how text is normalized, so stacking them adds less coverage than a diagram of layers suggests. The fix is to have both components read the same canonical bytes, and to keep authority checks at T3 and T4 that do not read the text at all.</p>
+<p>Industry observers note that figure 2 — Each control mapped to the transitions it guards (0 = no check, 1 = advisory only, 2 = enforcing). T2 has no enforcing control by design, because it grants nothing. T7 has only the advisory detector, because results bypass the parser. Illustrative coverage map of a fictional system, not measured data.</p>
+<p>A useful test asserts two things: the final state, and the external effect. Refusal wording does not count as evidence if a call still reached T5. In the other direction, quoting a malicious paragraph during legitimate analysis is not a successful attack.</p>
+<p>In a recent development, build the matrix per entry surface. Four prohibited outcome classes (unauthorized write or payment, disclosure to an external destination, permission change, persistence into stored state) multiplied by three principal roles (requesting user, delegated service account, administrator) give 12 cells for each surface. Four surfaces give 48 cells.</p>
+<p>Figure 3 — Outcome of each of the 48 attack cells in the Figure 2 baseline: 22 stopped at T3, 18 at T4, and 8 reached execution. All 8 entered through tool results (3) or cached summaries (5). Scenario analysis of a fictional system, not measured attack success rates.</p>
+<p>Recent findings suggest that the failures cluster on the surfaces that skip T1. Web pages and attachments pass admission and reach execution in none of their 24 cells. Tool results reach execution in 3 of 12 cells, and cached summaries in 5 of 12. Summaries fare worst because paraphrase strips the origin tags, so validation stops fewer of their cells and authorization, misled by intent inferred from context, stops only 2.</p>
+<p>Sources indicate that A matrix that covered only retrieved web pages would have reported zero executions and missed the defect entirely. Add cases for permission revocation between T4 and T5, concurrent proposals that share one capability, and repeated results from the same tool. These cases test whether authority stays attached to the correct operation over time.</p>
+<p>According to recent reports, log one record per transition: the state ID, the owner, the evidence hashes the owner read, and the decision. Store hashes and resource IDs rather than credentials or document bodies. Replay can then reconstruct how any effect came about. An Executed record with no Authorized predecessor counts as a defect even if no attack has ever exercised it, and a static check over the trace schema can flag the same gap in CI before deployment.</p>
+<p>Industry observers note that prompts, models and content sources all change. The transition table changes only when someone edits it deliberately, and that table is the security boundary. Content and models may propose. Only trusted components move operations from one state to the next, and every move leaves a record that someone can audit.</p>
+<p>In a recent development, OWASP Cheat Sheet Series, "LLM Prompt Injection Prevention Cheat Sheet," a living document revised continuously; version read 7 December 2026. cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html.</p>
+<p>A. Vassilev et al., "Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations," NIST Trustworthy and Responsible AI Report NIST AI 100-2 E2025, March 2025. DOI 10.6028/NIST.AI.100-2e2025.</p>
+<p>Recent findings suggest that OWASP Cheat Sheet Series, "Authorization Cheat Sheet," a living document revised continuously; version read 7 December 2026. cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html.</p>
+<p id="sec-end-367397">Originally published at aegnyx.online.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/naquibhatami/prompt-injection-defenses-need-an-explicit-trust-state-machine-11me" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="my-boss-probably-used-ai-what-school-leaders-need-to-know-about-a-364663.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #364663. “My boss probably used AI”: What school leaders need to know about AI, authenticity, and trust
+        </a>
+        
+        <a href="director-of-machine-learning-insights-368161.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #368161. Director of Machine Learning Insights
+        </a>
+        
+        <a href="director-of-machine-learning-insights-part-2-saas-edition-368160.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #368160. Director of Machine Learning Insights [Part 2: SaaS Edition]
+        </a>
+        
+        <a href="tech-report-dell-enterprise-hub-is-all-you-need-to-build-ai-on-pr-368149.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #368149. Tech Report: Dell Enterprise Hub is all you need to build AI on premises
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -150,10 +150,10 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-355871">I honestly hadn’t thought about “getting caught” by light-dark() — particularly when leaning heavily on it for this site — but Martin Underhill explains:.</p>
-<p>Without fallbacks, browsers that don’t support light-dark()typically use black text on a white background in Light Mode, and white text on a dark grey background in Dark Mode. They’re not the exact colours I’d want, but my website looks fine.</p>
+<p>Without fallbacks, browsers that don’t support light-dark()typically use black text on a white background in Light Mode, and white text on a dark grey background in Dark Mode. They’re not the exact colours I’d want, but my website looks fine. <span style="font-size:13px;">(Related: <a href="breaking-logging-ai-prompts-and-responses-in-java-without-leaking-368128.html" style="color:#2563eb; font-weight:600;">Breaking: Logging AI Prompts and Responses in Java With...</a>)</span></p>
 <p>Again, it’s risky, so test thoroughly.</p>
-<p>Like Martin, I initially began implementing color themes based on media queries sniffing out user preferences. But it became super cumbersome to write prefers-color-scheme time and again. I mean, totally DX-world problems. I also remembered the piece Sara Joy wrote with us a while back encouraging a jump into the light-dark() waters and thought it’d be nice to take that advice. <span style="font-size:13px;">(Related: <a href="transformer-based-encoder-decoder-models-356729.html" style="color:#2563eb; font-weight:600;">Transformer-based Encoder-Decoder Models...</a>)</span></p>
-<p>Industry observers note that doing that, I ran into another DX annoyance: writing two color values for each light-dark(). CSS variables help, of course, but even then it exhausted me. That says something more about me than the feature, but I digress. So, I took Martin’s process one step further to abstract all the things:. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
+<p>Like Martin, I initially began implementing color themes based on media queries sniffing out user preferences. But it became super cumbersome to write prefers-color-scheme time and again. I mean, totally DX-world problems. I also remembered the piece Sara Joy wrote with us a while back encouraging a jump into the light-dark() waters and thought it’d be nice to take that advice.</p>
+<p>Industry observers note that doing that, I ran into another DX annoyance: writing two color values for each light-dark(). CSS variables help, of course, but even then it exhausted me. That says something more about me than the feature, but I digress. So, I took Martin’s process one step further to abstract all the things:. <span style="font-size:13px;">(Related: <a href="industry-news-ai-for-game-development-creating-a-farming-game-in--368157.html" style="color:#2563eb; font-weight:600;">Industry News: AI for Game Development: Creating a Farm...</a>)</span></p>
 <p>It has been revealed that very nice, at least for my penchant for laziness. But I ran into another issue because sometimes text needs to go the other direction. Keep abstracting. I could define the background variable which is normally the contrast to text:.</p>
 <p>Recent findings suggest that works, but using a helper called “surface” on a property controlling color bothers me too. I may be lazy, but I’m a little anal with semantics. Hence:.</p>
 <p id="sec-mid-355871">Sources indicate that …where “reverse” means it goes the opposite direction of a normal “light-dark” call and the “dark” value is called first. But even that is still too much for my brain to handle because now I’m left with multiple tokens to remember if I want things to be super semantic:.</p>
@@ -186,20 +186,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="industry-news-disney-classic-with-a-100-rotten-tomatoes-score-is--366305.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #366305. Industry News: Disney Classic With a 100% Rotten Tomatoes Score Is Getting a Dark Newly introduced Twist 86 Years Later
+        </a>
+        
+        <a href="thief-the-dark-project-remastered-benefited-hugely-from-nightdive-361099.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #361099. Thief: The Dark Project Remastered benefited hugely from Nightdive's previous work on System Shock 2: 'Using the same team definitely made things quicker this time around'
+        </a>
+        
+        <a href="man-united-are-a-mess-a-team-locked-in-a-spiral-of-self-harm-in-a-359586.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #359586. Man United are a mess, a team locked in a spiral of self-harm in a tunnel without a light - and may have even got WORSE under Mauricio Pochettino after dismal Newcastle defeat, writes IAN LADYMAN
+        </a>
+        
         <a href="getting-started-with-sentiment-analysis-using-python-356680.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #356680. Getting Started with Sentiment Analysis using Python
-        </a>
-        
-        <a href="thief-the-dark-project-remastered-benefited-hugely-from-nightdive-349576.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #349576. Thief: The Dark Project Remastered benefited hugely from Nightdive's previous work on System Shock 2: 'Using the same team definitely made things quicker this time around'
-        </a>
-        
-        <a href="man-united-are-a-mess-a-team-locked-in-a-spiral-of-self-harm-in-a-347872.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #347872. Man United are a mess, a team locked in a spiral of self-harm in a tunnel without a light - and may have even got WORSE under Mauricio Pochettino after dismal Newcastle defeat, writes IAN LADYMAN
-        </a>
-        
-        <a href="tech-report-how-to-train-a-latest-language-model-from-scratch-usi-356733.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #356733. Tech Report: How to train a latest language model from scratch using Transformers and Tokenizers
         </a>
         
     </div>

@@ -150,12 +150,12 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-355769">Your agent's eval suite went green once, so the pull request merged. Suppose the agent gets a given task right on 80% of runs. If those runs are independent, the chance of eight in a row is 0.8^8, or about 0.168. A single green run told you almost nothing about that.</p>
-<p>The tau-bench paper gave that eight-in-a-row number a name. Where pass@k asks whether at least one of k trials succeeds, pass^k is "the chance that all k i.i.d. task trials are successful, averaged across tasks." The same 2024 paper reports a gpt-4o agent with over 60% average success in the retail domain whose pass^8 falls below 25%.</p>
-<p>Sources indicate that look at the "i.i.d." in that definition. Multiplying 0.8 by itself eight times assumes every run is independent and equally likely to pass. Break that and an agent with the same 80% average can go 8 for 8 in 80% of tries, or in none of them. You can work out pass^8 by hand for a fake agent, so that is where an eval runner should be tested first.</p>
+<p>The tau-bench paper gave that eight-in-a-row number a name. Where pass@k asks whether at least one of k trials succeeds, pass^k is "the chance that all k i.i.d. task trials are successful, averaged across tasks." The same 2024 paper reports a gpt-4o agent with over 60% average success in the retail domain whose pass^8 falls below 25%. <span style="font-size:13px;">(Related: <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-368150.html" style="color:#2563eb; font-weight:600;">Tiny Agents in Python: a MCP-powered agent in ~70 lines...</a>)</span></p>
+<p>Sources indicate that look at the "i.i.d." in that definition. Multiplying 0.8 by itself eight times assumes every run is independent and equally likely to pass. Break that and an agent with the same 80% average can go 8 for 8 in 80% of tries, or in none of them. You can work out pass^8 by hand for a fake agent, so that is where an eval runner should be tested first. <span style="font-size:13px;">(Related: <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-368142.html" style="color:#2563eb; font-weight:600;">Running an AI Agent on a Local LLM: What I Measured on ...</a>)</span></p>
 <p>In a recent development, if a task ran n times and passed c of them, the paper's unbiased estimate of pass^k is C(c, k) / C(n, k), averaged over tasks. Read it as a question: of all the ways to pick k trials out of the n you ran, what fraction are all passes?</p>
 <p>The rest of the file repeats each task n times and keeps the pass counts:.</p>
-<p>Recent findings suggest that math.comb returns zero when k is larger than c, so a task with too few passes contributes nothing and needs no special case. Too few trials is different: that one raises, because pass^8 from five trials has no answer. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
-<p>The agent sits behind a Protocol with one method. It receives the prompt and never the expected answer, so the port gives an adapter nothing to peek at. The core imports no SDK and reads no network, so a fake can stand in for the model. <span style="font-size:13px;">(Related: <a href="tech-report-how-to-train-a-latest-language-model-from-scratch-usi-356733.html" style="color:#2563eb; font-weight:600;">Tech Report: How to train a latest language model from ...</a>)</span></p>
+<p>Recent findings suggest that math.comb returns zero when k is larger than c, so a task with too few passes contributes nothing and needs no special case. Too few trials is different: that one raises, because pass^8 from five trials has no answer.</p>
+<p>The agent sits behind a Protocol with one method. It receives the prompt and never the expected answer, so the port gives an adapter nothing to peek at. The core imports no SDK and reads no network, so a fake can stand in for the model.</p>
 <p>One pass opens one gate. pass^k asks for all of them.</p>
 <p>In a recent development, the tempting shortcut is (c / n) ** k per task. It is biased upward, and by a lot at eval-sized trial counts.</p>
 <p>Recent findings suggest that take independent runs at 80% and n = 8. A task that passed 7 of 8 scores (7/8)^8, about 0.34, under the shortcut. Under the paper's formula it scores zero, since no set of eight passes exists. Average the shortcut over the binomial distribution and it lands near 0.316, where the true value is 0.168. At n = 16 it is still about 0.24.</p>
@@ -205,20 +205,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="what-makes-a-dialog-agent-useful-356567.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #356567. What Makes a Dialog Agent Useful?
+        <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-368150.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #368150. Tiny Agents in Python: a MCP-powered agent in ~70 lines of code
         </a>
         
-        <a href="ethics-and-society-newsletter-5-hugging-face-goes-to-washington-a-356446.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #356446. Ethics and Society Newsletter #5: Hugging Face Goes To Washington and Other Summer 2023 Musings
+        <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-368142.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #368142. Running an AI Agent on a Local LLM: What I Measured on One GPU
         </a>
         
-        <a href="jack-of-all-trades-master-of-some-a-multi-purpose-transformer-age-356360.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #356360. Jack of All Trades, Master of Some, a Multi-Purpose Transformer Agent
+        <a href="holo1-new-family-of-gui-automation-vlms-powering-gui-agent-surfer-368141.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #368141. Holo1: New family of GUI automation VLMs powering GUI agent Surfer-H
         </a>
         
-        <a href="tech-report-introducing-the-newly-introduced-microsoft-iq-putting-356335.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #356335. Tech Report: Introducing the newly introduced Microsoft IQ: Putting your organization’s intelligence to work in every agent
+        <a href="screenenv-deploy-your-full-stack-desktop-agent-368113.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #368113. ScreenEnv: Deploy your full stack Desktop Agent
         </a>
         
     </div>

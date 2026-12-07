@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Remainder Puzzle That Reveals the Chinese Remainder Theorem</title>
+    <meta name="description" content="In a recent development, A sealed box holds fewer than 1,001 counters. Put them in groups of seven and three are left over. Groups of eleven leave five, an">
+    <meta name="keywords" content="modulo, each, recent, remainder, check, moduli, number, which">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/a-remainder-puzzle-that-reveals-the-chinese-remainder-theorem-367412.html">
+    
+    <meta property="og:title" content="A Remainder Puzzle That Reveals the Chinese Remainder Theorem">
+    <meta property="og:description" content="In a recent development, A sealed box holds fewer than 1,001 counters. Put them in groups of seven and three are left over. Groups of eleven leave five, an">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F87oagw4stehmqapz6nw0.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/a-remainder-puzzle-that-reveals-the-chinese-remainder-theorem-367412.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A Remainder Puzzle That Reveals the Chinese Remainder Theorem">
+    <meta name="twitter:description" content="In a recent development, A sealed box holds fewer than 1,001 counters. Put them in groups of seven and three are left over. Groups of eleven leave five, an">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F87oagw4stehmqapz6nw0.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "A Remainder Puzzle That Reveals the Chinese Remainder Theorem", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F87oagw4stehmqapz6nw0.png"], "datePublished": "2026-12-07T05:52:38", "dateModified": "2026-12-07T05:59:07.718338", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/a-remainder-puzzle-that-reveals-the-chinese-remainder-theorem-367412.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding A Remainder Puzzle That Reveals the Chinese Remainder Theorem?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'A Remainder Puzzle That Reveals the Chinese Remainder Theore' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>A Remainder Puzzle That Reveals the Chinese Remainder Theorem</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 8 min read (1527 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, A sealed box holds fewer than 1,001 counters.</li><li style='margin-bottom:6px;'>Written as congruences, the clues are x≡3 (mod 7), x≡5 (mod 11) and x≡9 (mod 13).</li><li style='margin-bottom:6px;'>Existence is the easy part; reconstruction is the real question.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-367412"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-367412"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-367412"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="A Remainder Puzzle That Reveals the Chinese Remainder Theorem" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F87oagw4stehmqapz6nw0.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-367412">In a recent development, A sealed box holds fewer than 1,001 counters. Put them in groups of seven and three are left over. Groups of eleven leave five, and groups of thirteen leave nine. How many counters are in the box?</p>
+<p>Written as congruences, the clues are x≡3 (mod 7), x≡5 (mod 11) and x≡9 (mod 13). No two of these moduli share a factor, and their product is 1,001, so the Chinese remainder theorem guarantees exactly one answer from 0 to 1,000. The numbers stay small enough to check by hand, and none of the modular inverses the solution needs equals 1, so every step does real work.</p>
+<p>Existence is the easy part; reconstruction is the real question. There are two standard reconstructions: Garner's sequential mixed-radix method and the all-at-once selector sum. They return the same number but behave differently in software and hardware. The difference explains why RSA signing gets about four times faster, how a single fault exposes the private key, and why residue-number hardware cannot see its own overflow. <span style="font-size:13px;">(Related: <a href="tech-report-lora-fine-tuning-flux1-dev-on-consumer-hardware-368129.html" style="color:#2563eb; font-weight:600;">Tech Report: (LoRA) Fine-Tuning FLUX.1-dev on Consumer ...</a>)</span></p>
+<p>Start from the first clue, which gives x=3+7t. Substituting into the second clue gives 7t≡2 (mod 11). The inverse of 7 modulo 11 is 8, because 7×8=56=5×11+1. Multiplying both sides by 8 gives t≡16≡5 (mod 11). That pins x to 3+7×5=38 modulo 77.</p>
+<p>According to recent reports, next, x=38+77u must leave 9 modulo 13. Both 38 and 77 leave 12 when divided by 13, so 12+12u≡9, which means 12u≡10 (mod 13). Since 12≡−1, the number 12 is its own inverse, and u≡10×12=120≡3 (mod 13). Therefore x=38+77×3=269.</p>
+<p>According to recent reports, check by division: 269=7×38+3=11×24+5=13×20+9. The box holds 269 counters. Without the size limit, the full solution set is 269+1,001w for any integer w. <span style="font-size:13px;">(Related: <a href="breaking-logging-ai-prompts-and-responses-in-java-without-leaking-368128.html" style="color:#2563eb; font-weight:600;">Breaking: Logging AI Prompts and Responses in Java With...</a>)</span></p>
+<p>The values t=5 and u=3 are not just scratch work. Together with the first remainder, they are the digits of x in a mixed-radix system whose place values are 1, 7 and 77: 269=3+5×7+3×77. Each digit stays below its own modulus (7, 11 and 13). Harvey Garner described this conversion in 1959 for residue-arithmetic hardware [1], and Knuth and the Handbook of Applied Cryptography give it as the standard reconstruction algorithm [2][3]. For k moduli it precomputes only k−1 constants. Here they are 8, the inverse of 7 mod 11, and 12, the inverse of 77 mod 13.</p>
+<p>Sources indicate that figure 1 — Garner's method on the 7, 11, 13 puzzle. Each clue adds one mixed-radix digit and multiplies the period, from 7 to 77 to 1,001. Illustrative derivation: every value is exact arithmetic from the worked puzzle above, not measured data.</p>
+<p>The second construction builds one selector for each modulus: a number that leaves 1 modulo that modulus and 0 modulo the others.</p>
+<p>In a recent development, weight each selector by its remainder and add: 3×715+5×364+9×924=12,281. Subtracting twelve copies of 1,001 leaves 269.</p>
+<p>The same recipe proves the theorem for any pairwise coprime moduli m1,…,mk with product M. Each cofactor M/mi shares no prime with mi, so it has an inverse yi modulo mi. The product ei=(M/mi)·yi therefore leaves 1 modulo mi and 0 modulo every other modulus. Summing ai·ei over all i produces any remainder vector you choose, which proves existence.</p>
+<p>Industry observers note that uniqueness comes from divisibility. If x and y satisfy every clue, then each mi divides x−y. Because the moduli are pairwise coprime, M also divides x−y, so two solutions between 0 and M−1 must be equal. The map from residues modulo M to remainder vectors is therefore injective. Both sides have M elements, so the map is a bijection [2].</p>
+<p>The two constructions make different trade-offs:.</p>
+<p>Recent findings suggest that both methods do their precomputation once per set of moduli. After that, each fresh remainder vector costs only multiplications and reductions, with no fresh extended-Euclid runs. The real choice is between wide arithmetic that parallelizes and narrow arithmetic that runs in sequence.</p>
+<p>Sources indicate that an RSA private-key operation computes s=m^d mod N, where N=pq. The CRT version replaces it with two smaller exponentiations: s1=m^dP mod p and s2=m^dQ mod q, where dP=d mod (p−1) and dQ=d mod (q−1). It then combines the two halves. PKCS #1 v2.2 specifies the combining step as h=qInv×(s1−s2) mod p and s=s2+q×h [4]. That is Garner's method with two moduli: s2 is the low digit and h is the high digit.</p>
+<p id="sec-mid-367412">A fictional toy key, far too small for real use, makes this concrete. Take p=11 and q=13, so N=143, and choose e=7. Then d=103, because 7×103=721=6×120+1. This gives dP=3, dQ=7 and qInv=6, since 13×6=78=7×11+1.</p>
+<p>In a recent development, to sign m=5, compute s1=5³ mod 11=4 and s2=5⁷ mod 13=8. Then h=6×(4−8) mod 11=9, so s=8+13×9=125. Raising 125 to the 7th power modulo 143 returns 5, so the signature verifies.</p>
+<p>Industry observers note that for a 2048-bit modulus, plain square-and-multiply averages 1.5 multiplications per exponent bit, which comes to 3,072 full-size modular multiplications. Each CRT half needs 1,536 multiplications on operands half as long. Under schoolbook multiplication, a half-length product costs one quarter as much, so each half is worth 384 full-size multiplications and the pair costs 768. The model predicts a fourfold saving. Faster multiplication algorithms reduce that ratio, so benchmark the target library before quoting a speedup.</p>
+<p>Sources indicate that splitting the signature in two also creates the best-known fault attack on RSA. Boneh, DeMillo and Lipton revealed in 1997 that when a fault corrupts only one CRT half, the output stays correct modulo one prime and becomes wrong modulo the other [5].</p>
+<p>In the toy key, suppose a voltage glitch changes s1 to 5 while s2 stays 8. Recombination then gives h=6×(5−8) mod 11=4 and s′=8+13×4=60. The correct signature, 125, and the faulty one, 60, differ by 65=5×13. Since gcd(65,143)=13, the attacker now knows q.</p>
+<p>Recent findings suggest that lenstra's refinement does not even need the correct signature [6]. The value s′⁷−5 is divisible by 13 but not by 11, so gcd(s′^e−m, N) also returns 13. With a deterministic encoding such as PKCS #1 v1.5, the attacker knows m exactly. One faulty signature on a known message is then enough.</p>
+<p>Recent findings suggest that the countermeasure is to verify each signature before releasing it: check that s^e≡m (mod N). With e=65537=2¹⁶+1, the check costs 16 squarings and one multiplication, 17 full-size multiplications on top of the 768 for signing. The PKCS #1 RSAPrivateKey structure already stores the public exponent, so the check needs no extra key material [4].</p>
+<p>In a recent development, the check itself must resist faults, because an attacker who can glitch arithmetic can often glitch the branch that tests the result. Randomized encodings such as RSASSA-PSS hide the exact encoded message. That blocks Lenstra's gcd, but it does not make the check optional.</p>
+<p>Industry observers note that figure 2 — Cost of one 2048-bit RSA private operation, counted in full-size modular multiplications under the schoolbook model above: 3,072 without CRT, 768 with CRT, and 785 with CRT plus the e=65537 check. Illustrative operation-count model, not measured timings or benchmark data.</p>
+<p>A residue number system (RNS) stores each number as its vector of remainders and computes on each channel separately. With moduli 7, 11 and 13, the number 40 is stored as (5,7,1) and 30 as (2,8,4). Multiplying channel by channel gives (10 mod 7, 56 mod 11, 4 mod 13)=(3,1,4). No carry passes between channels, which is why RNS suits parallel signal-processing and cryptographic hardware.</p>
+<p>But 40×30=1,200, which exceeds 1,001, and (3,1,4) is also the remainder vector of 199. Nothing in the residues signals the wraparound. Detecting overflow, comparing sizes and determining sign all require magnitude, and residues hide magnitude.</p>
+<p>Mixed-radix digits bring it back. 199 has digits (3,6,2), because 199=3+6×7+2×77, while 269 has digits (3,5,3). Compare from the most significant digit: 3 beats 2, so 269 is larger, even though its middle digit is smaller.</p>
+<p>A redundant fourth modulus, 17, detects overflow. The true product, 1,200, leaves 10 modulo 17, but the reconstructed value 199 leaves 12. Reconstruct from the three main channels, reduce the result modulo 17, and the mismatch flags the overflow. The check costs a sequential Garner pass, which gives back part of the carry-free advantage. RNS designs therefore batch many operations between conversions and size the range so intermediate products stay below it.</p>
+<p>In a recent development, figure 3 — Products 30×k computed exactly and in the 7, 11, 13 residue system. The two agree up to 990. At 1,020 they split, because the residues report 19, and later 199 for 1,200 and 499 for 1,500. Illustrative exact residue computation, not measured data.</p>
+<p>According to recent reports, the box contains 269 counters. The two routes to that answer separate a proof from an engineering choice. The selector sum proves that every remainder vector has exactly one answer, but its running totals overshoot the range. Garner's method keeps every step small and produces mixed-radix digits that carry magnitude. RSA uses that step to cut modeled signing cost fourfold. The same step leaks a prime when one half is faulty, unless the result is verified before release. An RNS needs the same conversion to notice that 1,200 has become 199.</p>
+<p id="sec-end-367412">Originally published at aegnyx.fun.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/naquibhatami/a-remainder-puzzle-that-reveals-the-chinese-remainder-theorem-18b2" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="ninja-reveals-end-to-regular-streaming-to-focus-on-raising-his-da-367845.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #367845. Ninja reveals end to regular streaming to focus on raising his daughter
+        </a>
+        
+        <a href="taiwan-flag-in-a-gta-6-auto-shop-angers-chinese-gamers-367788.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #367788. Taiwan flag in a GTA 6 auto shop angers Chinese gamers
+        </a>
+        
+        <a href="what-ai-phone-answering-gets-wrong-about-chinese-takeout-restaura-367402.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #367402. What AI phone answering gets wrong about Chinese takeout restaurants
+        </a>
+        
+        <a href="this-feeling-reveals-your-most-authentic-self-m-367154.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #367154. This Feeling Reveals Your Most Authentic Self (M)
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

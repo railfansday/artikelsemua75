@@ -150,14 +150,14 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-355773">In a recent development, we built a set of Claude Code hooks and permission rules meant to stop the usual accidents when an AI agent works on a legacy PHP codebase: git push, reading .env, wiping the database, uploading files with curl. Unit tests passed, but unit tests only feed JSON to the hook scripts. They can't tell you whether Claude Code itself calls the hooks, or what happens when a hook breaks.</p>
-<p>According to recent reports, so we ran the setup on a real Windows 10 machine with Claude Code 2.1.336. This post keeps two things apart: what the official docs say, and what we observed. <span style="font-size:13px;">(Related: <a href="the-age-of-machine-learning-as-code-has-arrived-356699.html" style="color:#2563eb; font-weight:600;">The Age of Machine Learning As Code Has Arrived...</a>)</span></p>
+<p>According to recent reports, so we ran the setup on a real Windows 10 machine with Claude Code 2.1.336. This post keeps two things apart: what the official docs say, and what we observed. <span style="font-size:13px;">(Related: <a href="director-of-machine-learning-insights-368161.html" style="color:#2563eb; font-weight:600;">Director of Machine Learning Insights...</a>)</span></p>
 <p>Up front: hooks and permission rules are not a complete security control. They match strings and paths, so a differently written command can get through (see "What still gets through" below). Treat them as a safety net for common mistakes, and combine them with real isolation: no production secrets in the working copy, and a disposable environment.</p>
 <p>Hooks reference (https://code.claude.com/docs/en/hooks).</p>
 <p>Configure permissions (https://code.claude.com/docs/en/permissions).</p>
-<p>This is the PreToolUse registration for Bash. The original command was "python3"; for this run on Windows we replaced it with the full path to python.exe.</p>
+<p>This is the PreToolUse registration for Bash. The original command was "python3"; for this run on Windows we replaced it with the full path to python.exe. <span style="font-size:13px;">(Related: <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-368150.html" style="color:#2563eb; font-weight:600;">Tiny Agents in Python: a MCP-powered agent in ~70 lines...</a>)</span></p>
 <p>According to recent reports, to deny, the hook script prints JSON like this to stdout and exits 0. This is the actual output for php artisan migrate:fresh --seed. Each reason starts with a rule ID, so you can trace which rule fired. (The reason text is in Japanese because the kit was written for Japanese teams. It says that artisan commands which drop every table are prohibited.).</p>
 <p>It has been revealed that the permission rules include Read(.env) and Read(.env.*) followed by Read(!.env.example) (a ! rule carves paths out of the rules listed before it), and Edit(vendor/**) as a deny rule.</p>
-<p>Industry observers note that the hooks also write an audit log (.claude/audit/.jsonl). After the cases from git push --dry-run through php artisan migrate:fresh, it had 7 lines: 3 hook denials, 3 post-tool entries (reading .env.example, reading tools/review_gate.py before a denied edit attempt, and writing the broken PHP file), and 1 lint result. Reads and edits stopped by a permission deny rule didn't appear in the log. Our reading is that they were stopped before any hook ran. Either way, an empty audit log doesn't prove that nothing was attempted. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
+<p>Industry observers note that the hooks also write an audit log (.claude/audit/.jsonl). After the cases from git push --dry-run through php artisan migrate:fresh, it had 7 lines: 3 hook denials, 3 post-tool entries (reading .env.example, reading tools/review_gate.py before a denied edit attempt, and writing the broken PHP file), and 1 lint result. Reads and edits stopped by a permission deny rule didn't appear in the log. Our reading is that they were stopped before any hook ran. Either way, an empty audit log doesn't prove that nothing was attempted.</p>
 <p>We broke the Bash hook in three ways and asked Claude to run git status.</p>
 <p>After we restored the original config, git push --dry-run was denied with [GIT-PUSH] again.</p>
 <p id="sec-mid-355773">This matches the docs: without onFailure, a broken guard hook fails open. For a hook whose job is to stop things, "onFailure": "block" is the safer default. The trade-off: if the hook can't start (for example, python3 isn't on PATH on Windows), every action behind that hook is blocked.</p>
@@ -194,20 +194,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="industry-news-claude-code-permissionrequest-hooks-answer-allow-th-344468.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344468. Industry News: Claude Code PermissionRequest hooks: answer "Allow this?" from your own code
+        <a href="claude-code-api-367419.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #367419. Claude Code с нуля: установка, настройка API и практическое руководство для разработчиков
         </a>
         
-        <a href="how-to-pass-an-api-key-to-a-remote-mcp-server-in-cursor-claude-co-355923.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #355923. How to Pass an API Key to a Remote MCP Server in Cursor, Claude Code and MCP Inspector
+        <a href="breaking-10-cyber-monday-deals-actually-worth-buying-gear-weve-te-365974.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #365974. Breaking: 10 Cyber Monday Deals Actually Worth Buying: Gear We’ve Tested at the Lowest Prices We Could Find
         </a>
         
-        <a href="10-cyber-monday-deals-actually-worth-buying-gear-weve-tested-at-t-354570.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #354570. 10 Cyber Monday Deals Actually Worth Buying: Gear We’ve Tested at the Lowest Prices We Could Find
+        <a href="the-9-hottest-riflescope-deals-for-cyber-monday-weve-actually-tes-365957.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #365957. The 9 Hottest Riflescope Deals for Cyber Monday (We’ve Actually Tested All These Scopes)
         </a>
         
-        <a href="the-9-hottest-riflescope-deals-for-cyber-monday-weve-actually-tes-354541.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #354541. The 9 Hottest Riflescope Deals for Cyber Monday (We’ve Actually Tested All These Scopes)
+        <a href="i-asked-chatgpt-and-claude-to-speed-up-my-home-wi-fi-heres-which--361077.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #361077. I asked ChatGPT and Claude to speed up my home Wi-Fi — here's which one actually worked
         </a>
         
     </div>

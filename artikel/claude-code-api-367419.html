@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code с нуля: установка, настройка API и практическое руководство для разработчиков</title>
+    <meta name="description" content="Claude Code — это AI-агент для программирования, разработанный компанией Anthropic. Он работает преимущественно через терминал и позволяет взаимодействоват">
+    <meta name="keywords" content="claude, code, anthropic, messages, rukod, windows, linux, openai">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/claude-code-api-367419.html">
+    
+    <meta property="og:title" content="Claude Code с нуля: установка, настройка API и практическое руководство для разработчиков">
+    <meta property="og:description" content="Claude Code — это AI-агент для программирования, разработанный компанией Anthropic. Он работает преимущественно через терминал и позволяет взаимодействоват">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F0b8qvjm7bedkbvljk43z.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/claude-code-api-367419.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Claude Code с нуля: установка, настройка API и практическое руководство для разработчиков">
+    <meta name="twitter:description" content="Claude Code — это AI-агент для программирования, разработанный компанией Anthropic. Он работает преимущественно через терминал и позволяет взаимодействоват">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F0b8qvjm7bedkbvljk43z.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Claude Code с нуля: установка, настройка API и практическое руководство для разработчиков", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F0b8qvjm7bedkbvljk43z.png"], "datePublished": "2026-12-07T05:52:25", "dateModified": "2026-12-07T05:59:08.208855", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/claude-code-api-367419.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Claude Code с нуля: установка, настройка API и практическое руководство для разр?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in AI & Tech originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Claude Code с нуля: установка, настройка API и практическое ' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the AI & Tech section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Claude Code с нуля: установка, настройка API и практическое руководство для разработчиков</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 7 min read (1452 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Claude Code — это AI-агент для программирования, разработанный компанией Anthropic.</li><li style='margin-bottom:6px;'>В отличие от обычных инструментов автодополнения кода, Claude Code способен анализировать структуру проекта, читать и изменять файлы, выполнять команды, запускать тесты и помогать находить ошибки.</li><li style='margin-bottom:6px;'>Например, если попросить его исправить проблему в модуле авторизации, он может:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-367419"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-367419"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-367419"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Claude Code с нуля: установка, настройка API и практическое руководство для разработчиков" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F0b8qvjm7bedkbvljk43z.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-367419">Claude Code — это AI-агент для программирования, разработанный компанией Anthropic. Он работает преимущественно через терминал и позволяет взаимодействовать с искусственным интеллектом непосредственно в процессе разработки.</p>
+<p>В отличие от обычных инструментов автодополнения кода, Claude Code способен анализировать структуру проекта, читать и изменять файлы, выполнять команды, запускать тесты и помогать находить ошибки.</p>
+<p>Например, если попросить его исправить проблему в модуле авторизации, он может:.</p>
+<p>Такой подход называется Agentic Coding — разработкой программного обеспечения с использованием AI-агентов.</p>
+<p>Основные возможности Claude Code:.</p>
+<p>Claude Code можно использовать в проектах на Python, Go, JavaScript, TypeScript, Java и других языках программирования. <span style="font-size:13px;">(Related: <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-368150.html" style="color:#2563eb; font-weight:600;">Tiny Agents in Python: a MCP-powered agent in ~70 lines...</a>)</span></p>
+<p>Чтобы правильно настроить API и эффективно использовать Claude Code, полезно понимать его архитектуру.</p>
+<p>В упрощённом виде система состоит из нескольких основных компонентов.</p>
+<p>Разработчик вводит задачу на естественном языке непосредственно в терминале.</p>
+<p>Claude Code анализирует запрос, определяет необходимые действия и выбирает подходящие инструменты.</p>
+<p>According to recent reports, 3. Уровень взаимодействия с моделью.</p>
+<p>Claude Code отправляет модели контекст задачи и необходимые данные через API.</p>
+<p>Модель возвращает текстовый ответ или инструкции для вызова инструментов.</p>
+<p>Industry observers note that 4. Локальное выполнение операций. <span style="font-size:13px;">(Related: <a href="industry-news-ai-for-game-development-creating-a-farming-game-in--368157.html" style="color:#2563eb; font-weight:600;">Industry News: AI for Game Development: Creating a Farm...</a>)</span></p>
+<p>Когда требуется прочитать файл, изменить исходный код или выполнить команду, Claude Code использует соответствующие инструменты и передаёт результаты обратно модели.</p>
+<p>В результате формируется следующий цикл:.</p>
+<p>Таким образом, Claude Code — это не просто клиент для генерации текста, а инструмент, объединяющий возможности языковой модели и локальное выполнение операций.</p>
+<p>Claude Code поддерживает macOS, Linux и Windows.</p>
+<p>Для установки рекомендуется использовать официальный установщик.</p>
+<p>После завершения установки проверьте версию:.</p>
+<p>Пользователи macOS также могут установить Claude Code через Homebrew:.</p>
+<p>Если терминал не распознаёт команду claude, проверьте, добавлен ли каталог установки в системную переменную PATH.</p>
+<p>Откройте PowerShell и выполните:.</p>
+<p>После установки откройте новое окно PowerShell:.</p>
+<p>Для работы с инструментами Bash в Windows рекомендуется установить Git for Windows.</p>
+<p>Также можно использовать WSL и запускать Claude Code непосредственно в Linux-окружении.</p>
+<p>Команда claude doctor помогает проверить состояние установки и выявить распространённые проблемы окружения.</p>
+<p>По умолчанию Claude Code может использовать модели через инфраструктуру Anthropic.</p>
+<p>Однако в некоторых случаях разработчикам удобнее подключаться к моделям через стороннего API-провайдера. Это позволяет централизованно управлять API-ключами, доступными моделями и расходами.</p>
+<p>Например, можно использовать RuKod AI для доступа к поддерживаемым моделям через единый API-интерфейс.</p>
+<p>Здесь важно учитывать один технический момент:.</p>
+<p>Claude Code использует протокол Anthropic Messages API, а не OpenAI Responses API.</p>
+<p>Поэтому API-провайдер должен поддерживать совместимый интерфейс Anthropic Messages API.</p>
+<p>Само по себе наличие OpenAI-совместимого API ещё не означает, что сервис сможет работать с Claude Code.</p>
+<p>Перейдите на платформу RuKod AI:.</p>
+<p>После регистрации и входа в аккаунт:.</p>
+<p>Перед настройкой также необходимо получить точный адрес Anthropic-совместимого API и узнать требования к авторизации.</p>
+<p>Claude Code позволяет задавать адрес API и параметры авторизации через переменные окружения.</p>
+<p>Ниже приведён пример настройки для API с авторизацией через Bearer Token.</p>
+<p>Если провайдер требует заголовок x-api-key, а не Authorization: Bearer, следует использовать предусмотренный для этого механизм ANTHROPIC_API_KEY.</p>
+<p>Не рекомендуется одновременно задавать разные способы авторизации без необходимости: это может привести к конфликтам при выборе учётных данных.</p>
+<p>According to recent reports, важно: ANTHROPIC_BASE_URL должен соответствовать фактической структуре API, используемой Claude Code. Не следует самостоятельно добавлять или удалять /v1/messages без проверки документации провайдера.</p>
+<p>Если не хочется задавать переменные при каждом запуске терминала, их можно добавить в конфигурацию оболочки.</p>
+<p>Для Linux с Bash можно использовать файл:.</p>
+<p>В Windows PowerShell пользовательские переменные окружения можно сохранить следующим образом:.</p>
+<p>Для API-ключа можно использовать аналогичный механизм.</p>
+<p>После изменения настроек откройте новое окно терминала.</p>
+<p>Важно: не сохраняйте реальные API-ключи в публичных репозиториях Git и не добавляйте их в файлы конфигурации, предназначенные для совместного использования.</p>
+<p>Перед запуском Claude Code рекомендуется отдельно проверить доступность API.</p>
+<p>Это позволит понять, связана ли проблема с API-провайдером или с конфигурацией самого Claude Code.</p>
+<p>В следующих примерах используется формат Anthropic Messages API.</p>
+<p>Пример отправки запроса к модели:.</p>
+<p>В этом примере используются следующие параметры:.</p>
+<p>Здесь /v1/messages используется как пример стандартного маршрута Anthropic API.</p>
+<p>Если провайдер использует другую структуру адресов, необходимо следовать его документации.</p>
+<p>Потоковый режим позволяет получать ответ постепенно, не дожидаясь завершения всей генерации.</p>
+<p>При корректной работе сервер передаёт события через SSE (Server-Sent Events).</p>
+<p>Для работы Claude Code недостаточно обычной генерации текста. Модель также должна поддерживать структурированные вызовы инструментов.</p>
+<p>Проверить эту возможность можно с помощью следующего запроса:.</p>
+<p>Если модель решит использовать инструмент, в ответе обычно появится блок содержимого типа tool_use.</p>
+<p>Такой тест позволяет предварительно проверить поддержку механизма вызова инструментов.</p>
+<p>Однако успешный ответ на один тестовый запрос ещё не гарантирует полной совместимости со всеми инструментами, потоковыми событиями и дополнительными функциями Claude Code.</p>
+<p id="sec-mid-367419">После настройки переменных окружения и проверки API можно приступать к работе.</p>
+<p>Перейдите в директорию проекта:.</p>
+<p>После запуска рекомендуется проверить состояние текущей сессии.</p>
+<p>Показывает информацию о текущей сессии и её настройках.</p>
+<p>Помогает диагностировать проблемы с окружением.</p>
+<p>Создаёт начальный файл инструкций проекта CLAUDE.md.</p>
+<p>После запуска Claude Code можно отправить следующую задачу:.</p>
+<p>Claude Code изучит доступные файлы и подготовит описание структуры приложения.</p>
+<p>Такой подход позволяет сначала оценить предлагаемые изменения, а затем разрешить агенту приступить к работе.</p>
+<p>При работе с AI-агентом важно, чтобы он понимал архитектуру приложения, используемые технологии и правила разработки.</p>
+<p>Если каждый раз описывать всё это заново, приходится тратить дополнительные токены и время.</p>
+<p>Для решения этой задачи Claude Code использует файл CLAUDE.md.</p>
+<p>Создайте его в корневой директории проекта:.</p>
+<p>При работе над проектом Claude Code сможет использовать эти инструкции как дополнительный контекст.</p>
+<p>В результате разработчику не придётся постоянно повторять одни и те же требования.</p>
+<p>It has been revealed that важно понимать, что CLAUDE.md — это файл инструкций, а не механизм безопасности. Реальные ограничения на доступ к файлам и выполнение команд необходимо настраивать отдельно через систему разрешений Claude Code.</p>
+<p>При использовании Claude Code стоимость работы зависит от выбранной модели, количества входных и выходных токенов, а также условий тарификации конкретного API-провайдера.</p>
+<p>В процессе работы AI-агента расходуются токены не только на запросы пользователя, но и на:.</p>
+<p>Поэтому даже одна сложная задача может включать несколько обращений к модели.</p>
+<p>Рассмотрим основные способы оптимизации.</p>
+<p>Чёткое ограничение области работы помогает избежать чтения большого количества ненужных файлов.</p>
+<p>Запишите в CLAUDE.md основные сведения о проекте:.</p>
+<p>Это позволяет сократить количество повторяющихся инструкций.</p>
+<p>В длительных сессиях история диалога может становиться достаточно большой.</p>
+<p>Для сжатия контекста можно использовать:.</p>
+<p>Claude Code подготовит сокращённое представление предыдущего взаимодействия.</p>
+<p>Если предыдущая история больше не нужна, можно начать новую сессию:.</p>
+<p>Не рекомендуется поручать агенту разработку всей системы одним запросом.</p>
+<p>Лучше разделить работу на отдельные этапы:.</p>
+<p>Такой подход позволяет контролировать изменения и уменьшать количество ненужных повторных операций.</p>
+<p>Не для каждой задачи нужна наиболее мощная модель.</p>
+<p>При этом необходимо учитывать совместимость выбранной модели с Claude Code и поддерживаемыми инструментами.</p>
+<p>Рекомендуется регулярно анализировать:.</p>
+<p>Важно учитывать не только стоимость одного запроса, но и общую стоимость выполнения задачи.</p>
+<p>Не выводите настоящий API-ключ в открытый терминал, логи или скриншоты.</p>
+<p>Проверьте доступность модели и настройки учётной записи.</p>
+<p>Не используйте адреса OpenAI /chat/completions или /responses вместо Anthropic Messages API.</p>
+<p>Обычно она означает превышение допустимого количества запросов или установленного лимита использования токенов.</p>
+<p>Проверьте идентификатор модели.</p>
+<p>Некоторые API-провайдеры используют собственные названия моделей, которые могут отличаться от официальных идентификаторов Anthropic.</p>
+<p>Если модель отвечает на обычные текстовые запросы, но Claude Code не может выполнять операции, возможны следующие причины:.</p>
+<p>В такой ситуации необходимо проверять именно совместимость Anthropic Messages API, а не только возможность получения обычного текстового ответа.</p>
+<p>При регулярном использовании AI-инструментов разработчикам важно учитывать не только возможности моделей, но и стоимость API, удобство подключения и контроль расходов.</p>
+<p>RuKod AI предоставляет единую платформу для доступа к поддерживаемым AI-моделям через API.</p>
+<p>Основные особенности платформы:.</p>
+<p>1. Цены на уровне официальных API.</p>
+<p>Платформа ориентируется на соответствие ценам официальных API. Актуальные тарифы и условия для конкретных моделей следует проверять на сайте.</p>
+<p>Стоимость использования зависит от выбранной модели и фактического потребления токенов.</p>
+<p>Sources indicate that 3. Оплата по факту использования.</p>
+<p>Разработчик оплачивает фактический объём потребления API без необходимости оформлять отдельную фиксированную подписку ради каждого запроса.</p>
+<p>4. Единая точка доступа к моделям.</p>
+<p>Платформа позволяет работать с поддерживаемыми моделями через единый API-сервис.</p>
+<p>Для пользователей Claude Code особенно важно предварительно проверить поддержку Anthropic Messages API, потоковой передачи событий и вызова инструментов.</p>
+<p>Конкретные адреса конечных точек, способы авторизации, доступные модели и поддерживаемые протоколы необходимо проверять в актуальной документации платформы.</p>
+<p>Claude Code — это не просто инструмент для генерации программного кода, а полноценный AI-агент, способный анализировать проекты, работать с файлами, выполнять команды и проверять результаты изменений.</p>
+<p>При правильной настройке API его можно интегрировать в повседневный процесс разработки и использовать для решения самых разных задач:.</p>
+<p>В этом руководстве мы рассмотрели установку Claude Code на macOS, Linux и Windows, настройку API, проверку запросов через curl, практические сценарии разработки, использование CLAUDE.md и методы сокращения расходов на токены.</p>
+<p>Если вы планируете регулярно использовать AI-агентов в разработке, стоит заранее продумать архитектуру подключения моделей, управление API-ключами и контроль потребления.</p>
+<p>RuKod AI предлагает единый API-доступ к поддерживаемым моделям, прозрачную тарификацию и оплату по фактическому использованию.</p>
+<p>It has been revealed that ruKod AI — Code. Intelligence. Future.</p>
+<p>Официальный сайт: https://api.rukodai.com.</p>
+<p id="sec-end-367419">Примечание: Claude Code является продуктом компании Anthropic. RuKod AI — независимая технологическая платформа, не являющаяся официальным представителем, партнёром или аффилированным лицом Anthropic, OpenAI и других поставщиков AI-моделей. Все товарные знаки и названия продуктов принадлежат соответствующим правообладателям.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/jack0071/claude-code-s-nulia-ustanovka-nastroika-api-i-praktichieskoie-rukovodstvo-dlia-razrabotchikov-njb" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-to-pass-an-api-key-to-a-remote-mcp-server-in-cursor-claude-co-355923.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #355923. How to Pass an API Key to a Remote MCP Server in Cursor, Claude Code and MCP Inspector
+        </a>
+        
+        <a href="insider-used-claude-to-copy-danish-startup-floats-code-bloomberg--360644.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #360644. Insider used Claude to copy Danish startup Float’s code, Bloomberg notes
+        </a>
+        
+        <a href="do-claude-code-hooks-actually-block-on-windows-we-tested-pretoolu-355773.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #355773. Do Claude Code hooks actually block on Windows? We tested PreToolUse and onFailure on v2.1.336
+        </a>
+        
+        <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-368150.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #368150. Tiny Agents in Python: a MCP-powered agent in ~70 lines of code
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

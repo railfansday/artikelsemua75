@@ -152,10 +152,10 @@
 <p id="sec-start-355923">Stay up to date with AI tools, model releases, and developer workflows that matter.</p>
 <p>Sources indicate that weekly. Free. One click to leave.</p>
 <p>7 Day Free Trial. Cancel Anytime.</p>
-<p>It has been revealed that A remote MCP server that needs an API key almost always expects it in an HTTP header, usually Authorization: Bearer . Every client lets you set that header, but each one uses its own config file and its own syntax for reading the key from an environment variable. Get the syntax slightly wrong and the client sends an empty or literal value, the server answers 401, and the client only tells you the connection failed. <span style="font-size:13px;">(Related: <a href="tech-report-fine-tuning-clip-with-remote-sensing-satellite-images-356700.html" style="color:#2563eb; font-weight:600;">Tech Report: Fine tuning CLIP with Remote Sensing (Sate...</a>)</span></p>
+<p>It has been revealed that A remote MCP server that needs an API key almost always expects it in an HTTP header, usually Authorization: Bearer . Every client lets you set that header, but each one uses its own config file and its own syntax for reading the key from an environment variable. Get the syntax slightly wrong and the client sends an empty or literal value, the server answers 401, and the client only tells you the connection failed.</p>
 <p>The rest of this guide walks through each client, the mistakes that produce a 401, and what to do with the key once it works.</p>
-<p>Industry observers note that the examples connect to a placeholder Streamable HTTP server at https://mcp.example.com/mcp that authenticates with a bearer key, which is how most hosted MCP servers work. Swap in your own server's URL and header name if it differs. Some servers use X-API-Key instead of Authorization; the client syntax stays the same. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
-<p>Industry observers note that when a client fails to connect, you can't tell whether the key is wrong or the client never sent it. Take the client out of the picture first. Export the key in your shell and send an initialize request with curl:.</p>
+<p>Industry observers note that the examples connect to a placeholder Streamable HTTP server at https://mcp.example.com/mcp that authenticates with a bearer key, which is how most hosted MCP servers work. Swap in your own server's URL and header name if it differs. Some servers use X-API-Key instead of Authorization; the client syntax stays the same. <span style="font-size:13px;">(Related: <a href="industry-news-ai-for-game-development-creating-a-farming-game-in--368157.html" style="color:#2563eb; font-weight:600;">Industry News: AI for Game Development: Creating a Farm...</a>)</span></p>
+<p>Industry observers note that when a client fails to connect, you can't tell whether the key is wrong or the client never sent it. Take the client out of the picture first. Export the key in your shell and send an initialize request with curl:. <span style="font-size:13px;">(Related: <a href="industry-news-welcome-gemma-googles-new-open-llm-368155.html" style="color:#2563eb; font-weight:600;">Industry News: Welcome Gemma - Google’s new open LLM...</a>)</span></p>
 <p>Recent findings suggest that A JSON-RPC result with the server's name and capabilities means the key works. Two kinds of error are worth recognizing, because you'll see the same causes in every client:.</p>
 <p>Servers word their errors differently, but most distinguish "no credentials" from "bad credentials" in the same way.</p>
 <p>According to recent reports, cursor reads MCP servers from ~/.cursor/mcp.json for every project and from .cursor/mcp.json for the current one. A remote server needs url and headers:.</p>
@@ -207,20 +207,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="claude-code-api-367419.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #367419. Claude Code с нуля: установка, настройка API и практическое руководство для разработчиков
+        </a>
+        
         <a href="building-an-mcp-server-for-seo-data-query-googlebot-logs-from-cla-355876.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #355876. Building an MCP Server for SEO Data: Query Googlebot Logs From Claude or Another AI Client
         </a>
         
-        <a href="tiny-agents-an-mcp-powered-agent-in-50-lines-of-code-355810.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #355810. Tiny Agents: an MCP-powered agent in 50 lines of code
+        <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-368150.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #368150. Tiny Agents in Python: a MCP-powered agent in ~70 lines of code
         </a>
         
-        <a href="latest-update-how-to-build-an-mcp-server-with-gradio-355796.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #355796. Latest Update: How to Build an MCP Server with Gradio
-        </a>
-        
-        <a href="do-claude-code-hooks-actually-block-on-windows-we-tested-pretoolu-355773.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #355773. Do Claude Code hooks actually block on Windows? We tested PreToolUse and onFailure on v2.1.336
+        <a href="building-the-hugging-face-mcp-server-368114.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #368114. Building the Hugging Face MCP Server
         </a>
         
     </div>

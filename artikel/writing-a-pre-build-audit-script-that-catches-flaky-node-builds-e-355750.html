@@ -150,10 +150,10 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-355750">It has been revealed that most broken nightly builds are not caused by exotic bugs. They are caused by a short list of predictable problems: an unpinned Node version, a missing lock file, a stale node_modules, a missing environment variable, or a test suite that quietly depends on shared state. Each of these fails slowly and confusingly, usually twenty minutes into a CI run, with an error message that points nowhere near the real cause.</p>
-<p>The technique in this article is simple: write a small audit script that checks these conditions before the build runs, and make it fail loudly and immediately. You can have a working version in under an hour, and it will pay for itself the first time a nightly job would otherwise have burned runner minutes on a broken setup. <span style="font-size:13px;">(Related: <a href="simple-considerations-for-simple-people-building-fancy-neural-net-356720.html" style="color:#2563eb; font-weight:600;">Simple considerations for simple people building fancy ...</a>)</span></p>
-<p>A good pre-build audit covers four areas. Keep the list short. A check that fails for trivial reasons gets disabled within a week, so every check should justify its place.</p>
+<p>The technique in this article is simple: write a small audit script that checks these conditions before the build runs, and make it fail loudly and immediately. You can have a working version in under an hour, and it will pay for itself the first time a nightly job would otherwise have burned runner minutes on a broken setup. <span style="font-size:13px;">(Related: <a href="tech-report-dell-enterprise-hub-is-all-you-need-to-build-ai-on-pr-368149.html" style="color:#2563eb; font-weight:600;">Tech Report: Dell Enterprise Hub is all you need to bui...</a>)</span></p>
+<p>A good pre-build audit covers four areas. Keep the list short. A check that fails for trivial reasons gets disabled within a week, so every check should justify its place. <span style="font-size:13px;">(Related: <a href="find-orphan-pages-and-buried-content-build-an-internal-link-graph-368145.html" style="color:#2563eb; font-weight:600;">Find Orphan Pages and Buried Content: Build an Internal...</a>)</span></p>
 <p>According to recent reports, each of these maps to a concrete, testable condition. That is what makes the script worth writing.</p>
-<p>It has been revealed that put the audit in scripts/audit.mjs so it has no dependencies beyond Node itself. Using only built-in modules means it runs before npm ci, which is exactly when you want it. <span style="font-size:13px;">(Related: <a href="tech-report-how-to-train-a-latest-language-model-from-scratch-usi-356733.html" style="color:#2563eb; font-weight:600;">Tech Report: How to train a latest language model from ...</a>)</span></p>
+<p>It has been revealed that put the audit in scripts/audit.mjs so it has no dependencies beyond Node itself. Using only built-in modules means it runs before npm ci, which is exactly when you want it.</p>
 <p>Note the split between fail and warn. Hard failures should be reserved for conditions that will certainly break the build. Soft concerns go to warnings so they inform without blocking.</p>
 <p>Add the audit as the first step of your build chain, so it runs automatically whenever anyone builds:.</p>
 <p id="sec-mid-355750">Because build calls audit first, a developer who forgets a variable learns about it locally, before pushing.</p>
@@ -187,20 +187,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="hollywood-hitmakers-erin-cardillo-and-richard-keith-are-writing-t-354840.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #354840. Hollywood Hitmakers Erin Cardillo and Richard Keith Are Writing Their Own Fitness Script
+        <a href="how-do-you-build-securely-when-ai-is-writing-more-of-the-code-367640.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #367640. How do you build securely when AI is writing more of the code?
         </a>
         
-        <a href="bethesda-flew-an-elder-scrolls-fan-with-cancer-out-to-play-an-ear-349488.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #349488. Bethesda flew an Elder Scrolls fan with cancer out to play an early Sentinel build: 'Every question I asked about what I wanted, was already planned to be in it or in it'
+        <a href="industry-news-hollywood-hitmakers-erin-cardillo-and-richard-keith-366329.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #366329. Industry News: Hollywood Hitmakers Erin Cardillo and Richard Keith Are Writing Their Own Fitness Script
         </a>
         
-        <a href="how-do-you-build-securely-when-ai-is-writing-more-of-the-code-344758.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #344758. How do you build securely when AI is writing more of the code?
+        <a href="bethesda-flew-an-elder-scrolls-fan-with-cancer-out-to-play-an-ear-361023.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #361023. Bethesda flew an Elder Scrolls fan with cancer out to play an early Sentinel build: 'Every question I asked about what I wanted, was already planned to be in it or in it'
         </a>
         
-        <a href="leveraging-pre-trained-language-model-checkpoints-for-encoder-dec-356726.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #356726. Leveraging Pre-trained Language Model Checkpoints for Encoder-Decoder Models
+        <a href="tech-report-dell-enterprise-hub-is-all-you-need-to-build-ai-on-pr-368149.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #368149. Tech Report: Dell Enterprise Hub is all you need to build AI on premises
         </a>
         
     </div>

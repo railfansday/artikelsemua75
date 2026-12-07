@@ -150,15 +150,15 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-355742">Originally published on tamiz.pro.</p>
-<p>AGENTS.md has become the de facto contract between human developers and AI coding agents. It promises that a single, well-placed file can turn a mediocre agent into a senior teammate that understands your architecture, conventions, and constraints. But here's the uncomfortable truth: most AGENTS.md files are already rotten. They were written once, in a burst of enthusiasm, and then left to decay while the codebase moved on. The result is an agent that confidently follows outdated paths, misinterprets vague instructions, and silently violates the very rules the file was meant to enforce.</p>
-<p>It has been revealed that this isn't a documentation problem. It's a systems problem. And like any systems problem, it has identifiable causes, predictable failure modes, and — crucially — practical fixes. Let's dig into the five hidden traps that break AGENTS.md, and then build an evergreen version that survives codebase evolution.</p>
+<p>AGENTS.md has become the de facto contract between human developers and AI coding agents. It promises that a single, well-placed file can turn a mediocre agent into a senior teammate that understands your architecture, conventions, and constraints. But here's the uncomfortable truth: most AGENTS.md files are already rotten. They were written once, in a burst of enthusiasm, and then left to decay while the codebase moved on. The result is an agent that confidently follows outdated paths, misinterprets vague instructions, and silently violates the very rules the file was meant to enforce. <span style="font-size:13px;">(Related: <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-368150.html" style="color:#2563eb; font-weight:600;">Tiny Agents in Python: a MCP-powered agent in ~70 lines...</a>)</span></p>
+<p>It has been revealed that this isn't a documentation problem. It's a systems problem. And like any systems problem, it has identifiable causes, predictable failure modes, and — crucially — practical fixes. Let's dig into the five hidden traps that break AGENTS.md, and then build an evergreen version that survives codebase evolution. <span style="font-size:13px;">(Related: <a href="tech-report-dell-enterprise-hub-is-all-you-need-to-build-ai-on-pr-368149.html" style="color:#2563eb; font-weight:600;">Tech Report: Dell Enterprise Hub is all you need to bui...</a>)</span></p>
 <p>AGENTS.md is a plain-text instruction file that AI coding agents (like Cursor, Claude Code, Codex, and Copilot) read before they start working. It's meant to answer questions that a new human teammate would ask on day one: How do I run the tests? What's the project structure? What are the coding conventions? What should I never touch?</p>
 <p>When it works, it's transformative. An agent that knows your test command won't guess it. An agent that knows your linting rules won't argue with them. An agent that knows your forbidden zones won't refactor the payment service you've been warned to leave alone.</p>
 <p>But AGENTS.md rots. Not because developers are lazy — though that's part of it — but because the file is written once and then treated as static. Meanwhile, the codebase evolves: paths change, conventions shift, dependencies upgrade, and teams reorganize. The file becomes a fossil. And here's the kicker: AI agents don't know the difference. They treat a stale AGENTS.md as gospel. They don't cross-check the file against the actual codebase. They don't notice that src/utils/ no longer exists or that the test framework has changed from Jest to Vitest. They just follow the instructions, because that's what the file is for.</p>
 <p>According to recent reports, the rot is entropy. Every code change that isn't reflected in AGENTS.md increases the distance between what the file states and what the code does. Left unchecked, the file becomes not just useless, but actively harmful — an agent following it will produce broken code, then blame the instructions, not itself.</p>
-<p>It has been revealed that the trap: AGENTS.md references paths, commands, or architectural decisions that no longer exist. The agent reads the file, sees src/components/ and confidently creates a new component there — even though the project migrated to src/features/ six months ago. <span style="font-size:13px;">(Related: <a href="hugging-face-reads-feb-2021-long-range-transformers-356719.html" style="color:#2563eb; font-weight:600;">Hugging Face Reads, Feb. 2021 - Long-range Transformers...</a>)</span></p>
+<p>It has been revealed that the trap: AGENTS.md references paths, commands, or architectural decisions that no longer exist. The agent reads the file, sees src/components/ and confidently creates a new component there — even though the project migrated to src/features/ six months ago.</p>
 <p>According to recent reports, here's a real-world example. A team's AGENTS.md originally noted:.</p>
-<p>Six months later, the codebase looks completely different:. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-356732.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
+<p>Six months later, the codebase looks completely different:.</p>
 <p>But nobody updated AGENTS.md. Now an agent reads the old file, sees src/api/ and npm test, and produces code that fails immediately. The agent doesn't know it's wrong — it's following the contract. The developer gets a broken PR and blames the agent, when the real culprit is a stale instruction file.</p>
 <p>Why it happens: AGENTS.md is usually written during a project's initial setup, when the architecture is clean and fresh. It's rarely revisited during refactors because refactors are about code, not docs. The file becomes invisible — it's not in your editor's tab bar, not in your CI logs, and not in your PR review checklist.</p>
 <p>In a recent development, the fix: Treat AGENTS.md as a live artifact. Every time you rename a directory, change a test framework, or update a build command, update AGENTS.md in the same commit. Better yet, add a CI check that verifies the file's referenced paths and commands actually exist (more on that in Section 6).</p>
@@ -236,20 +236,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="6-common-resume-mistakes-and-how-to-fix-them-364627.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #364627. 6 common resume mistakes and how to fix them
+        </a>
+        
+        <a href="denver-man-traps-waymo-robotaxis-with-cones-eggs-them-at-least-30-362313.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #362313. Denver man traps Waymo robotaxis with cones, eggs them at least 30 times
+        </a>
+        
         <a href="stop-treating-agents-as-one-off-projects-and-start-running-them-a-356413.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #356413. Stop treating agents as one-off projects and start running them as a continuous discipline
         </a>
         
         <a href="tech-report-social-media-13-studies-reveal-the-real-harms-and-how-355765.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #355765. Tech Report: Social Media: 13 Studies Reveal The Real Harms And How To Fix Them (P)
-        </a>
-        
-        <a href="6-common-resume-mistakes-and-how-to-fix-them-353152.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #353152. 6 common resume mistakes and how to fix them
-        </a>
-        
-        <a href="denver-man-traps-waymo-robotaxis-with-cones-eggs-them-at-least-30-351065.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #351065. Denver man traps Waymo robotaxis with cones, eggs them at least 30 times
         </a>
         
     </div>
