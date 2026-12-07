@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-367647">Sources indicate that IBM Research announced on December 4, 2026 that it was open sourcing CoFrNets, a PyTorch implementation of neural-network layers inspired by continued fractions, and reported competitive or better performance with 30% to 50% fewer parameters in recent language-model experiments. The code can replace feed-forward or attention layers in language models.</p>
-<p>The public repository provides an installable cofrnet package, a CoFrNet module that can serve as a drop-in replacement for a feed-forward layer, and examples spanning univariate functions, tabular classification and language modeling. Developers can replace every multilayer perceptron or attention layer, or only selected ones to create hybrid models. Most of the code is under Apache License 2.0, while the adapted nanoGPT example remains under its MIT License. <span style="font-size:13px;">(Related: <a href="falcon-arabic-a-breakthrough-in-arabic-language-models-368152.html" style="color:#2563eb; font-weight:600;">Falcon-Arabic: A Breakthrough in Arabic Language Models...</a>)</span></p>
-<p>A continued fraction nests divisions within divisions, and CoFrNets turn that ladder into a learnable neural-network function. IBM says the function class can represent complicated shapes with relatively few parameters. The design also creates two practical obstacles: divisions do not map efficiently onto modern hardware, and denominators close to zero can produce extremely large activations that destabilize training. <span style="font-size:13px;">(Related: <a href="introducing-training-cluster-as-a-service-a-newly-introduced-coll-368136.html" style="color:#2563eb; font-weight:600;">Introducing Training Cluster as a Service - a newly int...</a>)</span></p>
+<p>The public repository provides an installable cofrnet package, a CoFrNet module that can serve as a drop-in replacement for a feed-forward layer, and examples spanning univariate functions, tabular classification and language modeling. Developers can replace every multilayer perceptron or attention layer, or only selected ones to create hybrid models. Most of the code is under Apache License 2.0, while the adapted nanoGPT example remains under its MIT License. <span style="font-size:13px;">(Related: <a href="how-to-train-a-upcoming-language-model-from-scratch-using-transfo-379714.html" style="color:#2563eb; font-weight:600;">How to train a upcoming language model from scratch usi...</a>)</span></p>
+<p>A continued fraction nests divisions within divisions, and CoFrNets turn that ladder into a learnable neural-network function. IBM says the function class can represent complicated shapes with relatively few parameters. The design also creates two practical obstacles: divisions do not map efficiently onto modern hardware, and denominators close to zero can produce extremely large activations that destabilize training. <span style="font-size:13px;">(Related: <a href="simple-considerations-for-simple-people-building-fancy-neural-net-379701.html" style="color:#2563eb; font-weight:600;">Simple considerations for simple people building fancy ...</a>)</span></p>
 <p>Industry observers note that the repository addresses the first problem with continuants, polynomials that rewrite the continued-fraction calculation. A ladder with d levels would naively need d divisions; the new form instead uses multiplications and additions before taking a ratio, leaving at most one division per ladder regardless of depth. Most of the computation consequently becomes matrix arithmetic, which is better suited to GPUs.</p>
 <p>According to recent reports, stability required separate changes. Earlier CoFrGeNet models were trained incrementally, layer by layer, adding complexity to standard pretraining. The NeurIPS 2026 paper describes a logarithm-exponential rewrite of division that stabilizes deeper ladders without that procedure.</p>
 <p>A separate Spec-CoFrGeNet preprint submitted on November 24, 2026 addresses the epsilon parameter previously used to prevent division by zero. Choosing that lower bound made optimization non-smooth and could affect final performance. The authors say their spectral reparameterization of the partial denominators removes the need to sweep epsilon values and eliminates incremental training.</p>
@@ -193,6 +193,10 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="tech-report-parameter-efficient-fine-tuning-using-peft-379537.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379537. Tech Report: Parameter-Efficient Fine-Tuning using 🤗 PEFT
+        </a>
+        
         <a href="tech-report-apriel-h1-the-surprising-key-to-distilling-efficient--368027.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #368027. Tech Report: Apriel-H1: The Surprising Key to Distilling Efficient Reasoning Models
         </a>
@@ -201,12 +205,8 @@
             📰 #367633. Tech Report: Introducing AnySpeechRecognizer and AnyDecisionModel: Open Models for Speech and Decisions on Apple Platforms
         </a>
         
-        <a href="tech-report-efficient-multimodal-data-pipeline-368121.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #368121. Tech Report: Efficient MultiModal Data Pipeline
-        </a>
-        
-        <a href="tech-report-kimina-prover-applying-test-time-rl-search-on-large-f-368110.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #368110. Tech Report: Kimina-Prover: Applying Test-time RL Search on Large Formal Reasoning Models
+        <a href="tech-report-block-sparse-matrices-for-smaller-and-faster-language-379711.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379711. Tech Report: Block Sparse Matrices for Smaller and Faster Language Models
         </a>
         
     </div>

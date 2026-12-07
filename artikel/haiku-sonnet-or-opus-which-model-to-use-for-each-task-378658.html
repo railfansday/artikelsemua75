@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haiku, Sonnet or Opus: which model to use for each task</title>
+    <meta name="description" content="This post was originally published in Portuguese on my blog: Haiku, Sonnet ou Opus: qual modelo usar em cada tarefa. Recent findings suggest that AI-Assist">
+    <meta name="keywords" content="model, effort, opus, which, tokens, haiku, sonnet, recent">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/haiku-sonnet-or-opus-which-model-to-use-for-each-task-378658.html">
+    
+    <meta property="og:title" content="Haiku, Sonnet or Opus: which model to use for each task">
+    <meta property="og:description" content="This post was originally published in Portuguese on my blog: Haiku, Sonnet ou Opus: qual modelo usar em cada tarefa. Recent findings suggest that AI-Assist">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmja0fw2bxniixwvkf3ok.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/haiku-sonnet-or-opus-which-model-to-use-for-each-task-378658.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Haiku, Sonnet or Opus: which model to use for each task">
+    <meta name="twitter:description" content="This post was originally published in Portuguese on my blog: Haiku, Sonnet ou Opus: qual modelo usar em cada tarefa. Recent findings suggest that AI-Assist">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmja0fw2bxniixwvkf3ok.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Haiku, Sonnet or Opus: which model to use for each task", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmja0fw2bxniixwvkf3ok.png"], "datePublished": "2026-12-07T18:17:43", "dateModified": "2026-12-07T18:22:40.627728", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/haiku-sonnet-or-opus-which-model-to-use-for-each-task-378658.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Haiku, Sonnet or Opus: which model to use for each task?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Haiku, Sonnet or Opus: which model to use for each task' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Haiku, Sonnet or Opus: which model to use for each task</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 6 min read (1113 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>This post was originally published in Portuguese on my blog: Haiku, Sonnet ou Opus: qual modelo usar em cada tarefa.</li><li style='margin-bottom:6px;'>Recent findings suggest that AI-Assisted Development with Claude series, part 2 of 14.</li><li style='margin-bottom:6px;'>Industry observers note that every team that starts using AI seriously goes through the same argument.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-378658"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-378658"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-378658"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Haiku, Sonnet or Opus: which model to use for each task" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmja0fw2bxniixwvkf3ok.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-378658">This post was originally published in Portuguese on my blog: Haiku, Sonnet ou Opus: qual modelo usar em cada tarefa.</p>
+<p>Recent findings suggest that AI-Assisted Development with Claude series, part 2 of 14. Previous: What happens when you send a prompt.</p>
+<p>Industry observers note that every team that starts using AI seriously goes through the same argument. Half of them leave the most expensive model on for everything, because "it's the best", and get a shock from the bill at the end of the month. The other half use the cheapest one to save money, ask it to refactor a service full of discount rules, and come back complaining that "AI doesn't understand C#". Both groups are choosing a model the wrong way: by the label, not by the task. <span style="font-size:13px;">(Related: <a href="how-to-train-a-upcoming-language-model-from-scratch-using-transfo-379714.html" style="color:#2563eb; font-weight:600;">How to train a upcoming language model from scratch usi...</a>)</span></p>
+<p>Sources indicate that in part 1 we saw that everything revolves around tokens and the context window. Now the question is which engine to put on those tokens and how much that costs in time and money.</p>
+<p>Sources indicate that today the Claude lineup has four models in the current generation. The most honest way to think about them is as a ladder of cost and capability:. <span style="font-size:13px;">(Related: <a href="how-to-generate-text-using-different-decoding-methods-for-languag-379713.html" style="color:#2563eb; font-weight:600;">How to generate text: using different decoding methods ...</a>)</span></p>
+<p>Sources indicate that they all have a 1 million token window, so context size is no longer a reason to pick one over another. What changes is price, speed and reasoning quality. In dollars per million input and output tokens, the ladder looks like this: Haiku from 0.10 and 0.50; Sonnet 2 and 10; Opus 4 and 20; Fable 8 and 40. Notice two things. Output costs five times as much as input for all of them. And Haiku has tiered pricing: prompts above 100k tokens pay five times more, which becomes a trap if you use the cheap model to "send the whole project".</p>
+<p>In a recent development, current models think before answering when they decide it's worth it. The documentation calls this adaptive thinking: the model decides, request by request, whether it needs to think and how much. A trivial question may come back with no reasoning at all; a concurrency review may spend thousands of tokens thinking.</p>
+<p>You don't control this with a fixed token budget, as before. The control now is effort (effort): low, medium, high, xhigh and max. Each model has its own default: Sonnet and Fable start at high, Opus and Haiku at medium. The detail that hits your wallet: reasoning tokens are billed as output, which is the expensive part. Opus at high effort can spend far more thinking than writing the answer.</p>
+<p>Industry observers note that the most useful sentence in the documentation about choosing a model is this one: adjusting effort often works better than switching models. Before jumping from Sonnet to Opus, try Sonnet with more effort. And before blaming Opus for the cost, try Opus with less.</p>
+<p>In Claude Code the same logic indicates up in two commands: /model switches the session's model (it accepts aliases like haiku, sonnet and opus) and /effort adjusts the effort. There's also opusplan, which uses Opus in plan mode and Sonnet for execution, a split that makes a lot of sense for the way of working we'll see in pillar 3.</p>
+<p id="sec-mid-378658">Sources indicate that opinions about models aren't worth much without numbers. 02-model-compare is a Python script that sends the same request to several models and measures time, input and output tokens, how much of the output was reasoning, and cost. The answers are saved to separate files so you can compare quality side by side, which is the part no metric replaces.</p>
+<p>According to recent reports, it starts with the pricing table. ModelPricing has a standard price and, optionally, a price for long prompts above a threshold. price_for picks which one to apply based on the number of input tokens, which handles the Haiku tier without hacks:.</p>
+<p>Recent findings suggest that the heart of it is run_once. It builds the request, only includes output_config when you pick an effort (without it, each model uses its own default) and times the call. The clock is injectable, hence the clock parameter:.</p>
+<p>Recent findings suggest that two details of the response deserve their own function. usage.output_tokens already includes reasoning, and the breakdown comes in output_tokens_details.thinking_tokens, which may not exist when the model didn't think. And the content may have thinking blocks before the text, so answer_text keeps only the text blocks:.</p>
+<p>In the tests there's no network and no key. A FakeClient returns canned responses per model and a fake_clock returns fixed instants, so you can assert the time, the reasoning tokens, the cost, and even that the effort was sent:.</p>
+<p>The tasks/ folder has three requests of increasing difficulty: a regex for Brazilian license plates (the old format and the Mercosur format) with xUnit tests, refactoring a CalculateTotal with duplicated discount rules, and an architecture question about whether to split a car dealership monolith. Each one was chosen to test something. With the regex, the question is whether the more expensive model delivers something Haiku doesn't; if it doesn't, you paid extra for nothing. With the refactoring, watch who catches the DateTime.Now gotcha in the coupon and who lists what they weren't sure they preserved, as the request demands. With the architecture question, compare the reasoning column: that's where high effort reveals up most in tokens, and where you can see whether the extra thinking turned into tighter assumptions and a tighter plan or just longer text. And swap the examples for your own real requests, because that's what the tool is for.</p>
+<p>Sources indicate that the documentation describes two strategies: start with the cheap model and move up only when a concrete gap shows up, or start with the most capable one and lower effort and model as long as quality holds. For code that goes to production and touches business rules, I prefer the second.</p>
+<p>The tests run without a key and without internet access:.</p>
+<p>To compare for real, copy .env.example to .env, add your ANTHROPIC_API_KEY and pick a request:.</p>
+<p>Recent findings suggest that each run makes one call per model. With the example requests, a round costs a few cents of a dollar; what weighs the most is Opus at high effort on the architecture question. The full code is at github.com/dunirvana/programero-ia/tree/main/02-model-compare.</p>
+<p id="sec-end-378658">In a recent development, that wraps up the fundamentals pillar: what a token is, what fits in the window and which model to use for each task. On Monday, December 7, pillar 2 starts, on prompts and context: why a developer's prompt isn't a Google search, with before-and-after examples of real requests for C# reviews, xUnit tests and explaining legacy code.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/dunirvana/haiku-sonnet-or-opus-which-model-to-use-for-each-task-2hph" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="timm-transformers-use-any-timm-model-with-transformers-378910.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #378910. Timm ❤️ Transformers: Use any timm model with transformers
+        </a>
+        
+        <a href="ahrefs-vs-semrush-which-seo-tool-should-you-use-367433.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #367433. Ahrefs vs SEMrush: Which SEO Tool Should You Use?
+        </a>
+        
+        <a href="how-to-train-a-upcoming-language-model-from-scratch-using-transfo-379714.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379714. How to train a upcoming language model from scratch using Transformers and Tokenizers
+        </a>
+        
+        <a href="leveraging-pre-trained-language-model-checkpoints-for-encoder-dec-379707.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379707. Leveraging Pre-trained Language Model Checkpoints for Encoder-Decoder Models
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

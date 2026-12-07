@@ -151,8 +151,8 @@
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-367573">Late November 2026, I bought a used 5G router off BazoÅ¡.cz. When it demonstrated up, I SSHâd in to see what was running and noticed it was already connected to someone elseâs Tailscale network â configured as an exit node, advertising my home LAN (192.168.1.0/24) as a subnet route, with key expiry turned off. The machine name in that tailnet was telstra-black- followed by my surname.</p>
 <p>The node was created on 25 November at 13:59 Czech time. Thatâs the day I first messaged the seller on BazoÅ¡, a full day before we even agreed on the sale.</p>
-<p>Hereâs what happened, what else was hiding in the firmware (including a passwordless root shell listening on every interface), and how to check yours if you bought one of these. Part 2 covers nuking all of it and porting Linux 6.12 + OpenWrt 25.12 to the board.</p>
-<p>Recent findings suggest that the Telstra 5G Modem 2 (Arcadyan AW1000 Ultra) is an Australian carrier router built around a MediaTek T750 (MT6890), a Fibocom FG360 5G modem, two MT7915 Wi-Fi 6 radios, a 2.5G WAN port, a 4-port switch, and 16 GB of eMMC. Ex-Telstra units pop up all over Europe as âunlockedâ 5G routers, usually flashed with some modified firmware and a local carrier tweak â in my case for O2 Connect. <span style="font-size:13px;">(Related: <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-368142.html" style="color:#2563eb; font-weight:600;">Running an AI Agent on a Local LLM: What I Measured on ...</a>)</span></p>
+<p>Hereâs what happened, what else was hiding in the firmware (including a passwordless root shell listening on every interface), and how to check yours if you bought one of these. Part 2 covers nuking all of it and porting Linux 6.12 + OpenWrt 25.12 to the board. <span style="font-size:13px;">(Related: <a href="breaking-porting-fairseq-wmt19-translation-system-to-transformers-379708.html" style="color:#2563eb; font-weight:600;">Breaking: Porting fairseq wmt19 translation system to t...</a>)</span></p>
+<p>Recent findings suggest that the Telstra 5G Modem 2 (Arcadyan AW1000 Ultra) is an Australian carrier router built around a MediaTek T750 (MT6890), a Fibocom FG360 5G modem, two MT7915 Wi-Fi 6 radios, a 2.5G WAN port, a 4-port switch, and 16 GB of eMMC. Ex-Telstra units pop up all over Europe as âunlockedâ 5G routers, usually flashed with some modified firmware and a local carrier tweak â in my case for O2 Connect.</p>
 <p>Under the hood itâs a vendor OpenWrt 19.07.7 on Linux 4.19.190, with root SSH enabled.</p>
 <p>According to recent reports, I replied to the BazoÅ¡ listing on 25 November (the contact form passes your name and email to the seller). The next afternoon we agreed over email on the black âV2â for â¬160 (~4,000 CZK), âbrand new, under warrantyâ, plus 500 CZK for the O2 Connect tweak and an unexplained âbackup solutionâ, shipped via ZÃ¡silkovna.</p>
 <p>Looking back, one line from his email that afternoon aged pretty badly (translated from Slovak):.</p>
@@ -164,8 +164,8 @@
 <p>Thatâs not an accidental leftover test login:.</p>
 <p>The overlay file timestamps reconstruct 25 November pretty cleanly (Czech time):.</p>
 <p>So it was joined to the tailnet and named after me the day I messaged him, before Iâd even agreed to buy it. A factory reset would have wiped the login since the state lives in the writable overlay â though Tailscale is also baked into the read-only rootfs on these units, so itâs always sitting right there.</p>
-<p>Recent findings suggest that there were seven other devices in that same tailnet. A few looked like normal personal gear (Android phones, a couple of Windows PCs), and three were routers â all online, all advertising themselves as exit nodes:. <span style="font-size:13px;">(Related: <a href="real-time-ai-sound-generation-on-arm-a-personal-tool-for-creative-368140.html" style="color:#2563eb; font-weight:600;">Real-Time AI Sound Generation on Arm: A Personal Tool f...</a>)</span></p>
-<p>Industry observers note that same model, same naming pattern, and a typo (testra) that makes it pretty obvious it was typed by hand. Iâm obviously not publishing the other buyerâs surname, but if you bought a black Telstra 5G Modem 2 from a Slovak seller in early November, go check your router.</p>
+<p>Recent findings suggest that there were seven other devices in that same tailnet. A few looked like normal personal gear (Android phones, a couple of Windows PCs), and three were routers â all online, all advertising themselves as exit nodes:.</p>
+<p>Industry observers note that same model, same naming pattern, and a typo (testra) that makes it pretty obvious it was typed by hand. Iâm obviously not publishing the other buyerâs surname, but if you bought a black Telstra 5G Modem 2 from a Slovak seller in early November, go check your router. <span style="font-size:13px;">(Related: <a href="how-to-train-a-upcoming-language-model-from-scratch-using-transfo-379714.html" style="color:#2563eb; font-weight:600;">How to train a upcoming language model from scratch usi...</a>)</span></p>
 <p>Recent findings suggest that right after saving the logs, I emailed him asking why Tailscale was installed and named telstra-black-[my surname]. Highlights from his replies (translated from Slovak):.</p>
 <p>Firstly, thatâs not my email, and secondly, when you write to someone, you say hello first ;-).</p>
 <p>Industry observers note that in the DNS name I see [my surname], but not the full name. Next reasonable question? Youâd better make sure it keeps working.</p>
@@ -214,20 +214,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="breaking-cftc-loses-second-bid-to-shield-kalshi-as-fresh-york-jud-367761.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #367761. Breaking: CFTC loses second bid to shield Kalshi as Fresh York judge weighs order with national reach
+        <a href="story-first-tools-second-a-practical-workflow-for-ai-generated-sh-379358.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379358. Story First, Tools Second: A Practical Workflow for AI-Generated Short Dramas
         </a>
         
-        <a href="second-circuit-clears-amended-dmca-claim-against-openai-to-procee-367609.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #367609. Second Circuit Clears Amended DMCA Claim Against OpenAI to Proceed
+        <a href="samsungs-second-one-ui-95-beta-is-rolling-out-with-these-fixes-379134.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379134. Samsung’s second One UI 9.5 beta is rolling out with these fixes
         </a>
         
-        <a href="second-norwegian-energy-company-breached-in-2-days-367600.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #367600. Second Norwegian Energy Company Breached in 2 Days
+        <a href="miamis-reefline-project-unveils-its-second-underwater-work-378230.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #378230. Miami’s Reefline project unveils its second underwater work
         </a>
         
-        <a href="the-two-second-step-to-caramelize-your-pie-crust-just-add-sugar-367312.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #367312. The two-second step to caramelize your pie crust : Just add sugar.
+        <a href="latest-update-at-the-second-art-basel-awards-ceremony-everyones-a-378223.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #378223. Latest Update: At the second Art Basel Awards ceremony, everyone's a winner
         </a>
         
     </div>

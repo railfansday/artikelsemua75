@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Create your own TLA+ tools</title>
+    <meta name="description" content="TLA⁺ model checking has a pretty good abstraction where you don’t really need to know how it works to use it, but any curious person will eventually want t">
+    <meta name="keywords" content="tutorial, model, checking, checker, through, tools, writing, only">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/latest-update-create-your-own-tla-tools-378814.html">
+    
+    <meta property="og:title" content="Latest Update: Create your own TLA+ tools">
+    <meta property="og:description" content="TLA⁺ model checking has a pretty good abstraction where you don’t really need to know how it works to use it, but any curious person will eventually want t">
+    <meta property="og:image" content="https://ahelwer.ca/post/2026-12-06-tla-tutorial/seattle.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/latest-update-create-your-own-tla-tools-378814.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Create your own TLA+ tools">
+    <meta name="twitter:description" content="TLA⁺ model checking has a pretty good abstraction where you don’t really need to know how it works to use it, but any curious person will eventually want t">
+    <meta name="twitter:image" content="https://ahelwer.ca/post/2026-12-06-tla-tutorial/seattle.jpg">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Create your own TLA+ tools", "image": ["https://ahelwer.ca/post/2026-12-06-tla-tutorial/seattle.jpg"], "datePublished": "2026-12-06T23:25:42", "dateModified": "2026-12-07T18:22:51.839465", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/latest-update-create-your-own-tla-tools-378814.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Latest Update: Create your own TLA+ tools?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Ahelwer."}}, {"@type": "Question", "name": "Which category does 'Latest Update: Create your own TLA+ tools' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Create your own TLA+ tools</h1>
+        <div class="meta-line">🌐 Source: <strong>Ahelwer</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 4 min read (841 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>TLA⁺ model checking has a pretty good abstraction where you don’t really need to know how it works to use it, but any curious person will eventually want to know more.</li><li style='margin-bottom:6px;'>I started writing this tutorial in mid-2025 and only recently completed it after a long hiatus.</li><li style='margin-bottom:6px;'>Recent findings suggest that the tutorial is in the “create your own X” style where you are guided through writing your own model checker.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-378814"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-378814"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-378814"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Latest Update: Create your own TLA+ tools" loading="lazy" src="https://ahelwer.ca/post/2026-12-06-tla-tutorial/seattle.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-378814">TLA⁺ model checking has a pretty good abstraction where you don’t really need to know how it works to use it, but any curious person will eventually want to know more. For those of you so inclined, I wrote this tutorial on how to create your own TLA⁺ tools! The tutorial is an attempt to distill my knowledge gained from working on the TLA⁺ tools the past few years. By working through the tutorial, you will learn the basics of lexing, parsing, interpretation, and finally finite-state model checking for the TLA⁺ formal specification language. It will prepare you for writing advanced TLA⁺ specs, reasoning about their model checking performance, and even contributing to the TLA⁺ tools yourself. Finally, you will end up with a minimal TLA⁺ model checker of your own which is easy to extend with fun new experimental features!</p>
+<p>I started writing this tutorial in mid-2025 and only recently completed it after a long hiatus. It was all conceived &amp; written entirely by hand without LLM involvement, although LLMs were eventually used for final validation &amp; bug-checking. I wrote most of the tutorial as a sidequest while on a generous grant from the TLA⁺ Foundation - grateful to them and their sponsors!</p>
+<p>Recent findings suggest that the tutorial is in the “create your own X” style where you are guided through writing your own model checker. In this way it resembles a literate program, but you also see the program in primitive stages of completion instead of only reading through the final product. The presentation thus takes the form of a stacked series of program diffs interspersed with explanatory text which ultimately produces a working model checker. <span style="font-size:13px;">(Related: <a href="how-to-train-a-upcoming-language-model-from-scratch-using-transfo-379714.html" style="color:#2563eb; font-weight:600;">How to train a upcoming language model from scratch usi...</a>)</span></p>
+<p>Recent findings suggest that the tutorial is a wrapper around the excellent free online textbook Crafting Interpreters by Robert Nystrom. The TLA⁺ tutorial chapters generally correspond to Crafting Interpreters chapters, diverging more &amp; more toward the end. Motivated learners might want to skip my tutorial and only read Crafting Interpreters, adapting it to a TLA⁺ model checker of their own! Thus my tutorial can just be used as an answer key to the puzzle of how to make a very minimal TLA⁺ model checker, a puzzle you can experience the pleasure of solving yourself. I think I came up with quite a nice solution, and it went through many iterations in pursuit of simplicity. <span style="font-size:13px;">(Related: <a href="leveraging-pre-trained-language-model-checkpoints-for-encoder-dec-379707.html" style="color:#2563eb; font-weight:600;">Leveraging Pre-trained Language Model Checkpoints for E...</a>)</span></p>
+<p>The tutorial is hosted on https://docs.tlapl.us, the “standard” TLA⁺ documentation wiki. I put standard in quotations because that’s what the wiki was planned to be in early 2025, but it hasn’t necessarily panned out. The tutorial seems like a better fit for a static website using mdBook or Sphinx instead of a wiki, so I might adapt it if docs.tlapl.us continues to languish.</p>
+<p>This tutorial has seen some amount of review by others, but if you work through it yourself I would love to hear from you about the following questions:.</p>
+<p id="sec-mid-378814">Any other free-form feedback is also helpful!</p>
+<p>Okay look, we are at the end of 2026 and I’m not going to pretend things are the same as mid-2025 when I started writing this tutorial1. I thought about spilling my various ruminations here about how professional technical education content is basically dead, but nah2. I’m happy I spent the time to finish this tutorial. I finished a thing I started and have a fun minimal TLA⁺ model checker to show for it! You’ll either grant this tutorial a slice of your time in the Great Attention War or you will not. If you do, I hope it brings you the enjoyment of understanding.</p>
+<p>I did originally plan to extend this tutorial with a presentation of liveness checking &amp; perhaps even formal proof checking. I think that is unlikely to ever happen, but certainly TLA⁺ liveness checking needs to be documented somewhere central - it is scattered across a number of textbooks and papers, which I have read but not yet distilled. So I think the future role of this tutorial model checker will mostly be as a test-bed for prototyping new TLA⁺ language features, such as:.</p>
+<p>Recent findings suggest that plus others, I’m sure. Anyway, I hope you find the tutorial useful! It starts here and the chapters with source code can be found here.</p>
+<p>Industry observers note that no fewer than four vibe-coded TLA⁺ model checkers have been posted in the past few months (1, 2, 3, 4). ↩︎.</p>
+<p id="sec-end-378814">Industry observers note that constrained to a footnote: beyond the inability of static content to compete with an interactive tutor able to present things at exactly your level &amp; patiently indulge every digression, understanding how things work previously had both instrumental value (I have to understand how this works because it’s the only way to make it work) and some kind of spiritual value (it is virtuous to understand how things work). The instrumental value has been substantially weakened, and in my more cynical moments I start to think the spiritual value was just a society-wide psyop to encourage production of capable engineers. ↩︎.</p>
+<p style="margin-top: 25px;">
+<a href="https://ahelwer.ca/post/2026-12-06-tla-tutorial/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-couples-create-their-own-unique-microcultures-378433.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #378433. How Couples Create Their Own Unique Microcultures
+        </a>
+        
+        <a href="tsmcs-ceo-publicly-roasts-equipment-suppliers-over-chip-shortage--372483.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #372483. TSMC's CEO publicly roasts equipment suppliers over chip shortage: 'We have invited all our equipment vendors to come here because they did not give us enough tools. That's why we cannot create enough wafers'
+        </a>
+        
+        <a href="fetch-consolidates-ai-tools-and-saves-30-development-time-with-hu-379533.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379533. Fetch Consolidates AI Tools and Saves 30% Development Time with Hugging Face on AWS
+        </a>
+        
+        <a href="introducing-agentsjs-give-tools-to-your-llms-using-javascript-379459.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379459. Introducing Agents.js: Give tools to your LLMs using JavaScript
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

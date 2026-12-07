@@ -150,9 +150,9 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-367871">Stay up to date with AI tools, model releases, and developer workflows that matter.</p>
-<p>In a recent development, weekly. Free. One click to leave. <span style="font-size:13px;">(Related: <a href="industry-news-ai-for-game-development-creating-a-farming-game-in--368157.html" style="color:#2563eb; font-weight:600;">Industry News: AI for Game Development: Creating a Farm...</a>)</span></p>
+<p>In a recent development, weekly. Free. One click to leave.</p>
 <p>According to recent reports, 7 Day Free Trial. Cancel Anytime.</p>
-<p>In a recent development, every deploy, autoscaling event and node drain ends the same way for a running Node.js process: the platform sends it SIGTERM and waits. What happens next decides whether your users notice the deploy. <span style="font-size:13px;">(Related: <a href="3d-asset-generation-ai-for-game-development-3-368156.html" style="color:#2563eb; font-weight:600;">3D Asset Generation: AI for Game Development #3...</a>)</span></p>
+<p>In a recent development, every deploy, autoscaling event and node drain ends the same way for a running Node.js process: the platform sends it SIGTERM and waits. What happens next decides whether your users notice the deploy. <span style="font-size:13px;">(Related: <a href="deploy-hugging-face-models-easily-with-amazon-sagemaker-379688.html" style="color:#2563eb; font-weight:600;">Deploy Hugging Face models easily with Amazon SageMaker...</a>)</span></p>
 <p>In a recent development, if the process has no handler for that signal, it exits on the spot. Any request that was halfway through, say a report that takes three seconds of database work, never gets a response. Here is what that looks like with a plain Express app and no signal handling:.</p>
 <p>Exit code 143 is 128 plus 15, the number of SIGTERM: the process was killed by the signal rather than exiting on its own. The client gets an empty reply, and if that request was writing data, nobody knows whether the write finished.</p>
 <p>According to recent reports, A graceful shutdown fixes this by draining the process: it stops taking newly introduced work, finishes what it already started, closes its connections and then exits. This tutorial builds that sequence for an Express 5 API backed by PostgreSQL, tests it against a real database, and covers the container and Kubernetes details that decide whether the signal ever reaches your code.</p>
@@ -160,7 +160,7 @@
 <p>The first step is the one most implementations skip. If the server closes immediately, requests that the load balancer routes in the next second or two get connection errors, which is exactly what graceful shutdown was supposed to prevent.</p>
 <p>Create an ES module project and install Express 5 and node-postgres:.</p>
 <p>According to recent reports, two timings drive the whole sequence. DRAIN_DELAY_MS is how long the process keeps serving after it fails readiness. It should be longer than your load balancer's health-check interval multiplied by its failure threshold. SHUTDOWN_TIMEOUT_MS is the hard deadline for the whole shutdown, and it must be shorter than the time your platform waits before sending SIGKILL.</p>
-<p>The sleep helper comes from Node's promise-based timers API, so the shutdown code can await a delay without wrapping setTimeout by hand.</p>
+<p>The sleep helper comes from Node's promise-based timers API, so the shutdown code can await a delay without wrapping setTimeout by hand. <span style="font-size:13px;">(Related: <a href="transformer-based-encoder-decoder-models-379710.html" style="color:#2563eb; font-weight:600;">Transformer-based Encoder-Decoder Models...</a>)</span></p>
 <p>The middleware handles a detail that is easy to miss. HTTP clients reuse connections with keep-alive, so a client that already has a socket open to this instance would keep sending requests down it. A Connection: close header on the response tells the client to close that socket and open a upcoming one, which the load balancer will route to a healthy instance.</p>
 <p id="sec-mid-367871">Liveness stays green during shutdown. The process isn't broken; it's leaving on purpose, and a failing liveness probe could get it restarted in the middle of draining.</p>
 <p>A few choices here are deliberate:.</p>
@@ -199,20 +199,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="how-to-add-idempotency-keys-to-a-nodejs-api-with-postgresql-367950.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #367950. How to Add Idempotency Keys to a Node.js API with PostgreSQL
+        <a href="pennsylvania-exotic-car-dealership-shut-down-after-bank-reports-6-373299.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #373299. Pennsylvania Exotic Car Dealership Shut Down After Bank Reports 60 Vehicles Missing
         </a>
         
-        <a href="latest-update-nodejs-hosting-between-serverless-and-vps-predictab-367875.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #367875. Latest Update: Node.js Hosting Between Serverless and VPS: Predictable Costs Without Cold Starts
+        <a href="valve-has-mysteriously-shut-down-portal-2-matchmaking-372478.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #372478. Valve Has Mysteriously Shut Down Portal 2 Matchmaking
         </a>
         
-        <a href="agents-are-sessions-not-requests-size-gke-node-pools-for-ai-agent-367730.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #367730. Agents are sessions, not requests: size GKE node pools for AI agent sessions
+        <a href="hill-republicans-are-furious-trump-wants-to-thwart-a-hemp-ban-the-371688.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #371688. Hill Republicans are furious Trump wants to thwart a hemp ban. They could shut down the government over it.
         </a>
         
-        <a href="hill-republicans-are-furious-trump-wants-to-thwart-a-hemp-ban-the-360164.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #360164. Hill Republicans are furious Trump wants to thwart a hemp ban. They could shut down the government over it.
+        <a href="mlb-lockout-what-can-still-happen-with-the-league-shut-down-371376.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #371376. MLB lockout: What can still happen with the league shut down
         </a>
         
     </div>

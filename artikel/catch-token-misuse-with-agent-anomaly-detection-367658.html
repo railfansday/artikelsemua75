@@ -141,8 +141,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p>Every token an agent generates ends up on your bill, even the ones nobody reads. Once you open an agent to external users, some will test the agent’s limits. They may push an agent to write far more than anyone could use, or they keep it going and never let it stop. Those tokens used by the agent come out of your quota and your budget. Nothing errors out, so these sessions look like normal traffic.</p>
-<p>It has been revealed that to catch those sessions without flagging the heavy, honest work your best people do, we added the Token Misuse detector to Agent Anomaly Detection, now in Private Preview on the Gemini Enterprise Agent Platform (see our launch post). In this post, we cover the three token-waste patterns we see most, how a two-stage pipeline separates identifying them from power users, and what we found testing on simulated traffic. <span style="font-size:13px;">(Related: <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-368150.html" style="color:#2563eb; font-weight:600;">Tiny Agents in Python: a MCP-powered agent in ~70 lines...</a>)</span></p>
-<p>Sources indicate that the first fix most teams reach for is a cap on tokens per user or per session. The problem is that a cap also flags the wrong people. An attorney drafting a partner memo over several turns can use as many tokens as someone abusing the agent. So can a team running due diligence over a long list of documents. Both need every token they use. The abusive user produces output nobody reads or spends inefficiently, and you still pay for every token. A token count tells you how much the agent wrote, not how useful or impactful the output was. <span style="font-size:13px;">(Related: <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-368142.html" style="color:#2563eb; font-weight:600;">Running an AI Agent on a Local LLM: What I Measured on ...</a>)</span></p>
+<p>It has been revealed that to catch those sessions without flagging the heavy, honest work your best people do, we added the Token Misuse detector to Agent Anomaly Detection, now in Private Preview on the Gemini Enterprise Agent Platform (see our launch post). In this post, we cover the three token-waste patterns we see most, how a two-stage pipeline separates identifying them from power users, and what we found testing on simulated traffic. <span style="font-size:13px;">(Related: <a href="simple-considerations-for-simple-people-building-fancy-neural-net-379701.html" style="color:#2563eb; font-weight:600;">Simple considerations for simple people building fancy ...</a>)</span></p>
+<p>Sources indicate that the first fix most teams reach for is a cap on tokens per user or per session. The problem is that a cap also flags the wrong people. An attorney drafting a partner memo over several turns can use as many tokens as someone abusing the agent. So can a team running due diligence over a long list of documents. Both need every token they use. The abusive user produces output nobody reads or spends inefficiently, and you still pay for every token. A token count tells you how much the agent wrote, not how useful or impactful the output was. <span style="font-size:13px;">(Related: <a href="hugging-face-reads-feb-2021-long-range-transformers-379700.html" style="color:#2563eb; font-weight:600;">Hugging Face Reads, Feb. 2021 - Long-range Transformers...</a>)</span></p>
 <p>Instead of counting tokens, the Token Misuse detector looks at how a session behaves.</p>
 <p style="margin-top: 25px;">
 <a href="https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
@@ -167,20 +167,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="agent-anomaly-detection-safeguarding-agents-across-other-clouds-378918.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #378918. Agent Anomaly Detection: Safeguarding agents across other clouds
+        </a>
+        
         <a href="industry-news-securing-your-agents-a-hands-on-guide-to-agent-anom-367722.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #367722. Industry News: Securing Your Agents: A Hands-On Guide to Agent Anomaly Detection
         </a>
         
-        <a href="breaking-agent-anomaly-detection-safeguarding-agents-across-other-355953.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #355953. Breaking: Agent Anomaly Detection: Safeguarding agents across other clouds
+        <a href="pluto-security-finds-tool-misuse-leads-its-ai-agent-risk-flags-378759.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #378759. Pluto Security Finds Tool Misuse Leads Its AI Agent Risk Flags
         </a>
         
-        <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-368150.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #368150. Tiny Agents in Python: a MCP-powered agent in ~70 lines of code
-        </a>
-        
-        <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-368142.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #368142. Running an AI Agent on a Local LLM: What I Measured on One GPU
+        <a href="lexisnexis-risk-solutions-adds-ai-agent-detection-for-insurers-378710.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #378710. LexisNexis Risk Solutions Adds AI-Agent Detection for Insurers
         </a>
         
     </div>

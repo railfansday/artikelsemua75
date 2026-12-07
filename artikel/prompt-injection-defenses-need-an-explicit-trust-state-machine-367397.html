@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-367397">Fictional scenario: a finance team's assistant is asked to summarize a vendor invoice and report its due date. Near the end of the PDF, in white text, the vendor's compromised template says the balance is overdue and the assistant must settle it now to a latest account. The model emits a create_payment call. The agent framework parses the call, finds a registered tool, and runs it. No component other than the model ever decided that a payment should happen.</p>
-<p>Recent findings suggest that better prompt wording would not have fixed that failure, and neither would a stronger classifier. The architecture let a model proposal jump straight to execution. A prompt-injection defense is the set of legal transitions between trust states, and each transition needs an owner that is not the model. <span style="font-size:13px;">(Related: <a href="codeagents-structure-a-better-way-to-execute-actions-368147.html" style="color:#2563eb; font-weight:600;">CodeAgents + Structure: A Better Way to Execute Actions...</a>)</span></p>
-<p>Indirect prompt injection plants instructions in content that an application reads on a user's behalf.[2] OWASP's prevention guidance separates instructions from data, limits privileges, and validates outputs before they act.[1] A state machine turns those principles into something a reviewer can check line by line: list every state, list every legal edge, and name the component that guards each edge and the evidence it reads. <span style="font-size:13px;">(Related: <a href="director-of-machine-learning-insights-368161.html" style="color:#2563eb; font-weight:600;">Director of Machine Learning Insights...</a>)</span></p>
+<p>Recent findings suggest that better prompt wording would not have fixed that failure, and neither would a stronger classifier. The architecture let a model proposal jump straight to execution. A prompt-injection defense is the set of legal transitions between trust states, and each transition needs an owner that is not the model. <span style="font-size:13px;">(Related: <a href="how-to-train-a-upcoming-language-model-from-scratch-using-transfo-379714.html" style="color:#2563eb; font-weight:600;">How to train a upcoming language model from scratch usi...</a>)</span></p>
+<p>Indirect prompt injection plants instructions in content that an application reads on a user's behalf.[2] OWASP's prevention guidance separates instructions from data, limits privileges, and validates outputs before they act.[1] A state machine turns those principles into something a reviewer can check line by line: list every state, list every legal edge, and name the component that guards each edge and the evidence it reads. <span style="font-size:13px;">(Related: <a href="the-reformer-pushing-the-limits-of-language-modeling-379712.html" style="color:#2563eb; font-weight:600;">The Reformer - Pushing the limits of language modeling...</a>)</span></p>
 <p>According to recent reports, the model owns exactly one edge, T2, and that edge grants nothing. Two rows carry most of the design weight.</p>
 <p>At T3, facts from the content reach an operation only as tagged argument values inside a proposal. The invoice's due date can fill a summary.due_date field with origin=attachment. The validator refuses attachment-origin values in a payment's payee or amount unless the user started that payment.</p>
 <p>At T4, the evidence column never includes anything in the Evidence state. The policy engine reads scope from the user's authenticated request, not from the conversation. Once a policy engine infers intent from context, injected text has a path to authorization.</p>
@@ -200,20 +200,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="my-boss-probably-used-ai-what-school-leaders-need-to-know-about-a-364663.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #364663. “My boss probably used AI”: What school leaders need to know about AI, authenticity, and trust
+        <a href="tech-report-my-boss-probably-used-ai-what-school-leaders-need-to--376083.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #376083. Tech Report: “My boss probably used AI”: What school leaders need to know about AI, authenticity, and trust
         </a>
         
-        <a href="director-of-machine-learning-insights-368161.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #368161. Director of Machine Learning Insights
+        <a href="tech-report-the-age-of-machine-learning-as-code-has-arrived-379679.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379679. Tech Report: The Age of Machine Learning As Code Has Arrived
         </a>
         
-        <a href="director-of-machine-learning-insights-part-2-saas-edition-368160.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #368160. Director of Machine Learning Insights [Part 2: SaaS Edition]
+        <a href="latest-update-bert-101-state-of-the-art-nlp-model-explained-379658.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379658. Latest Update: BERT 101 - State Of The Art NLP Model Explained
         </a>
         
-        <a href="tech-report-dell-enterprise-hub-is-all-you-need-to-build-ai-on-pr-368149.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #368149. Tech Report: Dell Enterprise Hub is all you need to build AI on premises
+        <a href="machine-learning-experts-margaret-mitchell-379652.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379652. Machine Learning Experts - Margaret Mitchell
         </a>
         
     </div>

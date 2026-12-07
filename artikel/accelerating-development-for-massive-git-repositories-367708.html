@@ -150,10 +150,10 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-367708">Industry observers note that android’s source code is big – the Android 17 open source release has 1,084 Git repositories, 1.62 million files, and takes 300 GB for a built workspace. Additionally, in a typical Android source tree with hardware vendor code and first-party applications, the size increases by 2-3x. Traditionally, it took over 30 minutes to fetch Android Open Source Project (AOSP) source code and well over an hour to build on even highly capable developer workstations. As software development evolved over the last 2 years, modern coding harnesses and LLMs have accelerated the development of many projects. These tools are used today for Android operating system development, but the long sync and build times make them less efficient. Both human developers and agents need quick setup, parallel workspaces, and fast build-and-test iteration times.</p>
-<p>We built Another Build File Service (ABFS) to address these bottlenecks. ABFS is a full suite of software across a Linux kernel filesystem module, user-space daemons, and server-side infrastructure. ABFS uses content-addressability across the entire stack to lazy-load and cache source code, developer workspaces, intermediate build files, and build results. <span style="font-size:13px;">(Related: <a href="tech-report-dell-enterprise-hub-is-all-you-need-to-build-ai-on-pr-368149.html" style="color:#2563eb; font-weight:600;">Tech Report: Dell Enterprise Hub is all you need to bui...</a>)</span></p>
-<p>Today, we are excited to announce that ABFS is open source on GitHub.The impact of ABFS to Android is:. <span style="font-size:13px;">(Related: <a href="gemma-3n-fully-available-in-the-open-source-ecosystem-368126.html" style="color:#2563eb; font-weight:600;">Gemma 3n fully available in the open-source ecosystem!...</a>)</span></p>
-<p id="sec-mid-367708">ABFS already powers parallel workflows for developers and agents in Android, but it is designed to scale to other massive Git-based projects.</p>
-<p>Industry observers note that in the Android build system, developers define build rules in Blueprint files (Android.bp), Soong compiles them into Ninja files, and Ninja executes the final build graph (see the Android build overview). Similar to the Make build tool, Ninja is timestamp-based. If a build step’s input file is newer than the existing output file, Ninja rebuilds the output file.</p>
+<p>We built Another Build File Service (ABFS) to address these bottlenecks. ABFS is a full suite of software across a Linux kernel filesystem module, user-space daemons, and server-side infrastructure. ABFS uses content-addressability across the entire stack to lazy-load and cache source code, developer workspaces, intermediate build files, and build results.</p>
+<p>Today, we are excited to announce that ABFS is open source on GitHub.The impact of ABFS to Android is:.</p>
+<p id="sec-mid-367708">ABFS already powers parallel workflows for developers and agents in Android, but it is designed to scale to other massive Git-based projects. <span style="font-size:13px;">(Related: <a href="transformer-based-encoder-decoder-models-379710.html" style="color:#2563eb; font-weight:600;">Transformer-based Encoder-Decoder Models...</a>)</span></p>
+<p>Industry observers note that in the Android build system, developers define build rules in Blueprint files (Android.bp), Soong compiles them into Ninja files, and Ninja executes the final build graph (see the Android build overview). Similar to the Make build tool, Ninja is timestamp-based. If a build step’s input file is newer than the existing output file, Ninja rebuilds the output file. <span style="font-size:13px;">(Related: <a href="breaking-porting-fairseq-wmt19-translation-system-to-transformers-379708.html" style="color:#2563eb; font-weight:600;">Breaking: Porting fairseq wmt19 translation system to t...</a>)</span></p>
 <p id="sec-end-367708">Analyzing the AOSP code for Android 17 shows the sheer disk footprint and file count involved in a single checkout and build.</p>
 <p style="margin-top: 25px;">
 <a href="https://developers.googleblog.com/accelerating-development-for-massive-git-repositories/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
@@ -182,16 +182,16 @@
             📰 #367492. Google Open-Sources ABFS to Accelerate Development in Large Git Repositories
         </a>
         
-        <a href="industry-news-congress-passes-baaja-the-massive-permitting-bill-t-365932.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #365932. Industry News: Congress Passes BAAJA, the Massive Permitting Bill That Will Fast-Track Development on Public Lands
+        <a href="congress-passes-baaja-the-massive-permitting-bill-that-will-fast--377323.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #377323. Congress Passes BAAJA, the Massive Permitting Bill That Will Fast-Track Development on Public Lands
         </a>
         
-        <a href="accelerating-pytorch-transformers-with-intel-sapphire-rapids-part-368158.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #368158. Accelerating PyTorch Transformers with Intel Sapphire Rapids - part 1
+        <a href="accelerating-pytorch-distributed-fine-tuning-with-intel-technolog-379674.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379674. Accelerating PyTorch distributed fine-tuning with Intel technologies
         </a>
         
-        <a href="industry-news-ai-for-game-development-creating-a-farming-game-in--368157.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #368157. Industry News: AI for Game Development: Creating a Farming Game in 5 Days. Part 1
+        <a href="mteb-massive-text-embedding-benchmark-379578.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379578. MTEB: Massive Text Embedding Benchmark
         </a>
         
     </div>

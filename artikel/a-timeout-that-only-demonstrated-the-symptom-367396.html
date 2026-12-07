@@ -162,14 +162,14 @@ carries a CPU quota — a ceiling on how much processor time it may consume per
 periods: the kernel throttled the slice, tasks waited for their next slice of
 CPU, and the producers that needed that CPU never reached "started" before
 their 60 s deadline. The probes reported the timeout. No signal reported the
-starvation. <span style="font-size:13px;">(Related: <a href="latest-update-learn-the-hugging-face-kernel-hub-in-5-minutes-368133.html" style="color:#2563eb; font-weight:600;">Latest Update: Learn the Hugging Face Kernel Hub in 5 M...</a>)</span></p>
+starvation.</p>
 <p id="sec-mid-367396">It has been revealed that that gap — a monitor that can only repeat the failure it was asked to watch —
 is what we fixed. A latest check reads the slice's own cpu.stat counters between
 two samples and reports the share of periods in which the quota bound. If that
 share crosses a threshold, the signal goes RED with the cause in its reason
 line, not just the downstream timeout. The check treats its own first run,
 a stale gap, and counters that went backwards as UNKNOWN, never GREEN — a
-counter you cannot read is not a counter that reads healthy.</p>
+counter you cannot read is not a counter that reads healthy. <span style="font-size:13px;">(Related: <a href="hugging-face-reads-feb-2021-long-range-transformers-379700.html" style="color:#2563eb; font-weight:600;">Hugging Face Reads, Feb. 2021 - Long-range Transformers...</a>)</span></p>
 <p>In a recent development, two smaller repairs came out of the same incident. Producers now print a
 done line after their whole run, because under load the tail after the
 check's own exit — heartbeat, detail write, observation — took 12-43 s, and
@@ -179,7 +179,7 @@ in its prose: each reading reports the contemporaneous cpu.max alongside the
 counters, because the configured quota can change independently of the stored
 history. (We learned that the hard way: an earlier version of the detector
 quoted a 300% quota next to a sample taken under 450% — a stale attribution
-that took one commit to remove.). <span style="font-size:13px;">(Related: <a href="industry-news-ai-for-game-development-creating-a-farming-game-in--368157.html" style="color:#2563eb; font-weight:600;">Industry News: AI for Game Development: Creating a Farm...</a>)</span></p>
+that took one commit to remove.). <span style="font-size:13px;">(Related: <a href="tech-report-block-sparse-matrices-for-smaller-and-faster-language-379711.html" style="color:#2563eb; font-weight:600;">Tech Report: Block Sparse Matrices for Smaller and Fast...</a>)</span></p>
 <p id="sec-end-367396">According to recent reports, the pattern is worth keeping: when a timeout fires, ask what the timed thing
 was waiting for. Sometimes the answer is in the unit's own journal; sometimes
 it is in the cgroup one level down; and the monitor that names the cause is
@@ -207,20 +207,20 @@ worth more than the one that only repeats the symptom.</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="breaking-aws-weekly-roundup-local-zone-in-bogot-30-minute-lambda--367677.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #367677. Breaking: AWS Weekly Roundup: Local Zone in Bogotá, 30-minute Lambda timeout, and more (November 24, 2026)
+        <a href="remember-that-week-when-the-sky-was-falling-because-encryption-wa-378804.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #378804. Remember that week when the sky was falling because encryption was almost broken, only except it wasn't at all?
         </a>
         
-        <a href="the-best-bike-helmets-of-2026-14-editor-tested-picks-starting-at--366520.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #366520. The Best Bike Helmets of 2026: 14 Editor-Tested Picks Starting at Only $30
+        <a href="the-best-bike-helmets-of-2026-14-editor-tested-picks-starting-at--377950.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #377950. The Best Bike Helmets of 2026: 14 Editor-Tested Picks Starting at Only $30
         </a>
         
-        <a href="zwifts-cog-and-click-is-only-1250-for-cyber-mondayand-it-makes-tr-366501.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #366501. Zwift’s Cog and Click Is Only $12.50 for Cyber Monday—and It Makes Trainer Bike Swaps Way Easier
+        <a href="zwifts-cog-and-click-is-only-1250-for-cyber-mondayand-it-makes-tr-377923.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #377923. Zwift’s Cog and Click Is Only $12.50 for Cyber Monday—and It Makes Trainer Bike Swaps Way Easier
         </a>
         
-        <a href="pogaars-world-championship-helmet-is-30-off-for-cyber-mondayand-i-366484.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #366484. Pogačar’s World Championship Helmet Is 30% Off for Cyber Monday—and It’s Not the Only Pro-Level Deal
+        <a href="pogaars-world-championship-helmet-is-30-off-for-cyber-mondayand-i-377906.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #377906. Pogačar’s World Championship Helmet Is 30% Off for Cyber Monday—and It’s Not the Only Pro-Level Deal
         </a>
         
     </div>

@@ -150,12 +150,12 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-367406">I wanted a supplier shortlist to keep conflicting data visible instead of quietly picking the lowest MOQ. When two listings for the same product disagree, an RFQ draft built on the smaller number looks settled when it is not.</p>
-<p>Recent findings suggest that the demo I sketched is two nodes: a Manual Trigger and a Code node. The code groups rows by tech giant, product and country after lowercasing and trimming the text. When quantities disagree it returns MOQ_CONFLICT and leaves the MOQ blank; when no quantity is available it returns MOQ_MISSING. There are no credentials, real supplier records, background jobs or automatic sends in it. <span style="font-size:13px;">(Related: <a href="latest-update-best-ecommerce-platforms-for-developers-six-options-368137.html" style="color:#2563eb; font-weight:600;">Latest Update: Best Ecommerce Platforms for Developers:...</a>)</span></p>
+<p>Recent findings suggest that the demo I sketched is two nodes: a Manual Trigger and a Code node. The code groups rows by tech giant, product and country after lowercasing and trimming the text. When quantities disagree it returns MOQ_CONFLICT and leaves the MOQ blank; when no quantity is available it returns MOQ_MISSING. There are no credentials, real supplier records, background jobs or automatic sends in it.</p>
 <p>Recent findings suggest that sample input: three rows. Demo Supplier A appears twice for the same sheet mask, with quantities 500 and 700. Demo Supplier B has no quantity.</p>
 <p>Expected output: two rows — one flagged MOQ_CONFLICT, one flagged MOQ_MISSING.</p>
 <p id="sec-mid-367406">In a real import, stock quantities and custom packaging or formula tiers should stay separate fields, not be merged into one "MOQ" number.</p>
-<p>Sources indicate that where it breaks down: normalizing the organization name is not enough. Firms use different names, and several products can share one label. Before exporting anything that goes to a supplier, I would want an official company identifier and a separate packaging identifier, plus a review queue that stays short enough to read.</p>
-<p>How do you keep conflicting values visible without turning the review queue into a second spreadsheet? <span style="font-size:13px;">(Related: <a href="breaking-logging-ai-prompts-and-responses-in-java-without-leaking-368128.html" style="color:#2563eb; font-weight:600;">Breaking: Logging AI Prompts and Responses in Java With...</a>)</span></p>
+<p>Sources indicate that where it breaks down: normalizing the organization name is not enough. Firms use different names, and several products can share one label. Before exporting anything that goes to a supplier, I would want an official company identifier and a separate packaging identifier, plus a review queue that stays short enough to read. <span style="font-size:13px;">(Related: <a href="how-to-generate-text-using-different-decoding-methods-for-languag-379713.html" style="color:#2563eb; font-weight:600;">How to generate text: using different decoding methods ...</a>)</span></p>
+<p>How do you keep conflicting values visible without turning the review queue into a second spreadsheet?</p>
 <p id="sec-end-367406">In a recent development, disclosure: this workflow is a demo sketch, not a shipped automation or a customer case. I used an AI assistant to help draft this post. I work on GloSource AI (https://glosourceai.com/en), a sourcing research tool for buyers comparing Korean manufacturers; the demo above is a standalone n8n sketch, not a product feature.</p>
 <p style="margin-top: 25px;">
 <a href="https://dev.to/mubinkim/keeping-conflicting-supplier-moqs-out-of-an-rfq-draft-2kni" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
@@ -180,20 +180,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="tech-report-dell-enterprise-hub-is-all-you-need-to-build-ai-on-pr-368149.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #368149. Tech Report: Dell Enterprise Hub is all you need to build AI on premises
+        <a href="tech-report-block-sparse-matrices-for-smaller-and-faster-language-379711.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379711. Tech Report: Block Sparse Matrices for Smaller and Faster Language Models
         </a>
         
-        <a href="tech-report-how-long-prompts-block-other-requests-optimizing-llm--368131.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #368131. Tech Report: How Long Prompts Block Other Requests - Optimizing LLM Performance
+        <a href="tech-report-the-age-of-machine-learning-as-code-has-arrived-379679.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379679. Tech Report: The Age of Machine Learning As Code Has Arrived
         </a>
         
-        <a href="tech-report-lora-fine-tuning-flux1-dev-on-consumer-hardware-368129.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #368129. Tech Report: (LoRA) Fine-Tuning FLUX.1-dev on Consumer Hardware
+        <a href="tech-report-perceiver-io-a-scalable-fully-attentional-model-that--379669.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379669. Tech Report: Perceiver IO: a scalable, fully-attentional model that works on any modality
         </a>
         
-        <a href="tech-report-efficient-multimodal-data-pipeline-368121.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #368121. Tech Report: Efficient MultiModal Data Pipeline
+        <a href="tech-report-habana-labs-and-hugging-face-partner-to-accelerate-tr-379649.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379649. Tech Report: Habana Labs and Hugging Face Partner to Accelerate Transformer Model Training
         </a>
         
     </div>

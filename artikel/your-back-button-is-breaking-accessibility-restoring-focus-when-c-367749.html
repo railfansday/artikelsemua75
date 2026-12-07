@@ -152,11 +152,11 @@
 <p id="sec-start-367749">Stay up to date with AI tools, model releases, and developer workflows that matter.</p>
 <p>Sources indicate that weekly. Free. One click to leave.</p>
 <p>Sources indicate that 7 Day Free Trial. Cancel Anytime.</p>
-<p>In a recent development, picture a keyboard user shopping for leggings. They tab through 40 product tiles, press "See more" twice, and open the 63rd item. It isn't quite right, so they press Back. <span style="font-size:13px;">(Related: <a href="industry-news-ai-for-game-development-creating-a-farming-game-in--368157.html" style="color:#2563eb; font-weight:600;">Industry News: AI for Game Development: Creating a Farm...</a>)</span></p>
-<p>According to recent reports, A mouse user lands roughly where they left off. The keyboard user's focus is back at the top of the page, on the skip link or the logo. A screen reader user hears the page title and starts over from the header. To get back to tile 63, they have to tab past the navigation, the filters, and 62 products, and only if the "See more" content is still there. <span style="font-size:13px;">(Related: <a href="find-orphan-pages-and-buried-content-build-an-internal-link-graph-368145.html" style="color:#2563eb; font-weight:600;">Find Orphan Pages and Buried Content: Build an Internal...</a>)</span></p>
-<p>This happens on most product listing pages (PLPs), and an automated scanner won't flag it. Every element on the page passes. What's missing is the journey. This post explains why it happens and how to fix it with a small, framework-agnostic pattern.</p>
+<p>In a recent development, picture a keyboard user shopping for leggings. They tab through 40 product tiles, press "See more" twice, and open the 63rd item. It isn't quite right, so they press Back.</p>
+<p>According to recent reports, A mouse user lands roughly where they left off. The keyboard user's focus is back at the top of the page, on the skip link or the logo. A screen reader user hears the page title and starts over from the header. To get back to tile 63, they have to tab past the navigation, the filters, and 62 products, and only if the "See more" content is still there.</p>
+<p>This happens on most product listing pages (PLPs), and an automated scanner won't flag it. Every element on the page passes. What's missing is the journey. This post explains why it happens and how to fix it with a small, framework-agnostic pattern. <span style="font-size:13px;">(Related: <a href="my-journey-to-a-serverless-transformers-pipeline-on-google-cloud-379697.html" style="color:#2563eb; font-weight:600;">My Journey to a serverless transformers pipeline on Goo...</a>)</span></p>
 <p>Browsers handle Back by restoring scroll position, which is a purely visual cue. Keyboard focus and a screen reader's reading position aren't reliably restored. Which one breaks depends on how the page was built:.</p>
-<p>In a recent development, • Multi-page apps (classic server-rendered PLPs). A Back that misses the back/forward cache (bfcache) reloads the page from scratch. Scroll may come back, but focus starts at the document. A bfcache hit keeps the DOM, but browsers and screen readers still vary in where focus and the virtual cursor land.</p>
+<p>In a recent development, • Multi-page apps (classic server-rendered PLPs). A Back that misses the back/forward cache (bfcache) reloads the page from scratch. Scroll may come back, but focus starts at the document. A bfcache hit keeps the DOM, but browsers and screen readers still vary in where focus and the virtual cursor land. <span style="font-size:13px;">(Related: <a href="how-to-train-a-upcoming-language-model-from-scratch-using-transfo-379714.html" style="color:#2563eb; font-weight:600;">How to train a upcoming language model from scratch usi...</a>)</span></p>
 <p>•  Single-page apps (React, Next.js, Vue). The router re-renders the grid on popstate. The old tile element no longer exists, so the focus that was on it is gone and moves to body.</p>
 <p>•  "See more" and infinite scroll. Tiles loaded by a click exist only in memory. After Back, the page often renders just the first batch, so the tile the user opened isn't in the DOM at all. Scroll restoration fails too, and focus has nowhere to go.</p>
 <p>A sighted mouse user can scan the grid and find their place again. A keyboard or screen reader user can only find it by moving through every element before it.</p>
@@ -289,20 +289,20 @@ next.firstLink?.focus(); // move focus to the first new tile
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="tech-report-saturn-comes-back-more-than-once-in-your-lifetime-her-366535.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #366535. Tech Report: Saturn Comes Back More Than Once in Your Lifetime. Here’s What to Know About Your Second Saturn Return.
+        <a href="back-to-testing-shiba-inus-shytoshi-kusama-goes-quiet-after-brief-374073.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #374073. Back to Testing? Shiba Inu’s Shytoshi Kusama Goes Quiet After Brief X Return
         </a>
         
-        <a href="it-is-not-cyber-related-chase-blamed-a-software-bug-for-its-nov-1-362832.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #362832. ‘It is not cyber-related’: Chase blamed a software bug for its Nov. 16 outage. Customers hit with fees still have to ask for their money back
+        <a href="how-we-sped-up-transformer-inference-100x-for-api-customers-379706.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379706. How we sped up transformer inference 100x for 🤗 API customers
         </a>
         
-        <a href="back-to-testing-shiba-inus-shytoshi-kusama-goes-quiet-after-brief-362519.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #362519. Back to Testing? Shiba Inu’s Shytoshi Kusama Goes Quiet After Brief X Return
+        <a href="putting-rl-back-in-rlhf-379276.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379276. Putting RL back in RLHF
         </a>
         
-        <a href="report-liverpool-to-make-surprise-return-for-29-year-old-left-bac-358590.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #358590. Report: Liverpool to make surprise return for 29-year-old left-back
+        <a href="from-deepspeed-to-fsdp-and-back-again-with-hugging-face-accelerat-379274.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379274. From DeepSpeed to FSDP and Back Again with Hugging Face Accelerate
         </a>
         
     </div>
