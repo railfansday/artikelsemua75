@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Know Which Java Build You Are Running?</title>
+    <meta name="description" content="At the JFall Conference in November (Ede, The Netherlands) I talked to a lot of Java developers and DevRel colleagues, and I asked everyone the same questi">
+    <meta name="keywords" content="build, java, release, recent, security, cves, azul, which">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/do-you-know-which-java-build-you-are-running-390480.html">
+    
+    <meta property="og:title" content="Do You Know Which Java Build You Are Running?">
+    <meta property="og:description" content="At the JFall Conference in November (Ede, The Netherlands) I talked to a lot of Java developers and DevRel colleagues, and I asked everyone the same questi">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fwebtechie.be%2Fpost%2Fdo-you-know-which-java-build-you-are-running%2Fheader.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/do-you-know-which-java-build-you-are-running-390480.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Do You Know Which Java Build You Are Running?">
+    <meta name="twitter:description" content="At the JFall Conference in November (Ede, The Netherlands) I talked to a lot of Java developers and DevRel colleagues, and I asked everyone the same questi">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fwebtechie.be%2Fpost%2Fdo-you-know-which-java-build-you-are-running%2Fheader.jpg">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Do You Know Which Java Build You Are Running?", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fwebtechie.be%2Fpost%2Fdo-you-know-which-java-build-you-are-running%2Fheader.jpg"], "datePublished": "2026-12-08T23:00:00", "dateModified": "2026-12-08T23:12:52.262649", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/do-you-know-which-java-build-you-are-running-390480.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Do You Know Which Java Build You Are Running??", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Do You Know Which Java Build You Are Running?' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Do You Know Which Java Build You Are Running?</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 5 min read (1074 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>At the JFall Conference in November (Ede, The Netherlands) I talked to a lot of Java developers and DevRel colleagues, and I asked everyone the same question: which Java version do you run?</li><li style='margin-bottom:6px;'>Then I asked a second question: which build?</li><li style='margin-bottom:6px;'>In a recent development, up till the first half of 2026, all supported Java versions received security updates for CVEs every quarter.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-390480"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-390480"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-390480"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Do You Know Which Java Build You Are Running?" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fwebtechie.be%2Fpost%2Fdo-you-know-which-java-build-you-are-running%2Fheader.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-390480">At the JFall Conference in November (Ede, The Netherlands) I talked to a lot of Java developers and DevRel colleagues, and I asked everyone the same question: which Java version do you run? Most stated 21, and a growing group said 25. That made me happy, because both are recent Long-Term Support (LTS) releases. Until a few years ago, the answer still included a lot of 8 and 11...</p>
+<p>Then I asked a second question: which build? Almost nobody could answer. "21" is not an answer. It is a family of builds, and the distance between the oldest and the newest one is years of security fixes. <span style="font-size:13px;">(Related: <a href="find-orphan-pages-and-buried-content-build-an-internal-link-graph-391322.html" style="color:#2563eb; font-weight:600;">Find Orphan Pages and Buried Content: Build an Internal...</a>)</span></p>
+<p>In a recent development, up till the first half of 2026, all supported Java versions received security updates for CVEs every quarter. In July 2026, it was declared that the timing for security updates changed from quarterly to monthly. Next to these scheduled upgrade releases, there were also two out-of-cycle releases in October 2026. Which gives us the following timeline for the last two months:. <span style="font-size:13px;">(Related: <a href="build-live-video-chat-with-webrtc-from-first-call-to-production-d-391310.html" style="color:#2563eb; font-weight:600;">Build Live Video Chat With WebRTC: From First Call to P...</a>)</span></p>
+<p>Sources indicate that A CVE (Common Vulnerabilities and Exposures) is a publicly listed security flaw with a unique ID, such as CVE-2026-114938. When a vendor "fixes 53 CVEs", the update closes 53 separately documented vulnerabilities.</p>
+<p>Recent findings suggest that three releases in five days, and a fourth four weeks later. If you installed the October quarterly revision and walked away, you run a build that is already outdated.</p>
+<p>It has been revealed that I wrote about the first two events in Azul Zulu October 2026 Quarterly Update: 53 CVEs, Then a Zero-Day One Day Later. My colleague Miles Dawborne explains why Java estates lag behind browsers in Java Patching at Incident Speed. And Java4Shell (CVE-2026-114938) demonstrates that the next critical flaw does not wait for the next quarter.</p>
+<p>Sources indicate that my colleague Simon Ritter makes the bigger argument in Free Java, Real Risk: Why Unsupported OpenJDK Is Now a Security Gamble. AI agents shorten the time between disclosure and exploit from weeks to hours. He cites the 2026 Verizon DBIR, which puts the median time to fix a known vulnerability at 43 days.</p>
+<p>Industry observers note that compare those two numbers: attackers need hours, while most organizations need weeks. To close that gap, you need to know which build runs where and be able to replace it fast.</p>
+<p>I work for Azul and write the release notes. The advice in this post applies to any OpenJDK build, but the build numbers and release notes I link are from Azul Zulu.</p>
+<p>Sources indicate that open a terminal on your laptop, your build server, and one production node. Run:.</p>
+<p>The output looks like this on a current Azul Zulu 21 build (the exact strings on your machine differ):.</p>
+<p>According to recent reports, if you see 21.0.9 or 25.0.1, you run a build from October 2025. A full year of security fixes is missing. You can find back the release date in this Version Search Tool.</p>
+<p>The Version Search Tool shows the release that contains OpenJDK 21.0.13.</p>
+<p>The Azul Core release notes list every build. The table below shows the November 17, 2026 monthly revision for Java 21 and 25:.</p>
+<p>In a recent development, A table of the latest builds tells you where you should be. It does not tell you how far behind you are. The CVE History tool in the Azul Core docs answers that question.</p>
+<p>Pick an LTS version (6, 7, 8, 11, 17, 21 or 25) and then the OpenJDK release you run. The tool demonstrates three views:.</p>
+<p id="sec-mid-390480">You can also download the number of fixed CVEs per release as a CSV file, for example to add to a report for your security team.</p>
+<p>Accumulated Vulnerability Exposure for Java 21.</p>
+<p>CVE Fixes in 2026 per Release for Java 21, with the peak of October 2026.</p>
+<p>The first part of the list with the CVEs per release.</p>
+<p>Industry observers note that the numbers make the point. When you are running 21.0.0 (October 2023), you are exposed to 150 CVEs compared to version 21.0.13 (November 2026):.</p>
+<p>Recent findings suggest that the tool only counts CVEs fixed in OpenJDK builds. It leaves out CVEs that other distributions fixed and that are known not to affect Zulu. Figures for older releases can differ slightly from numbers other OpenJDK vendors report.</p>
+<p>In a recent development, knowing your build is the first step. The second step is making updates easy. If replacing a JDK takes a long call and a week of coordination, you cannot react fast enough.</p>
+<p>Containers carry their own JDK and their own trust store. Patching the host changes nothing inside the image. Azul publishes the Docker Official Image azul-zulu, so you can use it without a namespace. Choose between two tag styles:.</p>
+<p>According to recent reports, floating tags give you the newest build on every rebuild. Pinned tags give you reproducible builds, but you must bump them.</p>
+<p>Recent findings suggest that if you install the JDK with a package manager, the upgrade is one command and a restart. Put it in your configuration management tool (Ansible, Puppet, Chef,...) so every server gets the same build on the same day. A JDK you installed by hand from a tarball two years ago is the one nobody remembers. Replace it with a managed package.</p>
+<p>According to recent reports, you cannot patch what you cannot find. Ask three questions about every application:.</p>
+<p>Industry observers note that start with a simple spreadsheet. A script that runs java -version over SSH is even better. The goal is to get your answers in minutes, not days.</p>
+<p>Install the CPU line quickly, after a short test, because it only contains security fixes and carries little regression risk. Test the PSU line over a longer period and move to it before the next quarterly release. That way a zero-day like the eMudhra case becomes a rebuild and a redeploy, not a regression test campaign.</p>
+<p>Pick one of your Java applications right now and do two things:.</p>
+<p>If the numbers match, ask yourself how fast your team would have reached them after the October 24 release. If they do not match, you now know what to fix first.</p>
+<p>I cannot tell you when the next critical vulnerability shows up. But on that day, you want to know the answer to "which build do we run?" already, instead of starting to look for it.</p>
+<p id="sec-end-390480">Originally published on webtechie.be.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/fdelporte/do-you-know-which-java-build-you-are-running-2af6" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-do-you-know-which-creatine-supplements-to-trust-a-dietitian-h-385155.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #385155. How Do You Know Which Creatine Supplements to Trust? A Dietitian Helps Cut Through the Noise
+        </a>
+        
+        <a href="find-orphan-pages-and-buried-content-build-an-internal-link-graph-391322.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391322. Find Orphan Pages and Buried Content: Build an Internal Link Graph for Your Site
+        </a>
+        
+        <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-391321.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391321. Running an AI Agent on a Local LLM: What I Measured on One GPU
+        </a>
+        
+        <a href="latest-update-logging-ai-prompts-and-responses-in-java-without-le-391317.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391317. Latest Update: Logging AI Prompts and Responses in Java Without Leaking Sensitive Data
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

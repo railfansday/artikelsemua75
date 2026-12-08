@@ -150,9 +150,9 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-378763">According to recent reports, everyone’s been using Claude and OpenAI as coding assistants for the last few years, but there’s less appeal if you look at the developments coming out of open source projects like Open R1. If we look at the evaluation on LiveCodeBench below, we can see that the 7B parameter variant outperforms Claude 3.7 Sonnet and GPT-4o. These models are the daily drivers of many engineers in applications like Cursor and VSCode.</p>
-<p>Evals are great and all, but I want to get my hands dirty and feel the commits! This blog post focuses on how you can integrate these models in your IDE now. We will set up OlympicCoder 7B, the smaller of the two OlympicCoder variants, and we’ll use a quantized variant for optimum local inference. Here’s the stack we’re going to use:. <span style="font-size:13px;">(Related: <a href="tech-report-block-sparse-matrices-for-smaller-and-faster-language-379711.html" style="color:#2563eb; font-weight:600;">Tech Report: Block Sparse Matrices for Smaller and Fast...</a>)</span></p>
-<p>Recent findings suggest that it’s important to say that we chose this stack purely for simplicity. You might want to experiment with the larger model and/or different GGUF files. Or even alternative inference engines like llama.cpp. <span style="font-size:13px;">(Related: <a href="how-to-train-a-upcoming-language-model-from-scratch-using-transfo-379714.html" style="color:#2563eb; font-weight:600;">How to train a upcoming language model from scratch usi...</a>)</span></p>
-<p>LM Studio is like a control panel for AI models. It integrates with the Hugging Face hub to pull models, helps you find the right GGUF file, and exposes an API that other applications can use to interact with the model.</p>
+<p>Evals are great and all, but I want to get my hands dirty and feel the commits! This blog post focuses on how you can integrate these models in your IDE now. We will set up OlympicCoder 7B, the smaller of the two OlympicCoder variants, and we’ll use a quantized variant for optimum local inference. Here’s the stack we’re going to use:. <span style="font-size:13px;">(Related: <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-391321.html" style="color:#2563eb; font-weight:600;">Running an AI Agent on a Local LLM: What I Measured on ...</a>)</span></p>
+<p>Recent findings suggest that it’s important to say that we chose this stack purely for simplicity. You might want to experiment with the larger model and/or different GGUF files. Or even alternative inference engines like llama.cpp.</p>
+<p>LM Studio is like a control panel for AI models. It integrates with the Hugging Face hub to pull models, helps you find the right GGUF file, and exposes an API that other applications can use to interact with the model. <span style="font-size:13px;">(Related: <a href="securing-fastapi-applications-jwt-authentication-and-rate-limitin-391315.html" style="color:#2563eb; font-weight:600;">Securing FastAPI Applications: JWT Authentication and R...</a>)</span></p>
 <p>In short, it lets you download and run them without any complicated setup.</p>
 <p>The GGUF files that we need are hosted on the hub. We can open the model from the hub in LMStudio, using the ‘Use this model’ button:.</p>
 <p>This will link to the LMStudio application and open it on your machine. You’ll just need to Choose a Quantization. I went for Q4_K_M because it will perform well on most devices. If you have more compute, you might want to try out one of the options with Q8_*.</p>
@@ -190,20 +190,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="op-ed-the-fbis-counter-drone-training-pipeline-is-open-heres-how--376576.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #376576. Op-Ed: The FBI’s Counter-Drone Training Pipeline Is Open. Here’s How Agencies Can Use It.
+        <a href="op-ed-the-fbis-counter-drone-training-pipeline-is-open-heres-how--388258.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #388258. Op-Ed: The FBI’s Counter-Drone Training Pipeline Is Open. Here’s How Agencies Can Use It.
         </a>
         
-        <a href="what-is-amazon-ergo-the-open-weights-ai-model-built-for-coding-373851.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #373851. What Is Amazon Ergo? The Open-Weights AI Model Built for Coding
+        <a href="what-is-amazon-ergo-the-open-weights-ai-model-built-for-coding-385651.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #385651. What Is Amazon Ergo? The Open-Weights AI Model Built for Coding
         </a>
         
-        <a href="we-raised-100-million-for-open-collaborative-machine-learning-379639.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379639. We Raised $100 Million for Open & Collaborative Machine Learning 🚀
+        <a href="welcome-gemma-googles-upcoming-open-llm-391293.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391293. Welcome Gemma - Google’s upcoming open LLM
         </a>
         
-        <a href="student-ambassador-programs-call-for-applications-is-open-379637.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379637. Student Ambassador Program’s call for applications is open!
+        <a href="introducing-the-open-arabic-llm-leaderboard-391292.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391292. Introducing the Open Arabic LLM Leaderboard
         </a>
         
     </div>

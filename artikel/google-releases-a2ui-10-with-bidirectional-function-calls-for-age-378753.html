@@ -167,8 +167,8 @@ Google Releases A2UI 1.0 with Bidirectional Function Calls for Agent-Driven Inte
 									
 									3
 									min read.</p>
-<p>A2UI, Google's open protocol for generative UI, has reached version 1.0, the first stable release of a specification that lets AI agents answer with interactive screens, such as forms, charts or pickers, instead of walls of text. <span style="font-size:13px;">(Related: <a href="my-journey-to-a-serverless-transformers-pipeline-on-google-cloud-379697.html" style="color:#2563eb; font-weight:600;">My Journey to a serverless transformers pipeline on Goo...</a>)</span></p>
-<p>Sources indicate that A2UI 1.0 introduces several changes, including bidirectional function calls, mixing of components from several catalogs on a single surface, accessibility baked into the protocol, and a reworked wire format that reserves an @ prefix for protocol keys. Open source renderers now ship for React, Angular, Lit, Flutter and SwiftUI, with Jetpack Compose on Android right now at v0.9.1 and v1.0 support stated as "coming soon". Agent SDKs are available in Python, TypeScript and Dart. <span style="font-size:13px;">(Related: <a href="using-mixing-hugging-face-models-with-gradio-20-379691.html" style="color:#2563eb; font-weight:600;">Using &amp; Mixing Hugging Face Models with Gradio 2.0...</a>)</span></p>
+<p>A2UI, Google's open protocol for generative UI, has reached version 1.0, the first stable release of a specification that lets AI agents answer with interactive screens, such as forms, charts or pickers, instead of walls of text. <span style="font-size:13px;">(Related: <a href="how-to-build-a-unified-lead-tracking-pipeline-for-web-forms-and-p-391316.html" style="color:#2563eb; font-weight:600;">How to Build a Unified Lead Tracking Pipeline for Web F...</a>)</span></p>
+<p>Sources indicate that A2UI 1.0 introduces several changes, including bidirectional function calls, mixing of components from several catalogs on a single surface, accessibility baked into the protocol, and a reworked wire format that reserves an @ prefix for protocol keys. Open source renderers now ship for React, Angular, Lit, Flutter and SwiftUI, with Jetpack Compose on Android right now at v0.9.1 and v1.0 support stated as "coming soon". Agent SDKs are available in Python, TypeScript and Dart. <span style="font-size:13px;">(Related: <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-391321.html" style="color:#2563eb; font-weight:600;">Running an AI Agent on a Local LLM: What I Measured on ...</a>)</span></p>
 <p>According to recent reports, the headline change is bidirectional remote procedure calls. In 0.9, which InfoQ covered in July, calls were one way from agent to renderer. A2UI 1.0 adds callRendererFunction and callAgentFunction messages, each with its own response envelope. Google's example is a flight or reservation picker that can check availability on the spot, without a round trip through the chat stream.</p>
 <p>According to recent reports, the design extends a function as data pattern already familiar from controlled generative UI frameworks such as json-render and LangChain's components as tools, where the agent never ships executable code and only references function names the host app has registered. The A2UI specification notes that "functions are catalog-defined abstractions that avoid sending raw executable code across the wire.".</p>
 <p>Catalogs declare an allowedCallers field per function (rendererOnly by default, agentOnly, or rendererOrAgent), and unauthorised invocations are rejected at runtime with INVALID_FUNCTION_CALL. Sensitive actions such as openUrl must set requiresUserActivation, which forces them to rendererOnly and blocks the agent from firing them without a real user gesture. Data binding is server side, which Google notes means sensitive values "never reach the model.".</p>
@@ -209,20 +209,20 @@ Google Releases A2UI 1.0 with Bidirectional Function Calls for Agent-Driven Inte
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="breaking-microsoft-calls-for-ai-safety-law-that-would-let-the-gov-385785.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #385785. Breaking: Microsoft calls for AI safety law that would let the government halt dangerous model releases
+        </a>
+        
+        <a href="nori-releases-an-ai-agent-to-help-families-manage-their-everyday--379844.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #379844. Nori releases an AI agent to help families manage their everyday lives
+        </a>
+        
         <a href="google-releases-gemma-2-2b-shieldgemma-and-gemma-scope-379191.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #379191. Google releases Gemma 2 2B, ShieldGemma and Gemma Scope
         </a>
         
         <a href="google-health-514-revision-rolling-out-with-search-function-today-378966.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #378966. Google Health 5.14 revision rolling out with search function, ‘Today’ updates
-        </a>
-        
-        <a href="aws-relaunches-amplify-as-a-full-stack-platform-with-postgres-and-378743.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #378743. AWS Relaunches Amplify as a Full-Stack Platform with Postgres and Agent-Driven Deploys
-        </a>
-        
-        <a href="abre-releases-vera-analytics-agent-built-to-retire-static-k-12-da-376103.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #376103. Abre Releases “Vera,” Analytics Agent Built to Retire Static K-12 Dashboards
         </a>
         
     </div>

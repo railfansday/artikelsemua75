@@ -174,18 +174,18 @@ and returns its AST. We can then manipulate the AST by rewriting it, or even
 synthesizing a upcoming method or proc around some part of the original AST. But
 we’ll also need some tool that allows us to actually run the code represented by
 the rewritten AST. This is what Steadfast.eval_ast does. It takes an AST,
-converts it to source code, and evaluates the code:. <span style="font-size:13px;">(Related: <a href="how-to-train-a-upcoming-language-model-from-scratch-using-transfo-379714.html" style="color:#2563eb; font-weight:600;">How to train a upcoming language model from scratch usi...</a>)</span></p>
+converts it to source code, and evaluates the code:. <span style="font-size:13px;">(Related: <a href="welcome-gemma-googles-upcoming-open-llm-391293.html" style="color:#2563eb; font-weight:600;">Welcome Gemma - Google’s upcoming open LLM...</a>)</span></p>
 <p>So, eval_ast can be regarded as a wrapper around eval. But actually, it has
 a few more tricks up its sleeve. For example, you can pass a receiver: option
 in order to perform an instance_eval:.</p>
-<p>You can also use a binding if you want to use some local variables:.</p>
+<p>You can also use a binding if you want to use some local variables:. <span style="font-size:13px;">(Related: <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-391321.html" style="color:#2563eb; font-weight:600;">Running an AI Agent on a Local LLM: What I Measured on ...</a>)</span></p>
 <p>As you can see, you can evaluate any AST whether it contains a method
 definition, a lambda definition, a sequence of statements, or a single
 expression.</p>
 <p>Sources indicate that another capability of eval_ast is source mapping. When executing modified
 ASTs, any exception raised within the generated code may include incorrect or
 non-sensical backtrace entries. Here’s a simple example, where we raise an
-exception in a bit of synthesized code:. <span style="font-size:13px;">(Related: <a href="simple-considerations-for-simple-people-building-fancy-neural-net-379701.html" style="color:#2563eb; font-weight:600;">Simple considerations for simple people building fancy ...</a>)</span></p>
+exception in a bit of synthesized code:.</p>
 <p>The backtrace will look something like this:.</p>
 <p>Industry observers note that because the expression that raises the exception is synthesized (converted to
 AST, then to source code, then evaled), and because rewritten ASTs can contain
@@ -327,20 +327,20 @@ Steadfast requires Ruby 4.1, which is due to be released on Christmas day!).</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="tech-report-battlefield-labs-is-coming-back-for-a-short-session-t-373257.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #373257. Tech Report: Battlefield Labs is coming back for a short session to test out next week's Battlefield 6 upgrade, and you can expect more tests in the future, too
+        <a href="fine-tune-any-llm-from-the-hugging-face-hub-with-together-ai-391175.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391175. Fine-tune Any LLM from the Hugging Face Hub with Together AI
         </a>
         
-        <a href="data-is-better-together-enabling-communities-to-collectively-buil-379364.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379364. Data is better together: Enabling communities to collectively build better datasets together using Argilla and Hugging Face Spaces
+        <a href="breaking-building-the-open-agent-ecosystem-together-introducing-o-391135.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391135. Breaking: Building the Open Agent Ecosystem Together: Introducing OpenEnv
         </a>
         
-        <a href="tech-report-data-is-better-together-a-look-back-and-forward-379266.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379266. Tech Report: Data Is Better Together: A Look Back and Forward
+        <a href="a-big-change-is-coming-to-the-doordash-app-for-millions-of-americ-391019.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391019. A big change is coming to the DoorDash app for millions of Americans
         </a>
         
-        <a href="google-home-app-prepares-upgrade-for-favorites-page-with-more-til-379066.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379066. Google Home app prepares upgrade for Favorites page with more tile customization
+        <a href="the-best-things-in-open-source-are-built-together-390757.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #390757. The best things in open source are built together
         </a>
         
     </div>

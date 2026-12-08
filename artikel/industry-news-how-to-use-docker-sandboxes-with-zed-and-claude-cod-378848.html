@@ -150,11 +150,11 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-378848">According to recent reports, zed is great. I use it every day to write and review code, and its Agent panel lets me hand tasks to Claude Code without leaving the editor.</p>
-<p>Sources indicate that but I want an element of isolation for those agent sessions. I let agents run Docker commands all the time, and I don’t like them doing it against my host Docker, right next to my files and credentials.</p>
-<p>Doing that manually is challenging. Running the agent in a plain container means mounting the Docker socket, which hands it my host Docker anyway. Setting up a separate VM for every project is slow and easy to get wrong.</p>
+<p>Sources indicate that but I want an element of isolation for those agent sessions. I let agents run Docker commands all the time, and I don’t like them doing it against my host Docker, right next to my files and credentials. <span style="font-size:13px;">(Related: <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-391321.html" style="color:#2563eb; font-weight:600;">Running an AI Agent on a Local LLM: What I Measured on ...</a>)</span></p>
+<p>Doing that manually is challenging. Running the agent in a plain container means mounting the Docker socket, which hands it my host Docker anyway. Setting up a separate VM for every project is slow and easy to get wrong. <span style="font-size:13px;">(Related: <a href="trump-touts-renderings-of-lincoln-memorial-promenade-as-next-dc-p-391327.html" style="color:#2563eb; font-weight:600;">Trump touts renderings of Lincoln Memorial promenade as...</a>)</span></p>
 <p>In a recent development, now, with Docker Sandboxes, that changes. Docker Sandboxes gives each agent session, no matter which agent, a microVM with its own Docker daemon. The agent can build and run applications, but only inside the sandbox, with only the folder I mount and only the network hosts I allow.</p>
-<p>And I don’t have to learn anything new, because it integrates easily with Zed. Zed connects to coding agents through the Agent Client Protocol (ACP), and any command that speaks ACP can be an agent in Zed. So I create a sandbox with Docker’s Claude ACP kit and add sbx exec -i  claude-agent-acp as a custom agent. Zed’s agent panel works the same as before, but with Docker Sandboxes, Claude Code now runs inside a microVM. <span style="font-size:13px;">(Related: <a href="deploy-hugging-face-models-easily-with-amazon-sagemaker-379688.html" style="color:#2563eb; font-weight:600;">Deploy Hugging Face models easily with Amazon SageMaker...</a>)</span></p>
-<p>That matters because I can let the agent work without approving every command, knowing that whatever it does stays inside the sandbox and never touches my machine. <span style="font-size:13px;">(Related: <a href="tech-report-the-age-of-machine-learning-as-code-has-arrived-379679.html" style="color:#2563eb; font-weight:600;">Tech Report: The Age of Machine Learning As Code Has Ar...</a>)</span></p>
+<p>And I don’t have to learn anything new, because it integrates easily with Zed. Zed connects to coding agents through the Agent Client Protocol (ACP), and any command that speaks ACP can be an agent in Zed. So I create a sandbox with Docker’s Claude ACP kit and add sbx exec -i  claude-agent-acp as a custom agent. Zed’s agent panel works the same as before, but with Docker Sandboxes, Claude Code now runs inside a microVM.</p>
+<p>That matters because I can let the agent work without approving every command, knowing that whatever it does stays inside the sandbox and never touches my machine.</p>
 <p>I’m a Docker Captain. I set this up on macOS with sbx v0.51.0 and the current Zed release, and every command and output below is from that run, including the two things that didn’t work the first time.</p>
 <p>Industry observers note that you need the sbx CLI, Zed, and a Claude account. Docker Desktop isn’t required, because sbx runs sandboxes on its own. On macOS, install both with Homebrew:.</p>
 <p>On Windows, install sbx with winget install Docker.sbx.</p>
@@ -210,20 +210,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="how-to-use-docker-sandboxes-with-aider-390795.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #390795. How to Use Docker Sandboxes with Aider
+        </a>
+        
         <a href="industry-news-graph-memory-for-coding-agents-explained-with-a-cla-378750.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #378750. Industry News: Graph Memory for Coding Agents, Explained With a Claude Code Plugin
         </a>
         
-        <a href="industry-news-interactively-explore-your-huggingface-dataset-with-379416.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379416. Industry News: Interactively explore your Huggingface dataset with one line of code
+        <a href="industry-news-bigcodearena-judging-code-generations-end-to-end-wi-391149.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391149. Industry News: BigCodeArena: Judging code generations end to end with code executions
         </a>
         
-        <a href="industry-news-optimum-nvidia-unlocking-blazingly-fast-llm-inferen-379407.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379407. Industry News: Optimum-NVIDIA Unlocking blazingly fast LLM inference in just 1 line of code
-        </a>
-        
-        <a href="industry-news-codegemma-an-official-google-release-for-code-llms-379343.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379343. Industry News: CodeGemma - an official Google release for code LLMs
+        <a href="breaking-docker-sandboxes-vs-containers-choosing-the-right-isolat-390813.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #390813. Breaking: Docker Sandboxes vs. Containers: Choosing the Right Isolation for AI Agents
         </a>
         
     </div>

@@ -150,12 +150,12 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-378935">You must be familiar with this message 🤬:.</p>
-<p>Recent findings suggest that while it's easy to see that GPU memory is full, understanding why and how to fix it can be more challenging. In this tutorial, we'll go step by step on how to visualize and understand GPU memory usage in PyTorch during training. We’ll also see how to estimate memory requirements and optimize GPU memory usage. <span style="font-size:13px;">(Related: <a href="hugging-face-on-pytorch-xla-tpus-379703.html" style="color:#2563eb; font-weight:600;">Hugging Face on PyTorch / XLA TPUs...</a>)</span></p>
-<p>PyTorch provides a handy tool for visualizing GPU memory usage:.</p>
+<p>Recent findings suggest that while it's easy to see that GPU memory is full, understanding why and how to fix it can be more challenging. In this tutorial, we'll go step by step on how to visualize and understand GPU memory usage in PyTorch during training. We’ll also see how to estimate memory requirements and optimize GPU memory usage. <span style="font-size:13px;">(Related: <a href="latest-update-how-consumer-ai-companions-handle-context-windows-p-391305.html" style="color:#2563eb; font-weight:600;">Latest Update: How Consumer AI Companions Handle Contex...</a>)</span></p>
+<p>PyTorch provides a handy tool for visualizing GPU memory usage:. <span style="font-size:13px;">(Related: <a href="accelerating-pytorch-transformers-with-intel-sapphire-rapids-part-391297.html" style="color:#2563eb; font-weight:600;">Accelerating PyTorch Transformers with Intel Sapphire R...</a>)</span></p>
 <p>In a recent development, running this code generates a profile.pkl file that contains a history of GPU memory usage during execution. You can visualize this history at: https://pytorch.org/memory_viz.</p>
 <p>By dragging and dropping your profile.pkl file, you will see a graph like this:.</p>
 <p>Let's break down this graph into key parts:.</p>
-<p>Model Creation: Memory increases by 2 GB, corresponding to the model's size:. <span style="font-size:13px;">(Related: <a href="how-to-train-a-upcoming-language-model-from-scratch-using-transfo-379714.html" style="color:#2563eb; font-weight:600;">How to train a upcoming language model from scratch usi...</a>)</span></p>
+<p>Model Creation: Memory increases by 2 GB, corresponding to the model's size:.</p>
 <p>In a recent development, 10,000×50,000 weights+50,000 biases in float32 (4 bytes)  ⟹  (5×108)×4 bytes=2 GB. 10{,}000 \times 50{,}000 \text{ weights} + 50{,}000 \text{ biases in } \texttt{float32 }\text{(4 bytes)} \implies (5 \times 10^8) \times 4 \, \text{bytes} = 2 \, \text{GB}. 10,000×50,000 weights+50,000 biases in float32 (4 bytes)⟹(5×108)×4bytes=2GB.</p>
 <p>This memory (in blue) persists throughout execution.</p>
 <p>Input Tensor Creation (1st Loop): Memory increases by 200 MB matching the input tensor size:.</p>
@@ -237,20 +237,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="sizing-gpu-memory-for-a-rag-service-kv-cache-context-and-concurre-368019.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #368019. Sizing GPU Memory for a RAG Service: KV Cache, Context and Concurrency
+        <a href="sizing-gpu-memory-for-a-rag-service-kv-cache-context-and-concurre-391295.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391295. Sizing GPU Memory for a RAG Service: KV Cache, Context and Concurrency
         </a>
         
-        <a href="hugging-face-on-pytorch-xla-tpus-379703.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379703. Hugging Face on PyTorch / XLA TPUs
+        <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-391321.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391321. Running an AI Agent on a Local LLM: What I Measured on One GPU
         </a>
         
-        <a href="accelerating-pytorch-distributed-fine-tuning-with-intel-technolog-379674.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379674. Accelerating PyTorch distributed fine-tuning with Intel technologies
+        <a href="latest-update-how-consumer-ai-companions-handle-context-windows-p-391305.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391305. Latest Update: How Consumer AI Companions Handle Context Windows, Persistent Memory, and Voice Latency
         </a>
         
-        <a href="accelerate-large-model-training-using-pytorch-fully-sharded-data--379642.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379642. Accelerate Large Model Training using PyTorch Fully Sharded Data Parallel
+        <a href="accelerating-pytorch-transformers-with-intel-sapphire-rapids-part-391297.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391297. Accelerating PyTorch Transformers with Intel Sapphire Rapids - part 1
         </a>
         
     </div>

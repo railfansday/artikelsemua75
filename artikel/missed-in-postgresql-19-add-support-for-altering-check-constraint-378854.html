@@ -153,12 +153,12 @@
 <p>It has been revealed that postgreSQL 18 added NOT ENFORCED constraints. You could create CHECK (or foreign key) constraint that is not enforced, but later on, you could change enforceability only for foreign keys. For CHECK constraints the only option was to drop the constraint and create it again.</p>
 <p>Now, we can just flip it. Let's make a test table:.</p>
 <p>According to recent reports, all as expected. Now, let's say that we have to load some data that we know is not perfect, and fix it later. We can temporarily turn off the constraint:.</p>
-<p>Industry observers note that please note that not enforced constraint is also automatically marked as not validated. Which makes sense – PostgreSQL can't guarantee anything about the data anymore. <span style="font-size:13px;">(Related: <a href="industry-news-faster-tensorflow-models-in-hugging-face-transforme-379704.html" style="color:#2563eb; font-weight:600;">Industry News: Faster TensorFlow models in Hugging Face...</a>)</span></p>
+<p>Industry observers note that please note that not enforced constraint is also automatically marked as not validated. Which makes sense – PostgreSQL can't guarantee anything about the data anymore. <span style="font-size:13px;">(Related: <a href="industry-news-introducing-helmet-holistically-evaluating-long-con-391289.html" style="color:#2563eb; font-weight:600;">Industry News: Introducing HELMET: Holistically Evaluat...</a>)</span></p>
 <p>What happens if I try to enforce it again, while bad data is still there?</p>
-<p id="sec-mid-378854">Recent findings suggest that good. Switching to enforced scans the whole table, and refuses if anything is wrong. Let's fix the data and retry:.</p>
+<p id="sec-mid-378854">Recent findings suggest that good. Switching to enforced scans the whole table, and refuses if anything is wrong. Let's fix the data and retry:. <span style="font-size:13px;">(Related: <a href="latest-update-5-things-most-developers-get-wrong-when-turning-ima-391304.html" style="color:#2563eb; font-weight:600;">Latest Update: 5 Things Most Developers Get Wrong When ...</a>)</span></p>
 <p>Constraint is back, and it's both enforced and validated.</p>
 <p>In a recent development, one thing to keep in mind: going back to enforced does full table scan, and it does it while holding pretty strong lock. To check it, I switched the constraint to not enforced again, and then:.</p>
-<p>So, for large tables, that means that nothing can read or write the table until the scan is done. If that's a problem, then the old approach of dropping constraint, adding it as NOT VALID, and then running VALIDATE CONSTRAINT separately (which needs only ShareUpdateExclusiveLock) is still the way to go. <span style="font-size:13px;">(Related: <a href="latest-update-large-language-models-a-upcoming-moores-law-379677.html" style="color:#2563eb; font-weight:600;">Latest Update: Large Language Models: A Upcoming Moore'...</a>)</span></p>
+<p>So, for large tables, that means that nothing can read or write the table until the scan is done. If that's a problem, then the old approach of dropping constraint, adding it as NOT VALID, and then running VALIDATE CONSTRAINT separately (which needs only ShareUpdateExclusiveLock) is still the way to go.</p>
 <p>But for many cases, simple flip is much nicer than having to remember full constraint definition to recreate it.</p>
 <p id="sec-end-378854">That definitely sounds useful, thanks to everyone involved.</p>
 <p style="margin-top: 25px;">
@@ -184,20 +184,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="how-to-add-idempotency-keys-to-a-nodejs-api-with-postgresql-367950.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #367950. How to Add Idempotency Keys to a Node.js API with PostgreSQL
+        <a href="how-to-add-idempotency-keys-to-a-nodejs-api-with-postgresql-391180.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391180. How to Add Idempotency Keys to a Node.js API with PostgreSQL
         </a>
         
-        <a href="hugging-face-selected-for-the-french-data-protection-agency-enhan-379500.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379500. Hugging Face Selected for the French Data Protection Agency Enhanced Support Program
+        <a href="how-much-latency-does-a-self-hosted-llm-gateway-add-langfuse-vs-l-391323.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391323. How Much Latency Does a Self-Hosted LLM Gateway Add? Langfuse vs LiteLLM vs AcruxCore
         </a>
         
-        <a href="how-to-add-ai-facial-expression-editing-to-your-video-pipeline-20-379344.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379344. How to Add AI Facial Expression Editing to Your Video Pipeline (2026)
+        <a href="latest-update-what-to-check-before-adding-a-tripo-model-to-a-webs-391246.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391246. Latest Update: What to Check Before Adding a Tripo Model to a Website
         </a>
         
-        <a href="ryghts-journey-to-empower-healthcare-and-life-sciences-with-exper-379339.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379339. Ryght’s Journey to Empower Healthcare and Life Sciences with Expert Support from Hugging Face
+        <a href="dev-revamps-45-year-old-dos-and-windows-31-with-drivers-that-supp-391124.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391124. Dev revamps 45-year-old DOS and Windows 3.1 with drivers that support modern audio, disks, and USB
         </a>
         
     </div>
