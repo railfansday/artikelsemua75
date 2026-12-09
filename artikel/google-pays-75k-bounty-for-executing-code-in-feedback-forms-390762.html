@@ -150,16 +150,16 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-390762">Better to cough up a hefty bounty than deal with the fallout from an exploited flaw.</p>
-<p>A security researcher has earned a $75,000 reward from Google after discovering that its web form service interpreted user input as template code, ultimately enabling remote code execution. <span style="font-size:13px;">(Related: <a href="sizing-gpu-memory-for-a-rag-service-kv-cache-context-and-concurre-391295.html" style="color:#2563eb; font-weight:600;">Sizing GPU Memory for a RAG Service: KV Cache, Context ...</a>)</span></p>
+<p>A security researcher has earned a $75,000 reward from Google after discovering that its web form service interpreted user input as template code, ultimately enabling remote code execution. <span style="font-size:13px;">(Related: <a href="my-journey-to-a-serverless-transformers-pipeline-on-google-cloud-402883.html" style="color:#2563eb; font-weight:600;">My Journey to a serverless transformers pipeline on Goo...</a>)</span></p>
 <p>The Chocolate Factory's mistake, known as server-side template injection, allowed the researcher to exploit other weaknesses in the application.</p>
-<p>Austrian security researcher Simon Koeck explained in a post on Monday how he stumbled upon the bug, which could potentially have given him access to internal Google services. <span style="font-size:13px;">(Related: <a href="find-orphan-pages-and-buried-content-build-an-internal-link-graph-391322.html" style="color:#2563eb; font-weight:600;">Find Orphan Pages and Buried Content: Build an Internal...</a>)</span></p>
+<p>Austrian security researcher Simon Koeck explained in a post on Monday how he stumbled upon the bug, which could potentially have given him access to internal Google services.</p>
 <p>Sources indicate that koeck's investigation began when he spotted a form submission URL in the content security policy for the YouTube blog. The URL pointed to a separate App Engine application running Google's Formbox service, which turned out to be vulnerable to template injection.</p>
 <p>Discovering the vulnerability took some trying, as the form's error page correctly escaped HTML special characters. However, Koeck found that the page still evaluated Django template expressions supplied by owners, and discovered another weakness that allowed him to proceed.</p>
 <p id="sec-mid-390762">“The form's error page treated submitted answers as Django template code instead of plain text,” Koeck explained in an email to The Register. “Formbox also ran stored form definitions through Python's eval, which turned database write access into code execution.”.</p>
 <p>A one-two punch, there: Not only was he able to get errors to turn into Django templates, but he was also able to sneak commands into Python's eval() function.</p>
 <p>In a recent development, to see how well his discovery worked, Koeck built a script to snag an access token, which he was able to do. With the token, he further found credentials for a Google service account that had privileged access to a number of Formbox-linked services.</p>
 <p>That wasn’t all, though. As Koeck points out, Google’s Formbox deployment is a first-party setup, so all those forms and their associated modules live inside an internal Google source tree. You may be able to see where this is going.</p>
-<p>“Internal Google App Engine deployments like this often have access to Stubby, Google’s internal remote procedure call system,” Koeck explained. In other words, code that runs in Formbox could directly call any number of internal Google services well beyond what the account’s actual permissions allow.</p>
+<p>“Internal Google App Engine deployments like this often have access to Stubby, Google’s internal remote procedure call system,” Koeck explained. In other words, code that runs in Formbox could directly call any number of internal Google services well beyond what the account’s actual permissions allow. <span style="font-size:13px;">(Related: <a href="latest-update-porting-fairseq-wmt19-translation-system-to-transfo-402893.html" style="color:#2563eb; font-weight:600;">Latest Update: Porting fairseq wmt19 translation system...</a>)</span></p>
 <p>Koeck noted he decided not to go any further once he made this discovery, as nothing further was needed to prove the bug he had found.</p>
 <p id="sec-end-390762">Koeck admitted to The Register that he did have some AI assistance with some of the work, but told us the exploit chain and all the steps involved in working it out were all him. Google fixed the bug in late November and, as mentioned above, paid him $75,000 for his discovery.</p>
 <p style="margin-top: 25px;">
@@ -185,20 +185,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="industry-news-codegemma-an-official-google-release-for-code-llms-379343.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379343. Industry News: CodeGemma - an official Google release for code LLMs
+        <a href="industry-news-codegemma-an-official-google-release-for-code-llms-402530.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402530. Industry News: CodeGemma - an official Google release for code LLMs
         </a>
         
-        <a href="how-to-build-a-unified-lead-tracking-pipeline-for-web-forms-and-p-391316.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #391316. How to Build a Unified Lead Tracking Pipeline for Web Forms and Phone Calls
+        <a href="my-journey-to-a-serverless-transformers-pipeline-on-google-cloud-402883.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402883. My Journey to a serverless transformers pipeline on Google Cloud
         </a>
         
-        <a href="welcome-gemma-googles-upcoming-open-llm-391293.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #391293. Welcome Gemma - Google’s upcoming open LLM
+        <a href="the-age-of-machine-learning-as-code-has-arrived-402865.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402865. The Age of Machine Learning As Code Has Arrived
         </a>
         
-        <a href="latest-update-tiny-agents-in-python-a-mcp-powered-agent-in-70-lin-391266.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #391266. Latest Update: Tiny Agents in Python: a MCP-powered agent in ~70 lines of code
+        <a href="illustrating-reinforcement-learning-from-human-feedback-rlhf-402741.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402741. Illustrating Reinforcement Learning from Human Feedback (RLHF)
         </a>
         
     </div>

@@ -150,15 +150,15 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-390442">It has been revealed that on Wednesday, December 9, 2026 at 09:00 UTC, we will rotate the SSH host keys of hf.co (Git over SSH), ssh.hf.space (Spaces) and ssh.hf.jobs (Jobs). Each latest set includes a post-quantum host key. You can optionally use post-quantum SSH keys on your account.</p>
-<p>You are affected if you connect to the Hub over SSH, on your machine or in CI:. <span style="font-size:13px;">(Related: <a href="director-of-machine-learning-insights-391300.html" style="color:#2563eb; font-weight:600;">Director of Machine Learning Insights...</a>)</span></p>
+<p>You are affected if you connect to the Hub over SSH, on your machine or in CI:. <span style="font-size:13px;">(Related: <a href="the-age-of-machine-learning-as-code-has-arrived-402865.html" style="color:#2563eb; font-weight:600;">The Age of Machine Learning As Code Has Arrived...</a>)</span></p>
 <p>Tokens and HTTPS access are not affected.</p>
 <p>On December 9, 2026 at 09:00 UTC:.</p>
 <p>Recent findings suggest that RSA keys of any size keep working: every OpenSSH client since 7.2 (2016) signs them with SHA-2 (rsa-sha2-256 or rsa-sha2-512). Only older clients, or libraries that always sign with SHA-1, are affected.</p>
 <p>Your Ed25519, ECDSA and RSA keys keep working.</p>
 <p>After the rotation, your next git pull or git push over SSH, or your next SSH connection to a Space or a Job, will stop with:.</p>
-<p>Install the official keys first, then connect with strict checking:. <span style="font-size:13px;">(Related: <a href="strict-proof-of-citizenship-voting-law-goes-to-supreme-court-this-391325.html" style="color:#2563eb; font-weight:600;">Strict proof-of-citizenship voting law goes to Supreme ...</a>)</span></p>
+<p>Install the official keys first, then connect with strict checking:.</p>
 <p>According to recent reports, if you use another known_hosts file, add -f  to ssh-keygen -R. If you connect through an alias in ~/.ssh/config, or on a custom port, use the name that is in your known_hosts file.</p>
-<p>Sources indicate that if you prefer to accept the key when SSH asks, compare the key type and the full SHA256 fingerprint with the list below. If anything does not match, stop, and contact us at security@huggingface.co.</p>
+<p>Sources indicate that if you prefer to accept the key when SSH asks, compare the key type and the full SHA256 fingerprint with the list below. If anything does not match, stop, and contact us at security@huggingface.co. <span style="font-size:13px;">(Related: <a href="tech-report-retrieval-augmented-generation-with-huggingface-trans-402887.html" style="color:#2563eb; font-weight:600;">Tech Report: Retrieval Augmented Generation with Huggin...</a>)</span></p>
 <p>If you pin our host keys in CI, in a Docker image or in a deploy script:.</p>
 <p>During the cutover, which takes a few minutes, a connection can still reach a server with the old keys. With both sets in your file, it works either way.</p>
 <p>Keep StrictHostKeyChecking=yes in CI, and make sure the pins are in the known_hosts file that your Git process reads. Do not use ssh-keyscan to fill it: its output is not authenticated.</p>
@@ -210,20 +210,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="a-001-graphics-card-test-of-post-quantum-cryptography-on-nosana-390479.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #390479. A $0.01 Graphics-Card Test of Post-Quantum Cryptography on Nosana
+        <a href="industry-news-docker-and-the-move-to-post-quantum-cryptography-402108.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402108. Industry News: Docker and the move to post-quantum cryptography
         </a>
         
-        <a href="latest-update-is-post-quantum-cryptography-still-unhackable-387002.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #387002. Latest Update: Is post-quantum cryptography still 'unhackable'?
+        <a href="tech-report-is-post-quantum-cryptography-still-unhackable-398553.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #398553. Tech Report: Is post-quantum cryptography still 'unhackable'?
         </a>
         
-        <a href="nine-bitcoin-core-devs-pledge-post-quantum-proposals-by-end-of-ja-385976.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #385976. Nine Bitcoin Core Devs Pledge Post-Quantum Proposals by End of January 2027
+        <a href="nine-bitcoin-core-devs-pledge-post-quantum-proposals-by-end-of-ja-397776.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #397776. Nine Bitcoin Core Devs Pledge Post-Quantum Proposals by End of January 2027
         </a>
         
-        <a href="the-price-of-post-quantum-agility-what-starknet-gives-up-to-leave-385885.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #385885. The Price of Post-Quantum Agility: What Starknet Gives Up to Leave Ethereum
+        <a href="the-price-of-post-quantum-agility-what-starknet-gives-up-to-leave-397477.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #397477. The Price of Post-Quantum Agility: What Starknet Gives Up to Leave Ethereum
         </a>
         
     </div>

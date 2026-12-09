@@ -150,12 +150,12 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-390696">Microsoft ThinkingBox grades AI agents on the records they leave behind, not the sentences they generate, and then asks whether they can do it twenty times in a row. It is now available through Hugging Face.</p>
-<p>Figure 1: ThinkingBox runs an agent against isolated MCP tool sessions, then grades the terminal backend state and side effects it leaves behind. From our ThinkingBox paper. <span style="font-size:13px;">(Related: <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-391321.html" style="color:#2563eb; font-weight:600;">Running an AI Agent on a Local LLM: What I Measured on ...</a>)</span></p>
-<p>In a recent development, A customer writes in. Her $745 kitchen appliance has been stuck in a courier "exception" at a Nashville distribution center, fifteen days past its estimated delivery date. <span style="font-size:13px;">(Related: <a href="ai-for-game-development-creating-a-farming-game-in-5-days-part-1-391296.html" style="color:#2563eb; font-weight:600;">AI for Game Development: Creating a Farming Game in 5 D...</a>)</span></p>
-<p>The AI agent does careful work. Nine tool calls: it pulls the order, checks tracking, looks up her customer profile, searches the refund policy twice, confirms no ticket exists, opens one, documents the timeline, and reads the policy correctly; her account segment genuinely does not qualify for late-delivery compensation.</p>
+<p>Figure 1: ThinkingBox runs an agent against isolated MCP tool sessions, then grades the terminal backend state and side effects it leaves behind. From our ThinkingBox paper.</p>
+<p>In a recent development, A customer writes in. Her $745 kitchen appliance has been stuck in a courier "exception" at a Nashville distribution center, fifteen days past its estimated delivery date.</p>
+<p>The AI agent does careful work. Nine tool calls: it pulls the order, checks tracking, looks up her customer profile, searches the refund policy twice, confirms no ticket exists, opens one, documents the timeline, and reads the policy correctly; her account segment genuinely does not qualify for late-delivery compensation. <span style="font-size:13px;">(Related: <a href="tech-report-hugging-face-reads-feb-2021-long-range-transformers-402885.html" style="color:#2563eb; font-weight:600;">Tech Report: Hugging Face Reads, Feb. 2021 - Long-range...</a>)</span></p>
 <p>Sources indicate that then it closes the ticket as resolved and replies “ Since your query is resolved, is there anything I may assist you with? ”.</p>
 <p>Sources indicate that two things are wrong. The carrier exception is still open, so the required end state was on hold, pending resolution. And the customer never got a real answer to what she actually asked.</p>
-<p>Industry observers note that an AI grader checking tool calls would see nine well-formed ones. The grader checking whether the agent wrote to the database would see that too. The database is what disagrees.</p>
+<p>Industry observers note that an AI grader checking tool calls would see nine well-formed ones. The grader checking whether the agent wrote to the database would see that too. The database is what disagrees. <span style="font-size:13px;">(Related: <a href="industry-news-welcome-spacy-to-the-hugging-face-hub-402873.html" style="color:#2563eb; font-weight:600;">Industry News: Welcome spaCy to the Hugging Face Hub...</a>)</span></p>
 <p>In a recent development, that gap is what ThinkingBox measures. Across 507 stateful business workflows, each run 20 times against various LLM models, it grades agents on terminal backend state and side effects. This post covers what we found, what consistency costs, and how to run the benchmark yourself through OpenEnv.</p>
 <p>You can run this one yourself: the example above is adapted from a benchmark task sandbox_external_retail_group1.py:test_case_ST003_006, and the executable check that fails is a single field: the ticket's status is solved where the required end state is hold. The full trace is in  Appendix D.4, Case 3 of our paper.</p>
 <p>Want to try it before reading the results? Skip to section Run it yourself.</p>
@@ -258,20 +258,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="tech-report-canva-introduces-cora-its-next-generation-ai-design-a-395276.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #395276. Tech Report: Canva introduces Cora, its next-generation AI design agent
+        </a>
+        
+        <a href="tech-report-some-businesses-simply-cant-stop-a-compromised-agent--395129.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #395129. Tech Report: Some businesses simply can’t stop a compromised agent, report finds
+        </a>
+        
+        <a href="tech-report-nori-releases-an-ai-agent-to-help-families-manage-the-391445.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391445. Tech Report: Nori releases an AI agent to help families manage their everyday lives
+        </a>
+        
         <a href="tech-report-allstate-ceo-indicates-widespread-tech-outage-was-nec-390733.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #390733. Tech Report: Allstate CEO Indicates Widespread Tech Outage Was 'Necessary' and Done 'Intentionally'
-        </a>
-        
-        <a href="tech-report-ai-agent-memory-explained-trimming-vs-summarization-w-390614.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #390614. Tech Report: AI Agent Memory Explained: Trimming vs. Summarization With the OpenAI API
-        </a>
-        
-        <a href="tech-report-russian-national-indicted-for-acting-as-a-foreign-age-388325.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #388325. Tech Report: Russian National Indicted for Acting as a Foreign Agent of Russia to Target Silicon Valley Technology and Defense Company
-        </a>
-        
-        <a href="tech-report-why-consumer-vc-pioneer-maveron-is-done-raising-money-385858.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #385858. Tech Report: Why consumer VC pioneer Maveron is done raising money after 28 years
         </a>
         
     </div>

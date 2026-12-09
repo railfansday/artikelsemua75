@@ -150,13 +150,13 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-390508">Recent findings suggest that TDLR: Agents can now be evaluated on realistic, long-running benchmarks entirely on the Hugging Face Hub. We evaluated six open models, from Hy4 to Inkling-2-Mini, on Google's Physical-Engineering's Last Exam (PLE). All pieces, from sandboxing to traces, ran on HF's infrastructure. Code is here.</p>
-<p>Sources indicate that AI benchmarks are no longer a prompt and an answer. Each task is a container holding a whole project, sometimes with several apps running inside it. A harness drives the model through tens or hundreds of tool calls, and grading may need a container of its own plus an LLM judge. Running all of this usually takes a workstation with Docker, a handful of API keys, and a laptop that has to stay awake for a day. <span style="font-size:13px;">(Related: <a href="trump-touts-renderings-of-lincoln-memorial-promenade-as-next-dc-p-391327.html" style="color:#2563eb; font-weight:600;">Trump touts renderings of Lincoln Memorial promenade as...</a>)</span></p>
+<p>Sources indicate that AI benchmarks are no longer a prompt and an answer. Each task is a container holding a whole project, sometimes with several apps running inside it. A harness drives the model through tens or hundreds of tool calls, and grading may need a container of its own plus an LLM judge. Running all of this usually takes a workstation with Docker, a handful of API keys, and a laptop that has to stay awake for a day. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-402899.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
 <p>This post explains how we did it, what broke along the way, and how to read the numbers.</p>
 <p>PLE is one of the natively supported benchmarks on the Hub (learn more about this latest feature here).</p>
 <p>Industry observers note that if you're designing an evaluation of your own (choosing the claim, checking the verifier,
 reporting uncertainty, deciding what to open), start with
 How to build and maintain an agentic evaluation. This post is the second half. It focuses on running a large, hard and private benchmark at scale on the Hub,
-with harnesses that weren't built for it. <span style="font-size:13px;">(Related: <a href="find-orphan-pages-and-buried-content-build-an-internal-link-graph-391322.html" style="color:#2563eb; font-weight:600;">Find Orphan Pages and Buried Content: Build an Internal...</a>)</span></p>
+with harnesses that weren't built for it. <span style="font-size:13px;">(Related: <a href="industry-news-welcome-spacy-to-the-hugging-face-hub-402873.html" style="color:#2563eb; font-weight:600;">Industry News: Welcome spaCy to the Hugging Face Hub...</a>)</span></p>
 <p>It has been revealed that every piece of the run lives on the Hub. The benchmark's tasks are a gated dataset, the models are served through Inference Providers, and the evaluation framework, Harbor, runs each task in an HF Jobs sandbox, which is serverless CPU and GPU compute. Each PLE task comes with a Docker image, and the complex ones are stored in the Hub's container registry. Each finished trial is pushed to a private dataset as a session trace. Once you've run the launch_job.sh script, you can close your laptop.</p>
 <p>Industry observers note that we evaluated all six models with Terminus-2, a minimal agent harness created the by Harbor authors. We also ran GLM-5.3-Flash and the two Inkling models with OpenAI's Codex, a more sophisticated harness. Connecting them to the Hub took three thin infrastructure adapters. These are explained in detail below.</p>
 <p>A full run costs between about $7 and $220. PLE has 29 tasks and the agent gets 3 attempts (trials) at each; for GLM-5.3-Flash that came to $47–60 per harness, almost all of it inference, and sandboxes add about two dollars. Bigger models and longer Codex sessions cost more, as the cost section shows.</p>
@@ -263,6 +263,10 @@ evaluating org) and are reproducible from them with the scoring script in the co
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="longitudinal-simulations-for-evaluating-ai-health-agents-402102.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402102. Longitudinal simulations for evaluating AI health agents
+        </a>
+        
         <a href="breaking-back-to-the-future-evaluating-ai-agents-on-predicting-fu-391220.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #391220. Breaking: Back to The Future: Evaluating AI Agents on Predicting Future Events
         </a>
@@ -273,10 +277,6 @@ evaluating org) and are reproducible from them with the scoring script in the co
         
         <a href="a-fresh-framework-for-evaluating-voice-agents-eva-390995.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #390995. A Fresh Framework for Evaluating Voice Agents (EVA)
-        </a>
-        
-        <a href="from-the-hugging-face-hub-to-robot-hardware-with-strands-agents-a-390888.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #390888. From the Hugging Face Hub to robot hardware with Strands Agents and LeRobot
         </a>
         
     </div>

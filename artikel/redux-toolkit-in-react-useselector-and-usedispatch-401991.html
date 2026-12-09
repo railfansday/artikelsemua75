@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redux Toolkit in React: useSelector and useDispatch</title>
+    <meta name="description" content="When developing a React application, we often need to share data between multiple components. For example, imagine an e-commerce application:. All these co">
+    <meta name="keywords" content="redux, state, react, toolkit, store, components, data, application">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/redux-toolkit-in-react-useselector-and-usedispatch-401991.html">
+    
+    <meta property="og:title" content="Redux Toolkit in React: useSelector and useDispatch">
+    <meta property="og:description" content="When developing a React application, we often need to share data between multiple components. For example, imagine an e-commerce application:. All these co">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fryt299oqk9tkuoenvt5n.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/redux-toolkit-in-react-useselector-and-usedispatch-401991.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Redux Toolkit in React: useSelector and useDispatch">
+    <meta name="twitter:description" content="When developing a React application, we often need to share data between multiple components. For example, imagine an e-commerce application:. All these co">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fryt299oqk9tkuoenvt5n.jpg">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Redux Toolkit in React: useSelector and useDispatch", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fryt299oqk9tkuoenvt5n.jpg"], "datePublished": "2026-12-09T09:02:24", "dateModified": "2026-12-09T09:14:03.397913", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/redux-toolkit-in-react-useselector-and-usedispatch-401991.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Redux Toolkit in React: useSelector and useDispatch?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Redux Toolkit in React: useSelector and useDispatch' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Redux Toolkit in React: useSelector and useDispatch</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 09 Dec 2026 &bull; ⏱️ 3 min read (689 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>When developing a React application, we often need to share data between multiple components.</li><li style='margin-bottom:6px;'>All these components need access to the same cart data.</li><li style='margin-bottom:6px;'>We can manage this using React Context API or Redux Toolkit.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-401991"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-401991"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-401991"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Redux Toolkit in React: useSelector and useDispatch" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fryt299oqk9tkuoenvt5n.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-401991">When developing a React application, we often need to share data between multiple components.</p>
+<p>For example, imagine an e-commerce application:.</p>
+<p>All these components need access to the same cart data.</p>
+<p>We can manage this using React Context API or Redux Toolkit. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-402899.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
+<p>Redux Toolkit (RTK) is the official recommended way to write Redux logic. It helps us manage application-wide state in a centralized and predictable way. <span style="font-size:13px;">(Related: <a href="industry-news-introducing-optimum-the-optimization-toolkit-for-tr-402871.html" style="color:#2563eb; font-weight:600;">Industry News: Introducing Optimum: The Optimization To...</a>)</span></p>
+<p>Instead of passing data through multiple components using props, Redux Toolkit allows components to access and revision shared state.</p>
+<p>Before understanding Redux Toolkit, let's understand state management.</p>
+<p>State means the data that controls what is displayed in a React application.</p>
+<p>But if multiple components need the same count value, managing it separately in each component becomes difficult.</p>
+<p>Redux Toolkit solves this problem by maintaining shared state in a centralized store.</p>
+<p>Before writing code, understand these five important concepts.</p>
+<p>Let's understand them one by one.</p>
+<p>The Redux Store is the central place where the application's global state is maintained.</p>
+<p>A slice represents one section of the application state.</p>
+<p>We create a slice using createSlice().</p>
+<p>An action tells Redux what operation we want to perform.</p>
+<p>A reducer is a function that defines how the state changes when an action is dispatched.</p>
+<p>Dispatch is used to send an action to the Redux Store.</p>
+<p>In React, we use the useDispatch() hook to access the dispatch function.</p>
+<p>First, create a React project if you don't already have one.</p>
+<p>Select React and JavaScript, then navigate into the project:.</p>
+<p>Install Redux Toolkit and React Redux:.</p>
+<p>Why do we install two packages?</p>
+<p>Let's organize the Redux code properly.</p>
+<p>File: src/features/counter/counterSlice.js.</p>
+<p>This function creates a Redux slice.</p>
+<p>This defines the starting value of the counter.</p>
+<p>These functions define how the counter state changes.</p>
+<p>Recent findings suggest that crucial: Redux Toolkit uses Immer internally, so we can write these reducer updates using mutation-like syntax. Immer safely produces an immutable state upgrade behind the scenes. Do not directly mutate Redux state outside these reducers.</p>
+<p>This makes the actions available to React components.</p>
+<p id="sec-mid-401991">We need this reducer when configuring the Redux Store.</p>
+<p>This function creates and configures the Redux Store.</p>
+<p>This connects our counter slice to the store.</p>
+<p>Here, counter is the key used to access this slice of state.</p>
+<p>For example, the state structure looks like this:.</p>
+<p>If we add more slices later, we can register them in the same reducer object.</p>
+<p>Provider is a component from React Redux.</p>
+<p>It makes the Redux Store available to the React component tree.</p>
+<p>Without the Provider, components outside a Redux-connected provider cannot use the Redux hooks to access that store.</p>
+<p>useSelector() is a React Redux hook used to read or access data from the Redux Store.</p>
+<p>Remember: useSelector() is used to get or read data from the Redux Store.</p>
+<p>useDispatch() is a React Redux hook used to send actions to the Redux Store.</p>
+<p>After getting the dispatch function, we can dispatch an action.</p>
+<p>Remember: useDispatch() is used to send actions and patch the Redux Store.</p>
+<p>Now let's combine everything into one working example.</p>
+<p>After clicking Increment twice:.</p>
+<p>When the user clicks the Increment button:.</p>
+<p>This is the basic Redux Toolkit workflow.</p>
+<p>In real-world applications, we often need to pass data while dispatching actions.</p>
+<p>For example, instead of increasing the counter by one, we may want to increase it by five.</p>
+<p>We use payload for this purpose.</p>
+<p>The value 5 becomes the action payload.</p>
+<p>Here, action.payload contains 5.</p>
+<p>If the initial count is zero, the result becomes five.</p>
+<p>Important: When dispatching incrementByAmount(5), the action object generated by Redux Toolkit contains a payload property with the value 5.</p>
+<p>Imagine an e-commerce application where users can add products to a shopping cart.</p>
+<p>The cart data must be accessible from different components.</p>
+<p>Let's understand a simplified shopping cart slice.</p>
+<p>This is a simple example of sharing state across multiple components without passing props through every component.</p>
+<p>Both Redux Toolkit and Context API can help share data across components, but they serve somewhat different needs.</p>
+<p id="sec-end-401991">For a small application, Context API may be enough. For larger applications with complex shared state, Redux Toolkit can provide a more structured approach.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/narasimma/redux-toolkit-in-react-useselector-and-usedispatch-101a" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-introducing-optimum-the-optimization-toolkit-for-tr-402871.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402871. Industry News: Introducing Optimum: The Optimization Toolkit for Transformers at Scale
+        </a>
+        
+        <a href="industry-news-llm-inference-on-edge-a-fun-and-easy-guide-to-run-l-402101.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402101. Industry News: LLM Inference on Edge: A Fun and Easy Guide to run LLMs via React Native on your Phone!
+        </a>
+        
+        <a href="weaponizing-and-defending-the-react-flight-protocol-deserializati-401620.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #401620. Weaponizing And Defending The React Flight Protocol: Deserialization Sinks In RSCs
+        </a>
+        
+        <a href="designers-react-to-pantones-colour-of-the-year-2027-401419.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #401419. Designers react to Pantone’s Colour of the Year 2027
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

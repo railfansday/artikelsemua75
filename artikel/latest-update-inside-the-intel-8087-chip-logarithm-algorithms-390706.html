@@ -162,12 +162,12 @@ complicated of all its instructions.2
 The difficulty is that the logarithm is a transcendental function, so it can't
 be computed with elementary functions, but must be approximated. The challenge for the 8087's designers was to
 develop a highly accurate algorithm that was as fast as possible given the hardware at the time. They developed a complicated hybrid algorithm based on an efficient technique called CORDIC,
-combined with a rational polynomial approximation that dramatically improves the accuracy. <span style="font-size:13px;">(Related: <a href="retail-merchandising-principles-for-web-designers-and-developers--391303.html" style="color:#2563eb; font-weight:600;">Retail Merchandising Principles for Web Designers and D...</a>)</span></p>
+combined with a rational polynomial approximation that dramatically improves the accuracy. <span style="font-size:13px;">(Related: <a href="transformer-based-encoder-decoder-models-402895.html" style="color:#2563eb; font-weight:600;">Transformer-based Encoder-Decoder Models...</a>)</span></p>
 <p>In a recent development, in this article, I examine the microcode that implements the logarithm,
 which turned out to be much more complicated than I expected. I'll also discuss the history of the 8087's logarithm algorithm, which dates back to 1617,
-as well as an implausible claim that Richard Feynman invented this logarithm algorithm during the Manhattan Project. <span style="font-size:13px;">(Related: <a href="trump-touts-renderings-of-lincoln-memorial-promenade-as-next-dc-p-391327.html" style="color:#2563eb; font-weight:600;">Trump touts renderings of Lincoln Memorial promenade as...</a>)</span></p>
+as well as an implausible claim that Richard Feynman invented this logarithm algorithm during the Manhattan Project.</p>
 <p>To explore the 8087's circuitry, I popped the metal lid off a chip with a chisel
-and used a metallurgical microscope to create the high-resolution image below. The microcode ROM is the large rectangular region in the center of the die, holding the 1648 micro-instructions that control the chip. The bottom half of the chip (red box) is the datapath, the circuitry that performs floating-point calculations on 80-bit values.3.</p>
+and used a metallurgical microscope to create the high-resolution image below. The microcode ROM is the large rectangular region in the center of the die, holding the 1648 micro-instructions that control the chip. The bottom half of the chip (red box) is the datapath, the circuitry that performs floating-point calculations on 80-bit values.3. <span style="font-size:13px;">(Related: <a href="large-language-models-a-fresh-moores-law-402863.html" style="color:#2563eb; font-weight:600;">Large Language Models: A Fresh Moore's Law?...</a>)</span></p>
 <p>A close-up of the 8087's datapath, showing functional blocks that are used by the logarithm instructions. Click this image (or any other) for a larger version.</p>
 <p>According to recent reports, zooming in on the datapath indicates the relevant functional units. The exponent ROM holds fixed exponent values. The constant ROM holds constants, including the logarithm constants used by the CORDIC algorithm. The shifter is a large component; it shifts a 64-bit value left or right by arbitrary amounts. The adder is the heart of the 8087's calculations; as well as providing addition and subtraction, it is used in a loop for multiplication, division, and square roots. The B register holds one input to the adder. The sum register holds the adder's output. The eight stack registers and the temporary registers hold floating-point numbers. Finally, the shift register holds 16 quotient bits during the CORDIC calculations.</p>
 <p>The 8087's logarithm algorithm has a surprisingly long history, based on the log tables computed by
@@ -750,20 +750,20 @@ the range 0 &lt; |X| &lt; (2-sqrt(2))/2. This avoids inaccuracies and corner cas
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="intel-13th-gen-and-14th-gen-cpus-confirmed-to-have-yet-more-issue-384387.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #384387. Intel 13th Gen and 14th Gen CPUs confirmed to have yet more issues, this time thankfully not of the chip-killing variety
+        <a href="industry-news-inside-the-intel-8087-chip-logarithm-algorithms-391368.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391368. Industry News: Inside the Intel 8087 chip: logarithm algorithms
         </a>
         
-        <a href="accelerating-pytorch-transformers-with-intel-sapphire-rapids-part-391297.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #391297. Accelerating PyTorch Transformers with Intel Sapphire Rapids - part 1
+        <a href="tech-report-intel-13th-gen-and-14th-gen-cpus-confirmed-to-have-ye-396021.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #396021. Tech Report: Intel 13th Gen and 14th Gen CPUs confirmed to have yet more issues, this time thankfully not of the chip-killing variety
         </a>
         
-        <a href="introducing-autoround-intels-advanced-quantization-for-llms-and-v-391282.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #391282. Introducing AutoRound: Intel’s Advanced Quantization for LLMs and VLMs
+        <a href="accelerating-pytorch-distributed-fine-tuning-with-intel-technolog-402859.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402859. Accelerating PyTorch distributed fine-tuning with Intel technologies
         </a>
         
-        <a href="latest-update-accelerating-qwen3-8b-agent-on-intel-core-ultra-wit-391154.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #391154. Latest Update: Accelerating Qwen3-8B Agent on Intel® Core™ Ultra with Depth-Pruned Draft Models
+        <a href="intel-and-hugging-face-partner-to-democratize-machine-learning-ha-402807.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402807. Intel and Hugging Face Partner to Democratize Machine Learning Hardware Acceleration
         </a>
         
     </div>

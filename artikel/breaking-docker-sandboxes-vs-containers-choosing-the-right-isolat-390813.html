@@ -150,9 +150,9 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-390813">If you’ve used Docker for a while, “Docker Sandboxes” might read as “a container with an AI agent inside.” Containers have been the unit of nearly everything Docker ships for over a decade, and a sandbox might sound like one more way to package a workload.</p>
-<p>They’re actually different technologies. A container is an isolated process that shares the host kernel with everything else on the machine. Docker Sandboxes are dedicated microVMs with their own Linux kernel, filesystem, network, and Docker Engine, built for autonomous coding agents that need a whole development machine to work in. A sandbox can run containers, which is part of why the two are easy to conflate. <span style="font-size:13px;">(Related: <a href="director-of-machine-learning-insights-391300.html" style="color:#2563eb; font-weight:600;">Director of Machine Learning Insights...</a>)</span></p>
-<p>In his WeAreDevelopers keynote, Docker President Mark Cavage noted containers are doing exactly the job they were designed to do, but we’re asking them to do a different job. <span style="font-size:13px;">(Related: <a href="the-case-for-a-governor-to-be-the-next-democratic-nominee-for-pre-391326.html" style="color:#2563eb; font-weight:600;">The case for a governor to be the next Democratic nomin...</a>)</span></p>
-<p>According to recent reports, containers were built to isolate applications, which they still do well. But a coding agent is an actor: it makes decisions and operates on your systems the way a developer uses a laptop. It clones repositories, installs packages, starts databases, builds images, and tries again for hours. It can also act on instructions from files, web pages, and tool output that nobody reviewed.</p>
+<p>They’re actually different technologies. A container is an isolated process that shares the host kernel with everything else on the machine. Docker Sandboxes are dedicated microVMs with their own Linux kernel, filesystem, network, and Docker Engine, built for autonomous coding agents that need a whole development machine to work in. A sandbox can run containers, which is part of why the two are easy to conflate. <span style="font-size:13px;">(Related: <a href="how-to-generate-text-using-different-decoding-methods-for-languag-402898.html" style="color:#2563eb; font-weight:600;">How to generate text: using different decoding methods ...</a>)</span></p>
+<p>In his WeAreDevelopers keynote, Docker President Mark Cavage noted containers are doing exactly the job they were designed to do, but we’re asking them to do a different job.</p>
+<p>According to recent reports, containers were built to isolate applications, which they still do well. But a coding agent is an actor: it makes decisions and operates on your systems the way a developer uses a laptop. It clones repositories, installs packages, starts databases, builds images, and tries again for hours. It can also act on instructions from files, web pages, and tool output that nobody reviewed. <span style="font-size:13px;">(Related: <a href="fine-tuning-clip-with-remote-sensing-satellite-images-and-caption-402866.html" style="color:#2563eb; font-weight:600;">Fine tuning CLIP with Remote Sensing (Satellite) images...</a>)</span></p>
 <p>It has been revealed that that different job needs a different boundary, and where that boundary sits determines how far an agent’s mistake can travel. This post covers how Docker Sandboxes and containers isolate workloads, what changes beyond the kernel, what a sandbox costs you in setup, and how to pick.</p>
 <p>Industry observers note that A container is a process, or a group of processes, running on the host with its own view of the filesystem, process tree, and network. Linux namespaces provide that view, and cgroups meter CPU, memory, and I/O. Every container on the machine also shares the host kernel, which is why containers start quickly, pack densely, and carry so little overhead.</p>
 <p>Recent findings suggest that this design has more than a decade of tooling behind it. Compose, Kubernetes, OCI registries, image scanners, and nearly every CI system treat the container as the common primitive. If the job is to run a service, execute a code snippet, process one request, or run an evaluation and disappear, a container is usually the obvious pick, and it will stay that way.</p>
@@ -260,16 +260,16 @@
             📰 #390810. Give sandboxed agents live web access with the Firecrawl kit for Docker Sandboxes
         </a>
         
+        <a href="choosing-the-right-browser-storage-for-javascript-applications-lo-402163.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402163. Choosing the Right Browser Storage for JavaScript Applications: localStorage, sessionStorage, and IndexedDB
+        </a>
+        
+        <a href="how-to-use-docker-sandboxes-with-zed-and-claude-code-402107.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402107. How to use Docker Sandboxes with Zed and Claude Code
+        </a>
+        
         <a href="how-to-use-docker-sandboxes-with-aider-390795.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #390795. How to Use Docker Sandboxes with Aider
-        </a>
-        
-        <a href="getting-the-source-right-not-just-the-fact-source-aware-verificat-390708.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #390708. Getting the Source Right, Not Just the Fact: Source-Aware Verification for MCP Agents
-        </a>
-        
-        <a href="choosing-the-right-browser-storage-for-javascript-applications-lo-378898.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #378898. Choosing the Right Browser Storage for JavaScript Applications: localStorage, sessionStorage, and IndexedDB
         </a>
         
     </div>

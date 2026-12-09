@@ -167,13 +167,13 @@ years ago, on May 4,
 <p>Industry observers note that this is an elegant solution that allows writing a compiler in the same language
 that it accepts, and is used for many well-known languages: Go, Haskell, Java,
 Pascal, Rust, C, Scheme, Scala, etc. We say that these languages are
-bootstrapped. <span style="font-size:13px;">(Related: <a href="industry-news-introducing-helmet-holistically-evaluating-long-con-391289.html" style="color:#2563eb; font-weight:600;">Industry News: Introducing HELMET: Holistically Evaluat...</a>)</span></p>
+bootstrapped. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-402899.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
 <p>There is only one hitch in the story: this approach requires storing and
 preserving a binary artifact in addition to the source code in order to build
 the current compiler. And the binary artifact by its very nature is an opaque
 object that cannot be readily inspected. As we will see in the next section,
 this means that all bootstrapped languages are potentially vulnerable to a
-certain type of attack. <span style="font-size:13px;">(Related: <a href="find-orphan-pages-and-buried-content-build-an-internal-link-graph-391322.html" style="color:#2563eb; font-weight:600;">Find Orphan Pages and Buried Content: Build an Internal...</a>)</span></p>
+certain type of attack.</p>
 <p>In the rest of this note, we will recall how this vulnerability happens, and
 what countermeasures are available to guard against it. After that, we will
 explain how we implemented these countermeasures in the context of the OCaml
@@ -187,7 +187,7 @@ Ken Thompson described a compiler binary that inserts a backdoor into the
 programs it compiles. It also inserts the same backdoor-inserting trick into
 any compiler it compiles, even though the source code itself is unmodified. Since the source code remains unmodified, reading it reveals nothing, but using
 the compromised binary to rebuild the compiler from that same untampered source
-code carries the attack on to the next compiler version.</p>
+code carries the attack on to the next compiler version. <span style="font-size:13px;">(Related: <a href="how-to-generate-text-using-different-decoding-methods-for-languag-402898.html" style="color:#2563eb; font-weight:600;">How to generate text: using different decoding methods ...</a>)</span></p>
 <p>To be clear, the question here is whether the compiler binary corresponds to the
 source code or not: if it corresponds to the source code, then any backdoor can
 be spotted (in principle) by reading the code. But if it does not, then there is
@@ -372,20 +372,20 @@ OCaml distribution (LGPL with a linking exception).</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="what-is-lean-a-guide-to-the-software-verifying-ai-maths-breakthro-381519.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #381519. What is Lean? A guide to the software verifying AI maths breakthroughs
+        <a href="what-is-lean-a-guide-to-the-software-verifying-ai-maths-breakthro-393392.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #393392. What is Lean? A guide to the software verifying AI maths breakthroughs
         </a>
         
-        <a href="sydney-accountant-suspected-of-spying-for-china-allegedly-compile-379788.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #379788. Sydney accountant suspected of spying for China allegedly compiled dossier on Australian leaders
+        <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-402899.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402899. How to train a new language model from scratch using Transformers and Tokenizers
         </a>
         
-        <a href="industry-news-the-certirocq-verified-compiler-378812.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #378812. Industry News: The CertiRocq Verified Compiler
+        <a href="how-to-generate-text-using-different-decoding-methods-for-languag-402898.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402898. How to generate text: using different decoding methods for language generation with Transformers
         </a>
         
-        <a href="officials-strategy-to-tap-300m-tiktok-settlement-to-pay-for-trump-391328.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #391328. Officials strategy to tap $300M TikTok settlement to pay for Trump’s arch
+        <a href="the-reformer-pushing-the-limits-of-language-modeling-402897.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402897. The Reformer - Pushing the limits of language modeling
         </a>
         
     </div>

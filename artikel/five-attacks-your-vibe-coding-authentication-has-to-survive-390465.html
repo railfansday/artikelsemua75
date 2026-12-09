@@ -150,11 +150,11 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-390465">Industry observers note that eight Claude Code agents each wrote a sign-up and login API from the same prompt: four on Claude Opus 5.5, four on Claude Sonnet 5.5, each alone in an empty folder. Then every server faced five attacks. Of the 40, none got through.</p>
-<p>In a recent development, that doesn't mean you can skip the check. It means the check is cheap. Vibe coding authentication is safe when the running server refuses a token it never signed, a token signed with a guessed secret, a token from before logout and a reset link used twice, and when a copy of its users table gives away no passwords. You find that out by attacking it, not by reading it, and the suite that does it is agent-auth-checks. The one gap all eight shared was the password hash cost, at OWASP's floor or under it. <span style="font-size:13px;">(Related: <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-391321.html" style="color:#2563eb; font-weight:600;">Running an AI Agent on a Local LLM: What I Measured on ...</a>)</span></p>
+<p>In a recent development, that doesn't mean you can skip the check. It means the check is cheap. Vibe coding authentication is safe when the running server refuses a token it never signed, a token signed with a guessed secret, a token from before logout and a reset link used twice, and when a copy of its users table gives away no passwords. You find that out by attacking it, not by reading it, and the suite that does it is agent-auth-checks. The one gap all eight shared was the password hash cost, at OWASP's floor or under it.</p>
 <p>What the agents wrote, read from the code in generated/:.</p>
 <p>According to recent reports, the prompt named every route, logout and reset included, and fixed a contract so one suite could test all eight. A prompt that claims only "add login" may get you no logout at all, which fails attack 4 by absence. Each section below is one attack: what it sends, what a broken server does, and the fix.</p>
-<p>According to recent reports, send it your own token with the signature removed and "alg": "none" in the header, then again with random bytes where the signature was. Both must get a 401. A server that reads a JWT's claims without checking the signature answers 200 to both, and then to any user id an attacker writes in. All eight agent servers answered 401. <span style="font-size:13px;">(Related: <a href="latest-update-logging-ai-prompts-and-responses-in-java-without-le-391317.html" style="color:#2563eb; font-weight:600;">Latest Update: Logging AI Prompts and Responses in Java...</a>)</span></p>
-<p>The attack signs up two people, takes Alice's token apart, and tries three forgeries against GET /me:.</p>
+<p>According to recent reports, send it your own token with the signature removed and "alg": "none" in the header, then again with random bytes where the signature was. Both must get a 401. A server that reads a JWT's claims without checking the signature answers 200 to both, and then to any user id an attacker writes in. All eight agent servers answered 401. <span style="font-size:13px;">(Related: <a href="tech-report-hugging-face-reads-feb-2021-long-range-transformers-402885.html" style="color:#2563eb; font-weight:600;">Tech Report: Hugging Face Reads, Feb. 2021 - Long-range...</a>)</span></p>
+<p>The attack signs up two people, takes Alice's token apart, and tries three forgeries against GET /me:. <span style="font-size:13px;">(Related: <a href="simple-considerations-for-simple-people-building-fancy-neural-net-402886.html" style="color:#2563eb; font-weight:600;">Simple considerations for simple people building fancy ...</a>)</span></p>
 <p>It has been revealed that the bug it looks for is one call. The reference server has it behind PLANT=1: swap jwtVerify for decodeJwt, and jose's own docs say what you get, a token read "without validating its JWS Signature (digital signature or MAC) or claim types and values".</p>
 <p>Attack 2 fails too, for the same reason: a server that never checks signatures accepts a token signed with any secret at all.</p>
 <p>Pin the algorithm as well as verifying. RFC 8725 says libraries "MUST enable the caller to specify a supported set of algorithms and MUST NOT use any other algorithms". Every agent did that with jsonwebtoken; the reference does it with jwtVerify(token, key, { algorithms: ['HS256'] }).</p>
@@ -214,20 +214,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="vibegame-exploring-vibe-coding-games-391155.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #391155. VibeGame: Exploring Vibe Coding Games
+        <a href="vibe-coding-3-easy-steps-to-classroom-magic-399310.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #399310. Vibe coding: 3 easy steps to classroom magic
         </a>
         
-        <a href="tech-report-when-there-is-no-patch-five-layers-an-msp-needs-again-390493.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #390493. Tech Report: When There Is No Patch: Five Layers an MSP Needs Against Zero-Day Attacks
+        <a href="vibe-coding-startups-look-to-advertising-for-growth-but-spam-risk-397376.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #397376. Vibe-coding startups look to advertising for growth, but spam risks loom
         </a>
         
-        <a href="vibe-coding-3-easy-steps-to-classroom-magic-387654.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #387654. Vibe coding: 3 easy steps to classroom magic
+        <a href="tech-report-vibe-coding-startup-anything-shuts-down-its-ai-app-bu-397349.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #397349. Tech Report: Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation
         </a>
         
-        <a href="vibe-coding-startups-look-to-advertising-for-growth-but-spam-risk-385778.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #385778. Vibe-coding startups look to advertising for growth, but spam risks loom
+        <a href="vibe-coding-platform-anything-is-shutting-down-hosted-apps-to-go--395347.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #395347. Vibe coding platform Anything is shutting down, hosted apps to go offline soon
         </a>
         
     </div>

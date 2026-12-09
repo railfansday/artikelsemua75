@@ -150,15 +150,15 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-390724">TLDR: Found a Zoom zero-day RCE that is still unpatched.</p>
-<p>In a recent development, I had recently read A Security’s writeup where they used AI to find a Zoom zero-day RCE in under 24 hours. I thought it’d be funny if a human could do the same and time how long it took for comparison. <span style="font-size:13px;">(Related: <a href="ai-for-game-development-creating-a-farming-game-in-5-days-part-1-391296.html" style="color:#2563eb; font-weight:600;">AI for Game Development: Creating a Farming Game in 5 D...</a>)</span></p>
+<p>In a recent development, I had recently read A Security’s writeup where they used AI to find a Zoom zero-day RCE in under 24 hours. I thought it’d be funny if a human could do the same and time how long it took for comparison.</p>
 <p>I do not recommend anyone else do this, but I ended up working on this for four days straight, starting at 8 am each day and finishing at around 2 am the following morning. In total I estimate I spent about 60 to 70 hours researching.</p>
 <p>According to recent reports, so to start with, I went ahead and loaded the Linux zoom binary in IDA Pro. One slight problem: the zoom binary was over 300 Megabytes and ended up taking over 3 hours for my poor laptop to finish loading.</p>
-<p>IDA Pro had found 500 thousand functions, I spent a couple hours digging through it but I could feel my remaining brain cells turning to mush by the second. So I decided to work smarter, not harder. <span style="font-size:13px;">(Related: <a href="latest-update-5-things-most-developers-get-wrong-when-turning-ima-391304.html" style="color:#2563eb; font-weight:600;">Latest Update: 5 Things Most Developers Get Wrong When ...</a>)</span></p>
+<p>IDA Pro had found 500 thousand functions, I spent a couple hours digging through it but I could feel my remaining brain cells turning to mush by the second. So I decided to work smarter, not harder.</p>
 <p>I extracted Zoom for the other three platforms (Windows, macOS and Android) and found that they are all modular instead of being one significant monolithic executable.</p>
 <p>The nice thing about modular software is that the libraries they use need to “export” the name and location of any functions they intend to use. Zoom’s first-party binaries and libraries export a total of 70 thousand function names and locations across 148 files. This is extremely useful in figuring out what files do what functionality.</p>
 <p>Part way through my four day marathon, one of the files I looked at was zlt.dll.</p>
-<p>I checked the exports and saw several references to a “Decoder” and “Encoder”. Given that Zoom is used for teleconferencing, I figured that zlt.dll was either a video or audio codec.</p>
-<p>So I searched the strings for “codec”, and what do you know, I found a bunch of strings containing stuff like “Width”, “Height”, “Framerate” and reference to a video file format called .yuv. So at this point it was pretty clear zlt.dll is a video encoder/decoder.</p>
+<p>I checked the exports and saw several references to a “Decoder” and “Encoder”. Given that Zoom is used for teleconferencing, I figured that zlt.dll was either a video or audio codec. <span style="font-size:13px;">(Related: <a href="transformer-based-encoder-decoder-models-402895.html" style="color:#2563eb; font-weight:600;">Transformer-based Encoder-Decoder Models...</a>)</span></p>
+<p>So I searched the strings for “codec”, and what do you know, I found a bunch of strings containing stuff like “Width”, “Height”, “Framerate” and reference to a video file format called .yuv. So at this point it was pretty clear zlt.dll is a video encoder/decoder. <span style="font-size:13px;">(Related: <a href="leveraging-pre-trained-language-model-checkpoints-for-encoder-dec-402892.html" style="color:#2563eb; font-weight:600;">Leveraging Pre-trained Language Model Checkpoints for E...</a>)</span></p>
 <p>A custom video encoder/decoder made by Zoom is a goldmine for vulnerabilities, it is such a well known matter that in 2025 a $20k bounty was revealed if someone was able to make the memory safe (rust) variant of FFMpegs AV1 encoder as quick as the existing C implementation.</p>
 <p>To be precise, this seems to be a custom implementation of an H.264 video decoder/encoder written by Zoom in C++.</p>
 <p>So after a bunch more digging, I found a video-decoder-related (virtual) function table that looked like this:.</p>
@@ -222,20 +222,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="breaking-attackers-exploit-critical-microsoft-exchange-zero-day-f-390520.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #390520. Breaking: Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw
+        <a href="industry-news-a-dive-into-text-to-video-models-402687.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402687. Industry News: A Dive into Text-to-Video Models
         </a>
         
-        <a href="tech-report-when-there-is-no-patch-five-layers-an-msp-needs-again-390493.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #390493. Tech Report: When There Is No Patch: Five Layers an MSP Needs Against Zero-Day Attacks
+        <a href="microsoft-patches-1300-flaws-warns-of-exchange-zero-day-402040.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402040. Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day
         </a>
         
-        <a href="industry-news-the-8-best-walking-shoes-that-give-you-support-and--389421.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #389421. Industry News: The 8 Best Walking Shoes That Give You Support and Comfort All Day Long
+        <a href="industry-news-nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-402034.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402034. Industry News: NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks
         </a>
         
-        <a href="industry-news-mitsui-co-ltd-mitsy-analystinvestor-day-slideshow-389310.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #389310. Industry News: Mitsui & Co., Ltd. (MITSY) Analyst/Investor Day - Slideshow
+        <a href="industry-news-john-john-florence-finds-mythic-galpagos-lineup-aft-400646.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #400646. Industry News: John John Florence Finds Mythic Galápagos Lineup After 457 Days at Sea (Video)
         </a>
         
     </div>

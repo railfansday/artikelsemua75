@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Opinion Classification with Kili and HuggingFace AutoTrain</title>
+    <meta name="description" content="It has been revealed that understanding your consumers’ needs is crucial in any user-related business. But it also requires a lot of hard work and analysis">
+    <meta name="keywords" content="data, model, also, dataset, then, autotrain, kili, recent">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/tech-report-opinion-classification-with-kili-and-huggingface-auto-402827.html">
+    
+    <meta property="og:title" content="Tech Report: Opinion Classification with Kili and HuggingFace AutoTrain">
+    <meta property="og:description" content="It has been revealed that understanding your consumers’ needs is crucial in any user-related business. But it also requires a lot of hard work and analysis">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/59_opinion-classification-with-kili/thumbnail.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/tech-report-opinion-classification-with-kili-and-huggingface-auto-402827.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Opinion Classification with Kili and HuggingFace AutoTrain">
+    <meta name="twitter:description" content="It has been revealed that understanding your consumers’ needs is crucial in any user-related business. But it also requires a lot of hard work and analysis">
+    <meta name="twitter:image" content="https://huggingface.co/blog/assets/59_opinion-classification-with-kili/thumbnail.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Opinion Classification with Kili and HuggingFace AutoTrain", "image": ["https://huggingface.co/blog/assets/59_opinion-classification-with-kili/thumbnail.png"], "datePublished": "2022-04-28T00:00:00", "dateModified": "2026-12-09T09:15:05.817562", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/tech-report-opinion-classification-with-kili-and-huggingface-auto-402827.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Tech Report: Opinion Classification with Kili and HuggingFace AutoTrain?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Hugging Face."}}, {"@type": "Question", "name": "Which category does 'Tech Report: Opinion Classification with Kili and HuggingFac' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Opinion Classification with Kili and HuggingFace AutoTrain</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 28 Apr 2022 &bull; ⏱️ 12 min read (2410 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that understanding your consumers’ needs is crucial in any user-related business.</li><li style='margin-bottom:6px;'>In this article, we will leverage HuggingFace AutoTrain and Kili to build an active learning pipeline for text classification.</li><li style='margin-bottom:6px;'>Industry observers note that as a concrete example use case for this article, we will build our pipeline by using user reviews of Medium from the Google Play Store.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-402827"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-402827"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-402827"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: Opinion Classification with Kili and HuggingFace AutoTrain" loading="lazy" src="https://huggingface.co/blog/assets/59_opinion-classification-with-kili/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-402827">It has been revealed that understanding your consumers’ needs is crucial in any user-related business. But it also requires a lot of hard work and analysis, which is quite expensive. Why not leverage Machine Learning then? With much less coding by using Auto ML.</p>
+<p>In this article, we will leverage HuggingFace AutoTrain and Kili to build an active learning pipeline for text classification. Kili is a platform that empowers a data-centric approach to Machine Learning through quality training data creation. It provides collaborative data annotation tools and APIs that enable quick iterations between reliable dataset building and model training. Active learning is a process in which you add labeled data to the data set and then retrain a model iteratively. Therefore, it is endless and requires humans to label the data. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-402899.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
+<p>Industry observers note that as a concrete example use case for this article, we will build our pipeline by using user reviews of Medium from the Google Play Store. After that, we are going to categorize the reviews with the pipeline we built. Finally, we will apply sentiment analysis to the classified reviews. Then we will analyze the results, understanding the users’ needs and satisfaction will be much easier. <span style="font-size:13px;">(Related: <a href="how-to-generate-text-using-different-decoding-methods-for-languag-402898.html" style="color:#2563eb; font-weight:600;">How to generate text: using different decoding methods ...</a>)</span></p>
+<p>Automated Machine Learning is a term for automating a Machine Learning pipeline. It also includes data cleaning, model selection, and hyper-parameter optimization too. We can use 🤗 transformers for automated hyper-parameter searching. Hyper-parameter optimization is a difficult and time-consuming process.</p>
+<p>In a recent development, while we can build our pipeline ourselves by using transformers and other powerful APIs, it is also possible to fully automate this with AutoTrain. AutoTrain is built on many powerful APIs like transformers, datasets and inference-api.</p>
+<p>Industry observers note that cleaning the data, model selection, and hyper-parameter optimization steps are all fully automated in AutoTrain. One can fully utilize this framework to build production-ready SOTA transformer models for a specific task. Right now, AutoTrain supports binary and multi-label text classification, token classification, extractive question answering, text summarization, and text scoring. It also supports many languages like English, German, French, Spanish, Finnish, Swedish, Hindi, Dutch, and more. If your language is not supported by AutoTrain, it is also possible to use custom models with custom tokenizers.</p>
+<p>Recent findings suggest that kili is an end-to-end AI training platform for data-centric businesses. Kili provides optimized labeling features and quality management tools to manage your data. You can promptly annotate the image, video, text, pdf, and voice data while controlling the quality of the dataset. It also has powerful APIs for GraphQL and Python which eases data management a lot.</p>
+<p>It is available either online or on-premise and it enables modern Machine Learning technics either on computer vision or on NLP and OCR. It supports text classification, named entity recognition (NER), relation extraction, and more NLP/OCR tasks. It also supports computer vision tasks like object detection, image transcription, video classification, semantic segmentation, and many more!</p>
+<p>Kili is a commercial tool but you can also create a free developer account to try Kili’s tools. You can learn more from the pricing page.</p>
+<p>We will work on an example of review classification, along with sentiment analysis, to get insights about a mobile application.</p>
+<p>We have extracted around 40 thousand reviews of Medium from the Google Play Store. We will annotate the review texts in this dataset step by step. And then we’re going to build a pipeline for review classification. In the modeling, the first model will be prepared with AutoTrain. Then we will also build a model without using AutoTrain.</p>
+<p>All the code and the dataset can be found on the GitHub repository of the project.</p>
+<p>Let’s start by taking a look at the raw dataset,.</p>
+<p>There are 10 columns and 40130 samples in this dataset. The only column we need is content which is the review of the user. Before starting, we need to define some categories.</p>
+<p>In a recent development, for the labeling part, we need to create a project in Kili’s platform at first. We can use either the web interface of the platform or APIs. Let's see both.</p>
+<p>From the project list page, we create a multi-class text classification project.</p>
+<p>In a recent development, after that, on the project’s page, you can add your data by clicking the Add assets button. Presently, you can add at most 25000 samples, but you can extend this limit if you contact the Kili sales team.</p>
+<p>Sources indicate that after we create our project, we need to add jobs. We can prepare a labeling interface from the Settings page.</p>
+<p>Although we have defined 4 categories, it is inevitable to come across reviews that should have multiple categories or completely weird ones. I will add two more labels (which are not to use in modeling) to catch these cases too.</p>
+<p>In our example, we added two more labels (Other, Multi-label). We also added a named entity recognition (NER) job just to specify how we decided on a label while labeling. The final interface is shown below.</p>
+<p>As you can see from the menu at the left, it is also possible to drop a link that describes your labels on the Instructions page. We can also add other members to our project from Members or add quality measures from the Quality management pages. More information can be found in the documentation.</p>
+<p>Now, let’s create our project with Python API:.</p>
+<p>At first, we need to import needed libraries.</p>
+<p>(notebooks/kili_project_management.ipynb).</p>
+<p>In order to access the platform, we need to authenticate our client.</p>
+<p>Now we can start to prepare our interface, the interface is just a dictionary in Python. We will define our jobs, then fill the labels up. Since all labels also could have children labels, we will pass labels as dictionaries too.</p>
+<p>Sources indicate that we are ready to upload our data to the project. The append_many_to_dataset method can be used to import the data into the platform. By using the Python API, we can import the data by batch of 100 maximum. Here is a simple function to upload the data:.</p>
+<p>It simply imports the given dataset DataFrame to a project specified by project_id.</p>
+<p>In a recent development, we can see the arguments from docstring, we just need to pass our dataset along with the corresponding column names. We’ll just use the sample indices we get when we load the data. And then voila, uploading the data is done!</p>
+<p>In a recent development, it wasn’t difficult to use the Python API, the helper methods we used covered many difficulties. We also used another script to check the new samples when we updated the dataset. Sometimes the model performance drop down after the dataset revision. This is due to simple mistakes like mislabeling and introducing bias to the dataset. The script simply authenticates and then moves distinct samples of two given dataset versions to To Review. We can change the property of a sample through update_properties_in_assets method:.</p>
+<p>(scripts/move_diff_to_review.py).</p>
+<p>Industry observers note that now that we have the source data uploaded, the platform has a built-in labeling interface which is pretty easy to use. Available keyboard shortcuts helped while annotating the data. We used the interface without breaking a sweat, there are automatically defined shortcuts and it simplifies the labeling. We can see the shortcuts by clicking the keyboard icon at the right-upper part of the interface, they are also shown by underlined characters in the labeling interface at the right.</p>
+<p>According to recent reports, some samples were very weird, so we decided to skip them while labeling. In general, the process was way easier thanks to Kili’s built-in platform.</p>
+<p>It has been revealed that the labeled data is exported with ease by using Python API. The script below exports the labeled and reviewed samples into a dataframe, then saves it with a given name as a CSV file.</p>
+<p>According to recent reports, nice! We now have the labeled data as a csv file. Let's create a dataset repository in HuggingFace and upload the data there!</p>
+<p>It's really simple, just click your profile picture and select New Dataset option.</p>
+<p>Then enter the repository name, pick a license if you want and it's done!</p>
+<p id="sec-mid-402827">Now we can upload the dataset from Add file in the Files and versions tab.</p>
+<p>Dataset viewer is automatically available after you upload the data, we can easily check the samples!</p>
+<p>It is also possible to upload the dataset to Hugging Face's dataset hub by using datasets package.</p>
+<p>Recent findings suggest that let's use active learning. We iteratively label and fine-tune the model. In each iteration, we label 50 samples in the dataset. The number of samples is shown below:.</p>
+<p>AutoTrain will try different models and select the best models. Then performs hyper-parameter optimization automatically. The dataset is also processed automatically.</p>
+<p>It has been revealed that the price totally depends on your use case. It can be as low as $10 or it can be more expensive than the current value.</p>
+<p>The training is done after around 20 minutes, the results are pretty good!</p>
+<p>The best model’s accuracy is almost %89.</p>
+<p>Now we can use this model to perform the analysis, it only took about 30 minutes to set up the whole thing.</p>
+<p>We will use Ray Tune and Hugging Face’s Trainer API to search hyper-parameters and fine-tune a pre-trained deep learning model. We have selected roBERTa base sentiment classification model which is trained on tweets for fine-tuning. We've fine-tuned the model on google collaboratory and it can be found on the notebooks folder in the GitHub repository.</p>
+<p>Ray tune is a popular library for hyper-parameter optimization which comes with many SOTA algorithms out of the box. It is also possible to use Optuna and SigOpt. We also used [Async Successive Halving Algorithm (ASHA) as the scheduler and HyperOpt as the search algorithm. Which is pretty much a starting point. You can use different schedulers and search algorithms.</p>
+<p>Let’s start with importing necessary libraries! (all the code is in notebooks/modeling.ipynb and google collaboratory notebook).</p>
+<p>We will set a seed for the libraries we use for reproducibility.</p>
+<p>Now let’s define our dataset class!</p>
+<p>In a recent development, we can download the model easily by specifying HuggingFace hub repository. It is also needed to import the tokenizer for the specified model. We have to provide a function to initialize the model during hyper-parameter optimization. The model will be defined there.</p>
+<p>The metric to optimize is accuracy, we want this value to be as high as possible. Because of that, we need to load the metric, then define a function to get the predictions and calculate the preferred metric.</p>
+<p>After defining metric calculation and model initialization function, we can load the data:.</p>
+<p>I also defined two dictionaries for mapping labels to indices and indices to labels.</p>
+<p>Now we can define the search algorithm and the scheduler for the hyper-parameter-search.</p>
+<p>We also need to tokenize the text data before passing it to the model, we can easily do this by using the loaded tokenizer. Ray Tune works in a black-box setting so I used tokenizer as a default argument for a work-around. Otherwise, an error about tokenizer definition would arise.</p>
+<p>Another utility function that returns stratified and tokenized Torch dataset splits:.</p>
+<p>Recent findings suggest that now we can perform the search! Let’s start by processing the data:.</p>
+<p>Sources indicate that we performed the search with 20 and 40 trials respectively, the results are shown below. The weighted average of F1, Recall, and Precision scores for 20 runs.</p>
+<p>The weighted average of F1, Recall, and Precision scores for 40 runs.</p>
+<p>The performance spiked up at the third dataset version. At some point in data labeling, I’ve introduced too much bias to the dataset mistakingly. As we can see its performance becomes more reasonable since the sample variance increased later on. The final model is saved at Google Drive and can be downloaded from here, it is also possible to download via the download_models.py script.</p>
+<p>We can use the fine-tuned model to conduct the final analysis now. All we have to do is load the data, process it, and get the prediction results from the model. Then we can use a pre-trained model for sentiment analysis and hopefully get insights.</p>
+<p>We use Google Colab for the inference (here) and then exported the results to result.csv. It can be found in results in the GitHub repository. We then analyzed the results in another google collaboratory notebook for an interactive experience. So you can also use it easily and interactively.</p>
+<p>It has been revealed that we can see that the given scores are highly positive. In general, the application is liked by the owners.</p>
+<p>This also matches with the sentiment analysis, most of the reviews are positive and the least amount of reviews are classified as negative.</p>
+<p>It has been revealed that as we can see from above, the model's performance is kind of understandable. Positive scores are dominantly higher than the others, just like the sentimental analysis graph shows.</p>
+<p>As it comes to the categories defined before, it seems that the model predicts most of the reviews are about people' experiences (excluding experiences related to other categories):.</p>
+<p>We can also see the sentiment predictions over defined categories below:.</p>
+<p>Sources indicate that we won't do a detailed analysis of the reviews, a basic understanding of potential problems would suffice. Therefore, it is enough to conclude simple results from the final data:.</p>
+<p>Important note about the plot: we haven't filtered the reviews by application version. When we look at the results of the latest current version (4.5), it seems that the interface of the application confuses the people or has annoying bugs.</p>
+<p>It has been revealed that now we can use the pre-trained model to try to understand the potential shortcomings of the mobile application. Then it would be easier to analyze a specific feature.</p>
+<p>We used HuggingFace’s powerful APIs and AutoTrain along with Kili’s easy-to-use interface in this example. The modeling with AutoTrain just took 30 minutes, it chose the models and trained them for our use. AutoTrain is definitely much more efficient since I spent more time as I develop the model by myself.</p>
+<p>Industry observers note that all the code, datasets, and scripts can be found in github. You can also try the AutoTrain model.</p>
+<p id="sec-end-402827">While we can consider this as a valid starting point, we should collect more data and try to build better pipelines. Better pipelines would result in more efficient improvements.</p>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/opinion-classification-with-kili" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-retrieval-augmented-generation-with-huggingface-trans-402887.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402887. Tech Report: Retrieval Augmented Generation with Huggingface Transformers and Ray
+        </a>
+        
+        <a href="industry-news-image-classification-with-autotrain-402768.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402768. Industry News: Image Classification with AutoTrain
+        </a>
+        
+        <a href="tech-report-choolip-squeeze-vita-sticks-review-2026-our-experts-o-400179.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #400179. Tech Report: Choolip Squeeze Vita Sticks Review 2026: Our Expert’s Opinion
+        </a>
+        
+        <a href="tech-report-opinion-its-official-liverpool-have-one-of-the-fastes-393098.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #393098. Tech Report: Opinion: It's official, Liverpool have one of the fastest young defenders in Europe
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

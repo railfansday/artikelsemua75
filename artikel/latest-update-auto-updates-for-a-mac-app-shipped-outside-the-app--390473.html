@@ -150,10 +150,10 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-390473">It has been revealed that gitHub's releases/latest points at exactly one release per repo. If your Mac app finds its updates through that URL, one stray release in the same repo is enough to make every installed copy lose its enhancement feed.</p>
-<p>According to recent reports, that is one of ten things to watch for when you add Sparkle 2 auto-updates to a Mac app you ship yourself, as a notarized DMG and a Homebrew cask. This post shows how we built the update path and lists those ten things. Every setting and every piece of output below comes from the app we ship (0.3.8), and every fix was a commit written by an AI (Claude Code). <span style="font-size:13px;">(Related: <a href="latest-update-5-things-most-developers-get-wrong-when-turning-ima-391304.html" style="color:#2563eb; font-weight:600;">Latest Update: 5 Things Most Developers Get Wrong When ...</a>)</span></p>
-<p>It has been revealed that an installed copy of the app reads releases/latest/download/appcast.xml from the app's public release repo to look for a latest version. The feed carries an EdDSA signature, and the app accepts only a feed that verifies against the public key built into it (SUPublicEDKey, with SURequireSignedFeed on).</p>
-<p>The app is Swift with a Rust core and Sparkle 2. Pushing a tag starts two GitHub Actions jobs that produce the DMG and the feed:.</p>
-<p>Recent findings suggest that A manual run (workflow_dispatch) runs only the build job and publishes nothing. That dry run comes back in item 3. <span style="font-size:13px;">(Related: <a href="find-orphan-pages-and-buried-content-build-an-internal-link-graph-391322.html" style="color:#2563eb; font-weight:600;">Find Orphan Pages and Buried Content: Build an Internal...</a>)</span></p>
+<p>According to recent reports, that is one of ten things to watch for when you add Sparkle 2 auto-updates to a Mac app you ship yourself, as a notarized DMG and a Homebrew cask. This post shows how we built the update path and lists those ten things. Every setting and every piece of output below comes from the app we ship (0.3.8), and every fix was a commit written by an AI (Claude Code).</p>
+<p>It has been revealed that an installed copy of the app reads releases/latest/download/appcast.xml from the app's public release repo to look for a latest version. The feed carries an EdDSA signature, and the app accepts only a feed that verifies against the public key built into it (SUPublicEDKey, with SURequireSignedFeed on). <span style="font-size:13px;">(Related: <a href="tech-report-hugging-face-reads-feb-2021-long-range-transformers-402885.html" style="color:#2563eb; font-weight:600;">Tech Report: Hugging Face Reads, Feb. 2021 - Long-range...</a>)</span></p>
+<p>The app is Swift with a Rust core and Sparkle 2. Pushing a tag starts two GitHub Actions jobs that produce the DMG and the feed:. <span style="font-size:13px;">(Related: <a href="the-reformer-pushing-the-limits-of-language-modeling-402897.html" style="color:#2563eb; font-weight:600;">The Reformer - Pushing the limits of language modeling...</a>)</span></p>
+<p>Recent findings suggest that A manual run (workflow_dispatch) runs only the build job and publishes nothing. That dry run comes back in item 3.</p>
 <p>Items 1 to 5 are release prep: build, signing and notarization. The DMG an enhancement delivers is built on the release Mac, signed and notarized exactly like one you download by hand. Items 6 to 10 are about the updates themselves.</p>
 <p>Before the release build gets its Developer ID signature, sign your local builds with a certificate as well. With local builds ad-hoc signed (no certificate), every rebuild makes the keychain ask for the login password again. securityd logged more than 40 prompts.</p>
 <p>Industry observers note that an ad-hoc signature is just a hash of one build. Rebuild, and the keychain sees a different app, so every item the previous build saved (the sign-in session, for example) needs confirmation again.</p>
@@ -214,20 +214,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="metas-upcoming-social-app-irl-is-designed-to-get-people-outside-a-391227.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #391227. Meta’s upcoming social app ‘IRL’ is designed to get people outside and curb phone addiction
+        <a href="breaking-when-google-store-black-friday-2026-deals-end-last-day-f-402362.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402362. Breaking: When Google Store Black Friday 2026 deals end: Last day for Pixel Watch, Buds
         </a>
         
-        <a href="tech-report-google-voice-continues-to-build-out-rcs-support-in-la-390970.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #390970. Tech Report: Google Voice continues to build out RCS support in latest updates
+        <a href="breaking-ai-app-development-in-2026-architecture-tools-and-a-prac-402305.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402305. Breaking: AI App Development in 2026: Architecture, Tools and a Practical Build Guide
         </a>
         
-        <a href="industry-news-todays-android-app-deals-and-freebies-grand-theft-a-390895.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #390895. Industry News: Today’s Android app deals and freebies: Grand Theft Auto Vice City, Drinking Game, more
+        <a href="how-long-does-it-take-to-build-an-app-timelines-by-app-type-and-s-402225.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402225. How Long Does It Take to Build an App? Timelines by App Type and Stage
         </a>
         
-        <a href="meatless-dinners-cut-your-grocery-bill-build-them-on-beans-not-me-389185.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #389185. Meatless Dinners Cut Your Grocery Bill – Build Them on Beans, Not Meat Substitutes
+        <a href="google-store-sets-final-pixel-11-pixel-watch-5-holiday-sale-402204.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402204. Google Store sets final Pixel 11 & Pixel Watch 5 holiday sale
         </a>
         
     </div>
