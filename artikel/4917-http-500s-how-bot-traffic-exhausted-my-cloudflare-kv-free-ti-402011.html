@@ -151,15 +151,15 @@
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-402011">When a newly debuted site gets a sudden traffic spike, you expect your origin or database to be the bottleneck. You don't expect automated 404 scanners, uncached redirects, and a shared account quota to knock the whole stack offline for over two hours.</p>
 <p>That's exactly what happened to me on December 8, 2026.</p>
-<p>Recent findings suggest that on 2026-12-07 09:38 UTC, I introduced cnfgta.com, a release tracker and troubleshooting site for the CNF GTA 6 / LARP community. Upstream builds were moving rapidly across multiple GitHub repositories, so I was shipping updates continuously—splitting stable vs. pre-release test builds, adding a build matcher, a crash &amp; exit code lookup, and logging every site release on the public changelog with UTC timestamps. <span style="font-size:13px;">(Related: <a href="course-launch-community-event-402862.html" style="color:#2563eb; font-weight:600;">Course Launch Community Event...</a>)</span></p>
+<p>Recent findings suggest that on 2026-12-07 09:38 UTC, I introduced cnfgta.com, a release tracker and troubleshooting site for the CNF GTA 6 / LARP community. Upstream builds were moving rapidly across multiple GitHub repositories, so I was shipping updates continuously—splitting stable vs. pre-release test builds, adding a build matcher, a crash &amp; exit code lookup, and logging every site release on the public changelog with UTC timestamps. <span style="font-size:13px;">(Related: <a href="tech-report-find-orphan-pages-and-buried-content-build-an-interna-414566.html" style="color:#2563eb; font-weight:600;">Tech Report: Find Orphan Pages and Buried Content: Buil...</a>)</span></p>
 <p>By the evening of December 8 (17:21–19:09 UTC), the site had reached v30—and traffic surged.</p>
 <p>From 2026-12-08 19:46:43 UTC to 22:01:11 UTC (2 hours, 14 minutes, and 28 seconds), my Cloudflare Worker began returning HTTP 500 with:.</p>
-<p>Across the shared Worker serving cnfgta.com and several sibling sites on the same Cloudflare account, the outage produced 4,917 HTTP 500 Worker invocations before recovery.</p>
+<p>Across the shared Worker serving cnfgta.com and several sibling sites on the same Cloudflare account, the outage produced 4,917 HTTP 500 Worker invocations before recovery. <span style="font-size:13px;">(Related: <a href="industry-news-what-to-check-before-adding-a-tripo-model-to-a-webs-414541.html" style="color:#2563eb; font-weight:600;">Industry News: What to Check Before Adding a Tripo Mode...</a>)</span></p>
 <p>Looking at the dashboard screenshots from that 24-hour window makes the shape of the outage unmistakable:.</p>
 <p>cnfgta.com Zone HTTP Analytics (24h window): 77.23k total requests, 886.71 MB transferred, and *3.19k 5xx responses** concentrated in the red-boxed outage window (19:46–22:01 UTC), where data transfer and cache Hit (30.76k) collapse to near zero.*.</p>
 <p>Workers Observability (24h window across the shared Worker): *74,100 Success** vs. 8,280 Errors—the solid red wall marks the exact window where every KV read failed until the limit was lifted.*.</p>
 <p>In a recent development, (Why do the numbers differ across the three views? 3.19k 5xx is cnfgta.com alone in edge HTTP analytics; 4,917 HTTP 500s is the account-wide sites Worker invocation count across all sibling domains sharing that KV namespace; and 8,280 is Observability's sampled error event stream across the same window.).</p>
-<p>On December 8 (UTC), total account-wide KV reads hit ~171,672 against Cloudflare Workers KV's 100,000 reads/day Free tier limit:. <span style="font-size:13px;">(Related: <a href="tech-report-hugging-face-reads-feb-2021-long-range-transformers-402885.html" style="color:#2563eb; font-weight:600;">Tech Report: Hugging Face Reads, Feb. 2021 - Long-range...</a>)</span></p>
+<p>On December 8 (UTC), total account-wide KV reads hit ~171,672 against Cloudflare Workers KV's 100,000 reads/day Free tier limit:.</p>
 <p>Workers KV Operations (24h window): Read throughput climbed to *~2.0 req/s, then **dropped flat to 0 /s inside the red-boxed outage window (19:46–22:01 UTC) once the 100k/day Free cap rejected every KV.get(). It rebounded immediately when Workers Paid activated and settled noticeably lower (~1.2–1.5 req/s) after edge WAF rules went live.*.</p>
 <p>Three factors combined to burn through the daily ceiling:.</p>
 <p>Industry observers note that because nothing blocked them at the edge, every bogus path invoked the Worker and queried KV just to confirm a 404. That's why not_found alone accounted for 79,524 KV reads.</p>
@@ -205,20 +205,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="latest-update-cloudflare-hikes-r2-storage-prices-23-keeps-egress--413960.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #413960. Latest Update: Cloudflare hikes R2 storage prices 23%, keeps egress free
+        </a>
+        
+        <a href="how-i-get-free-traffic-from-chatgpt-in-2025-aio-vs-seo-413565.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #413565. How I Get Free Traffic from ChatGPT in 2025 (AIO vs SEO)
+        </a>
+        
+        <a href="latest-update-the-grand-bargain-is-broken-a-fresh-framework-for-m-411212.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #411212. Latest Update: The Grand Bargain Is Broken: A Fresh Framework For Managing Bot Traffic In The Age Of AI via @sejournal, @billhunt
+        </a>
+        
         <a href="breaking-running-if-with-diffusers-on-a-free-tier-google-colab-402691.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #402691. Breaking: Running IF with 🧨 diffusers on a Free Tier Google Colab
-        </a>
-        
-        <a href="how-i-get-free-traffic-from-chatgpt-in-2025-aio-vs-seo-390359.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #390359. How I Get Free Traffic from ChatGPT in 2025 (AIO vs SEO)
-        </a>
-        
-        <a href="run-comfyui-workflows-for-free-with-gradio-on-hugging-face-spaces-402578.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #402578. Run ComfyUI workflows for free with Gradio on Hugging Face Spaces
-        </a>
-        
-        <a href="latest-update-introducing-the-livecodebench-leaderboard-holistic--402524.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #402524. Latest Update: Introducing the LiveCodeBench Leaderboard - Holistic and Contamination-Free Evaluation of Code LLMs
         </a>
         
     </div>

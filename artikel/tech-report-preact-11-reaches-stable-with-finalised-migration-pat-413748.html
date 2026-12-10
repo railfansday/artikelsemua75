@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface</title>
+    <meta name="description" content="InfoQ Homepage News Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface. Dec 10, 2026 3 min read. The Preact team ann">
+    <meta name="keywords" content="preact, compat, stable, react, which, bundle, migration, expanded">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/tech-report-preact-11-reaches-stable-with-finalised-migration-pat-413748.html">
+    
+    <meta property="og:title" content="Tech Report: Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface">
+    <meta property="og:description" content="InfoQ Homepage News Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface. Dec 10, 2026 3 min read. The Preact team ann">
+    <meta property="og:image" content="https://res.infoq.com/news/2026/12/preact-11-stable/en/headerimage/generatedHeaderImage-1796898947791.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/tech-report-preact-11-reaches-stable-with-finalised-migration-pat-413748.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface">
+    <meta name="twitter:description" content="InfoQ Homepage News Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface. Dec 10, 2026 3 min read. The Preact team ann">
+    <meta name="twitter:image" content="https://res.infoq.com/news/2026/12/preact-11-stable/en/headerimage/generatedHeaderImage-1796898947791.jpg">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface", "image": ["https://res.infoq.com/news/2026/12/preact-11-stable/en/headerimage/generatedHeaderImage-1796898947791.jpg"], "datePublished": "2026-12-10T13:25:00", "dateModified": "2026-12-10T22:03:59.296009", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/tech-report-preact-11-reaches-stable-with-finalised-migration-pat-413748.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Tech Report: Preact 11 Reaches Stable with Finalised Migration Path and Expanded?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Infoq."}}, {"@type": "Question", "name": "Which category does 'Tech Report: Preact 11 Reaches Stable with Finalised Migrati' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface</h1>
+        <div class="meta-line">🌐 Source: <strong>Infoq</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 3 min read (691 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>InfoQ Homepage
+News
+Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface.</li><li style='margin-bottom:6px;'>Dec 10, 2026
+								
+								
+								
+									
+									3
+									min read.</li><li style='margin-bottom:6px;'>The Preact team announced the stable release of Preact 11 on 29 September 2026, with the 11.0.0 tag following on GitHub the next day, roughly a year after the beta that InfoQ covered last year.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-413748"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-413748"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-413748"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface" loading="lazy" src="https://res.infoq.com/news/2026/12/preact-11-stable/en/headerimage/generatedHeaderImage-1796898947791.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-413748">InfoQ Homepage
+News
+Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface.</p>
+<p>Dec 10, 2026
+								
+								
+								
+									
+									3
+									min read.</p>
+<p>The Preact team announced the stable release of Preact 11 on 29 September 2026, with the 11.0.0 tag following on GitHub the next day, roughly a year after the beta that InfoQ covered last year. The headline trio of Hydration 2.0, default ref forwarding, and ESM-only bundling has carried through to stable, and the release announcement and accompanying upgrade guide set out the migration surface for Preact 10 applications alongside an expanded React compatibility layer. <span style="font-size:13px;">(Related: <a href="securing-fastapi-applications-jwt-authentication-and-rate-limitin-414559.html" style="color:#2563eb; font-weight:600;">Securing FastAPI Applications: JWT Authentication and R...</a>)</span></p>
+<p>In a recent development, for teams planning the upgrade, there are some breaking changes to be aware of. Preact 11 raises its no-polyfill browser baseline to Chrome 71+, Safari 12.1+, Firefox 69+ and Edge 79+ and sets TypeScript 5.1 as the upcoming minimum. Starting with Preact 11.1.0, projects using @preact/signals or preact-render-to-string need at least versions 2.11.4 and 6.8.2 respectively, as older versions fail to recognise Preact 11's VNodes, which can lead to errors or empty output.</p>
+<p>The .module.js, CommonJS and UMD bundles from v10 are gone, though require('preact') still works on runtimes with require(esm) support, and a few preact/compat support entry points such as preact/compat/server keep CommonJS wrappers. The useRef type signature now requires an initial value, similar to the change made in React 19, and event names for custom events on Custom Elements are now derived differently (onTabChange listens for tabchange, not TabChange). On unmount, useEffect cleanup functions are now deferred until after the browser has painted rather than running synchronously, so tests which assert immediately after unmounting may need to flush effects first. The full checklist sits in the upgrade guide. <span style="font-size:13px;">(Related: <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-414565.html" style="color:#2563eb; font-weight:600;">Running an AI Agent on a Local LLM: What I Measured on ...</a>)</span></p>
+<p>It has been revealed that the preact/compat layer now includes use() for reading promises and context, useEffectEvent(), an optional getServerSnapshot for useSyncExternalStore(), and an optional context argument for Children.map() and Children.forEach(). Hook dependency checks now use Object.is instead of the strict inequality comparison used in Preact 10, which means NaN is now treated as equal to itself as a state value or as a dependency in useEffect, useMemo and useCallback, more closely matching React. Hydration 2.0 itself lets suspending components return zero or multiple DOM nodes per async boundary, where Preact 10 required exactly one.</p>
+<p id="sec-mid-413748">The streaming SSR coordination behind that behaviour, with stable comment markers so hydration can resume against the latest streamed DOM, is set out in RFC #4442 and RFC #5034.</p>
+<p>Industry observers note that the release lands into an ecosystem that has sharpened around bundle budgets since the beta. Shopify recommends Preact for its 2025-10 checkout UI extensions, which are held to a 64 KB gzip bundle limit, although Shopify's engineering team notes that the underlying web component architecture also works with other frameworks or none at all.</p>
+<p>On reach, DevTools VS recorded around 63.0 million weekly npm downloads for Preact against 13.8 million for SolidJS as of early December 2026, alongside a gzipped size of 5.0 KB for Preact against 48.4 KB for SolidJS, though download counts include automated and repeat installs and bundle comparisons vary with version and build configuration.</p>
+<p>Recent findings suggest that first-party packages including @preact/signals, preact-render-to-string, preact-iso, prefresh and @preact/preset-vite have supported Preact 11 since its prereleases. The road to Preact 11 opened as a GitHub glitch in July 2020, and the Preact X line continued to ship improvements in the years that followed, reaching 10.29.8 before breaking changes were bundled into the latest major version.</p>
+<p>It has been revealed that preact is an open-source, MIT-licensed JavaScript library that offers a lightweight alternative to React with the same modern API. Created by Jason Miller and now maintained by the Preact team and community, it is widely used where bundle size and performance matter, and its preact/compat layer allows many existing React libraries to run with little or no modification.</p>
+<p>Equal Experts helps organizations harness AI, modernize technology, and build better software through expert engineering, collaboration, and innovative delivery practices. Learn more.</p>
+<p id="sec-end-413748">In a recent development, A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers. View an example.</p>
+<p style="margin-top: 25px;">
+<a href="https://www.infoq.com/news/2026/12/preact-11-stable/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-wyoming-council-backs-felony-sweepstakes-casino-ban-t-414168.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414168. Tech Report: Wyoming council backs felony sweepstakes casino ban that reaches payment and hosting suppliers
+        </a>
+        
+        <a href="tech-report-utah-republican-sees-path-to-work-with-democrats-and--409822.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #409822. Tech Report: Utah Republican sees path to work with Democrats. And he has aims in motion
+        </a>
+        
+        <a href="tech-report-bitcoin-core-developer-may-sell-bitcoin-held-since-20-408702.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #408702. Tech Report: Bitcoin Core developer may sell bitcoin held since 2011 unless security migration advances by March
+        </a>
+        
+        <a href="tech-report-battlefield-6-season-2-delayed-like-many-of-us-expect-407998.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #407998. Tech Report: Battlefield 6 Season 2 delayed like many of us expected, but we're getting a latest patch and a bonus battle pass path
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

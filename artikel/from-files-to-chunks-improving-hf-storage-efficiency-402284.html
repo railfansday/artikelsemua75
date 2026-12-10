@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-402284">Hugging Face stores over 30 PB of models, datasets, and spaces in Git LFS repositories. Because Git stores and versions at the file level, any change to a file requires re-uploading the full asset – expensive operations when average Parquet and CSV files on the Hub range between 200-300 MB, average Safetensor files around 1 GB, and GGUF files can exceed 8 GB. Imagine modifying just a single line of metadata in a GGUF file and waiting for the multi-gigabyte file to upload; in addition to user time and transfer costs, Git LFS also then needs to save full versions of both files, bloating storage costs.</p>
-<p>The plot below illustrates the growth of LFS storage in model, dataset, and space repositories on the Hub between March 2022 and September 2024:. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-402899.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
-<p>Hugging Face's Xet team is taking a different approach to storage by storing files as chunks. By only transferring modified chunks, we can dramatically improve both storage efficiency and iteration speed while ensuring reliable access to evolving datasets and models. Here’s how it works. <span style="font-size:13px;">(Related: <a href="how-to-generate-text-using-different-decoding-methods-for-languag-402898.html" style="color:#2563eb; font-weight:600;">How to generate text: using different decoding methods ...</a>)</span></p>
+<p>The plot below illustrates the growth of LFS storage in model, dataset, and space repositories on the Hub between March 2022 and September 2024:. <span style="font-size:13px;">(Related: <a href="industry-news-what-to-check-before-adding-a-tripo-model-to-a-webs-414541.html" style="color:#2563eb; font-weight:600;">Industry News: What to Check Before Adding a Tripo Mode...</a>)</span></p>
+<p>Hugging Face's Xet team is taking a different approach to storage by storing files as chunks. By only transferring modified chunks, we can dramatically improve both storage efficiency and iteration speed while ensuring reliable access to evolving datasets and models. Here’s how it works. <span style="font-size:13px;">(Related: <a href="how-ai-image-to-image-and-image-to-video-tools-work-and-how-to-bu-414558.html" style="color:#2563eb; font-weight:600;">How AI Image-to-Image and Image-to-Video Tools Work, an...</a>)</span></p>
 <p>Sources indicate that the method that we use to chunk files is called content-defined chunking (CDC). Instead of treating a file as an indivisible unit, CDC breaks files down into variable-sized chunks, using the data to define boundaries. To compute the chunks, we apply a rolling hash algorithm that scans the file’s byte sequence.</p>
 <p>Consider a file with the contents:.</p>
 <p>We’re using text for illustration, but this could be any sequence of bytes.</p>
@@ -199,16 +199,16 @@
             📰 #402380. Improving Hugging Face Training Efficiency Through Packing with Flash Attention 2
         </a>
         
-        <a href="breaking-making-automatic-speech-recognition-work-on-large-files--402846.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #402846. Breaking: Making automatic speech recognition work on large files with Wav2Vec2 in 🤗 Transformers
+        <a href="a-practical-guide-to-browser-developer-tools-for-debugging-and-im-414515.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414515. A Practical Guide to Browser Developer Tools for Debugging and Improving Websites
         </a>
         
-        <a href="introducing-storage-regions-on-the-hf-hub-402596.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #402596. Introducing Storage Regions on the HF Hub
+        <a href="industry-news-improving-hugging-face-model-access-for-kaggle-user-414489.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414489. Industry News: Improving Hugging Face Model Access for Kaggle Users
         </a>
         
-        <a href="improving-prompt-consistency-with-structured-generations-402517.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #402517. Improving Prompt Consistency with Structured Generations
+        <a href="falcon-h1-a-family-of-hybrid-head-language-models-redefining-effi-414479.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414479. Falcon-H1: A Family of Hybrid-Head Language Models Redefining Efficiency and Performance
         </a>
         
     </div>

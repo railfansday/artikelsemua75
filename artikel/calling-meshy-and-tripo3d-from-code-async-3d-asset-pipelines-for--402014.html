@@ -150,9 +150,9 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-402014">A site model needs a few hundred props: bollards, planters, lighting columns, signal heads, benches, service cabinets, guard booths, a handful of vehicles and a set of trees. Generating them by hand in a browser is fine for ten, and untenable for two hundred with four variants each.</p>
-<p>Both Meshy and Tripo3D are usable from code, and the shape of the integration is the same: submit a task, receive an ID, poll or wait for a webhook, download a GLB. The differences that matter are geometry budgets, texture options, and how the vendor prices post-processing.</p>
-<p>Industry observers note that neither API returns a mesh in the response body. That is the single fact that breaks naive scripts. <span style="font-size:13px;">(Related: <a href="industry-news-welcome-spacy-to-the-hugging-face-hub-402873.html" style="color:#2563eb; font-weight:600;">Industry News: Welcome spaCy to the Hugging Face Hub...</a>)</span></p>
-<p>Submit calls cost credits and can queue, so a pipeline needs concurrency control, not a for loop with no limiter. Both vendors sell concurrency by tier; respect it, because a burst of 429s is slower than a bounded pool. <span style="font-size:13px;">(Related: <a href="my-journey-to-a-serverless-transformers-pipeline-on-google-cloud-402883.html" style="color:#2563eb; font-weight:600;">My Journey to a serverless transformers pipeline on Goo...</a>)</span></p>
+<p>Both Meshy and Tripo3D are usable from code, and the shape of the integration is the same: submit a task, receive an ID, poll or wait for a webhook, download a GLB. The differences that matter are geometry budgets, texture options, and how the vendor prices post-processing. <span style="font-size:13px;">(Related: <a href="best-ecommerce-platforms-for-developers-six-options-and-the-layer-414564.html" style="color:#2563eb; font-weight:600;">Best Ecommerce Platforms for Developers: Six Options an...</a>)</span></p>
+<p>Industry observers note that neither API returns a mesh in the response body. That is the single fact that breaks naive scripts. <span style="font-size:13px;">(Related: <a href="industry-news-chinese-ceo-worked-with-megaspeed-to-smuggle-nvidia-414577.html" style="color:#2563eb; font-weight:600;">Industry News: Chinese CEO worked with Megaspeed to smu...</a>)</span></p>
+<p>Submit calls cost credits and can queue, so a pipeline needs concurrency control, not a for loop with no limiter. Both vendors sell concurrency by tier; respect it, because a burst of 429s is slower than a bounded pool.</p>
 <p>Meshy's value in a site context is the material output. A generation returns a mesh with UVs already unwrapped and a full PBR set — albedo, normal, metallic, roughness, ambient occlusion — so the asset lands in Unreal or Unity with material slots populated. Texturing is also exposed separately, which means you can retexture CAD blocks you already own.</p>
 <p>Two settings carry the whole budget argument. topology: quad with a target_polycount is what keeps a bench from arriving at 300K triangles; without it, a scene with a hundred instances will not hold frame rate in a browser viewer. Meshy also offers printability analysis and repair, plus multi-colour 3MF export, which matters if the same asset has to become a physical model.</p>
 <p>Sources indicate that tripo3D exposes the choice more explicitly. Its high-detail series optimises fidelity, with dense geometry in the hundreds of thousands of polygons; its P series targets native quad topology in the 500 to 25K range; and the Smart Mesh path returns a clean low-poly asset in roughly two seconds, which is the difference between a browsable library and a render farm booking.</p>
@@ -191,20 +191,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="industry-news-anthropic-restricts-frontier-ai-models-from-code-br-396930.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #396930. Industry News: Anthropic restricts frontier AI models from code-breaking research
+        <a href="supercharge-your-ocr-pipelines-with-open-models-414323.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414323. Supercharge your OCR Pipelines with Open Models
         </a>
         
-        <a href="supercharge-your-ocr-pipelines-with-open-models-391139.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #391139. Supercharge your OCR Pipelines with Open Models
+        <a href="tech-report-find-orphan-pages-and-buried-content-build-an-interna-414566.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414566. Tech Report: Find Orphan Pages and Buried Content: Build an Internal Link Graph for Your Site
         </a>
         
-        <a href="block-sparse-matrices-for-smaller-and-faster-language-models-402896.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #402896. Block Sparse Matrices for Smaller and Faster Language Models
+        <a href="3d-asset-generation-ai-for-game-development-3-414516.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414516. 3D Asset Generation: AI for Game Development #3
         </a>
         
-        <a href="transformer-based-encoder-decoder-models-402895.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #402895. Transformer-based Encoder-Decoder Models
+        <a href="introducing-helmet-holistically-evaluating-long-context-language--414508.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414508. Introducing HELMET: Holistically Evaluating Long-context Language Models
         </a>
         
     </div>

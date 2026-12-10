@@ -151,10 +151,10 @@
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-402089">According to recent reports, today Google releases Gemma 3, a new iteration of their Gemma family of models. The models range from 1B to 27B parameters, have a context window up to 128k tokens, can accept images and text, and support 140+ languages.</p>
 <p>Try out Gemma 3 now 👉🏻 Gemma 3 Space.</p>
-<p>All the models are on the Hub and tightly integrated with the Hugging Face ecosystem. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-402896.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
-<p>Both pre-trained and instruction tuned models are released. Gemma-3-4B-IT beats Gemma-2-27B IT, while Gemma-3-27B-IT beats Gemini 1.5-Pro across benchmarks. <span style="font-size:13px;">(Related: <a href="transformer-based-encoder-decoder-models-402895.html" style="color:#2563eb; font-weight:600;">Transformer-based Encoder-Decoder Models...</a>)</span></p>
-<p>According to recent reports, gemma 3 is Google's latest iteration of open weight LLMs. It comes in four sizes, 1 billion, 4 billion, 12 billion, and 27 billion parameters with base (pre-trained) and instruction-tuned versions. Gemma 3 goes multimodal! The 4, 12, and 27 billion parameter models can process both images and text, while the 1B variant is text only.</p>
-<p>According to recent reports, the input context window length has been increased from Gemma 2’s 8k to 32k for the 1B variants, and 128k for all others. As is the case with other VLMs (vision-language models), Gemma 3 generates text in response to the user inputs, which may consist of text and, optionally, images. Example uses include question answering, analyzing image content, summarizing documents, etc.</p>
+<p>All the models are on the Hub and tightly integrated with the Hugging Face ecosystem.</p>
+<p>Both pre-trained and instruction tuned models are released. Gemma-3-4B-IT beats Gemma-2-27B IT, while Gemma-3-27B-IT beats Gemini 1.5-Pro across benchmarks.</p>
+<p>According to recent reports, gemma 3 is Google's latest iteration of open weight LLMs. It comes in four sizes, 1 billion, 4 billion, 12 billion, and 27 billion parameters with base (pre-trained) and instruction-tuned versions. Gemma 3 goes multimodal! The 4, 12, and 27 billion parameter models can process both images and text, while the 1B variant is text only. <span style="font-size:13px;">(Related: <a href="tech-report-5-things-most-developers-get-wrong-when-turning-image-414549.html" style="color:#2563eb; font-weight:600;">Tech Report: 5 Things Most Developers Get Wrong When Tu...</a>)</span></p>
+<p>According to recent reports, the input context window length has been increased from Gemma 2’s 8k to 32k for the 1B variants, and 128k for all others. As is the case with other VLMs (vision-language models), Gemma 3 generates text in response to the user inputs, which may consist of text and, optionally, images. Example uses include question answering, analyzing image content, summarizing documents, etc. <span style="font-size:13px;">(Related: <a href="tech-report-find-orphan-pages-and-buried-content-build-an-interna-414566.html" style="color:#2563eb; font-weight:600;">Tech Report: Find Orphan Pages and Buried Content: Buil...</a>)</span></p>
 <p>Recent findings suggest that while these are multimodal models, one can use it as a text only model (as an LLM) without loading the vision encoder in memory. We will talk about this in more detail later in the inference section.</p>
 <p>The three core enhancements in Gemma 3 over Gemma 2 are:.</p>
 <p>In this section, we will cover the technical details that lead to these enhancements. It is interesting to start with the knowledge of Gemma 2 and explore what was necessary to make these models even better. This exercise will help you think like the Gemma team and appreciate the details!</p>
@@ -227,20 +227,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="welcome-gemma-googles-fresh-open-llm-414514.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414514. Welcome Gemma - Google’s fresh open LLM
+        </a>
+        
         <a href="welcome-gemma-2-googles-fresh-open-llm-402444.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #402444. Welcome Gemma 2 - Google’s fresh open LLM
         </a>
         
-        <a href="welcome-gemma-googles-upcoming-open-llm-391293.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #391293. Welcome Gemma - Google’s upcoming open LLM
+        <a href="latest-update-open-asr-leaderboard-trends-and-insights-with-fresh-414286.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414286. Latest Update: Open ASR Leaderboard: Trends and Insights with Fresh Multilingual & Long-Form Tracks
         </a>
         
-        <a href="welcome-llama-3-metas-latest-open-llm-402522.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #402522. Welcome Llama 3 - Meta's latest open LLM
-        </a>
-        
-        <a href="smollm3-smol-multilingual-long-context-reasoner-391237.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #391237. SmolLM3: smol, multilingual, long-context reasoner
+        <a href="industry-news-smollm3-smol-multilingual-long-context-reasoner-414441.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414441. Industry News: SmolLM3: smol, multilingual, long-context reasoner
         </a>
         
     </div>

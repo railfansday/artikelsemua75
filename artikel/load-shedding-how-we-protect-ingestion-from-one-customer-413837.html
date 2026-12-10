@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Load shedding: how we protect ingestion from one customer</title>
+    <meta name="description" content="We run an error tracking and observability platform. When something breaks in your app, it rarely throws one error. Instead, it throws a burst at us, often">
+    <meta name="keywords" content="customer, shedding, shed, away, traffic, servers, requests, time">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/load-shedding-how-we-protect-ingestion-from-one-customer-413837.html">
+    
+    <meta property="og:title" content="Load shedding: how we protect ingestion from one customer">
+    <meta property="og:description" content="We run an error tracking and observability platform. When something breaks in your app, it rarely throws one error. Instead, it throws a burst at us, often">
+    <meta property="og:image" content="https://og-image.honeybadger.io/image?template=article&title=One+customer%27s+spike+shouldn%27t+be+everyone%27s+outage&author=Kevin+Webster&avatar=https%3A%2F%2Fwww-files.honeybadger.io%2Fauthors%2Fkevinw.png&date=2026-12-09&signature=hmv4EWvGugwGApRrtZ0_yfpiqQHXRhTksMBJQSvE6EI">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/load-shedding-how-we-protect-ingestion-from-one-customer-413837.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Load shedding: how we protect ingestion from one customer">
+    <meta name="twitter:description" content="We run an error tracking and observability platform. When something breaks in your app, it rarely throws one error. Instead, it throws a burst at us, often">
+    <meta name="twitter:image" content="https://og-image.honeybadger.io/image?template=article&title=One+customer%27s+spike+shouldn%27t+be+everyone%27s+outage&author=Kevin+Webster&avatar=https%3A%2F%2Fwww-files.honeybadger.io%2Fauthors%2Fkevinw.png&date=2026-12-09&signature=hmv4EWvGugwGApRrtZ0_yfpiqQHXRhTksMBJQSvE6EI">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Load shedding: how we protect ingestion from one customer", "image": ["https://og-image.honeybadger.io/image?template=article&title=One+customer%27s+spike+shouldn%27t+be+everyone%27s+outage&author=Kevin+Webster&avatar=https%3A%2F%2Fwww-files.honeybadger.io%2Fauthors%2Fkevinw.png&date=2026-12-09&signature=hmv4EWvGugwGApRrtZ0_yfpiqQHXRhTksMBJQSvE6EI"], "datePublished": "2026-12-10T18:17:03", "dateModified": "2026-12-10T22:04:05.414938", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/load-shedding-how-we-protect-ingestion-from-one-customer-413837.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Load shedding: how we protect ingestion from one customer?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Honeybadger."}}, {"@type": "Question", "name": "Which category does 'Load shedding: how we protect ingestion from one customer' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Load shedding: how we protect ingestion from one customer</h1>
+        <div class="meta-line">🌐 Source: <strong>Honeybadger</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 11 min read (2233 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>We run an error tracking and observability platform.</li><li style='margin-bottom:6px;'>Ingestion is handled by the collector, a Go service that takes in all our customers' traffic.</li><li style='margin-bottom:6px;'>We've also had floods of oversized error payloads that saturated the collector's CPU while the request count barely moved.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-413837"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-413837"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-413837"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Load shedding: how we protect ingestion from one customer" loading="lazy" src="https://og-image.honeybadger.io/image?template=article&amp;title=One+customer%27s+spike+shouldn%27t+be+everyone%27s+outage&amp;author=Kevin+Webster&amp;avatar=https%3A%2F%2Fwww-files.honeybadger.io%2Fauthors%2Fkevinw.png&amp;date=2026-12-09&amp;signature=hmv4EWvGugwGApRrtZ0_yfpiqQHXRhTksMBJQSvE6EI" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-413837">We run an error tracking and observability platform. When something breaks in your app, it rarely throws one error. Instead, it throws a burst at us, often without any warning. In July 2026, one customer went from almost zero errors to about four times our entire normal traffic in a matter of mere minutes. Our ingestion couldn't keep up, and everyone else saw about 1 in 7 of their error reports fail.</p>
+<p>Ingestion is handled by the collector, a Go service that takes in all our customers' traffic. This traffic consists of errors and Insights events, which we process and store so you can query them and receive notifications. Above is a very basic simulation of one of its servers, where each cell is a slot for a request it's working on. You'll be breaking it in a minute. <span style="font-size:13px;">(Related: <a href="sizing-gpu-memory-for-a-rag-service-kv-cache-context-and-concurre-414546.html" style="color:#2563eb; font-weight:600;">Sizing GPU Memory for a RAG Service: KV Cache, Context ...</a>)</span></p>
+<p>July wasn't the only spike. We've also had floods of oversized error payloads that saturated the collector's CPU while the request count barely moved. Each incident sent us back to rework our autoscaling, and each time, the usual metrics fell flat:.</p>
+<p>Industry observers note that even with a perfect metric, newly introduced servers would be a minute or longer away, and until they arrive, everyone else still ends up paying. We needed something different. <span style="font-size:13px;">(Related: <a href="industry-news-chinese-ceo-worked-with-megaspeed-to-smuggle-nvidia-414577.html" style="color:#2563eb; font-weight:600;">Industry News: Chinese CEO worked with Megaspeed to smu...</a>)</span></p>
+<p>Our initial instinct was to add rate limiting. But every answer raised another question: What should the limit be? How do all our servers agree on one customer's count? How do we keep that check fast? Somewhere in there, I realized I was solving the wrong problem. Rate limiting is great for deciding how much a customer is allowed to send, but our problem was how much the collector could take, and no magic number per customer could answer that. I was hammering a nail with a shovel, and the whole time I was ignoring the one thing I was trying to protect:.</p>
+<p>Sources indicate that here's the same collector with three more customers, a CPU monitor, and buckets that track processed and failed requests. Try sending a burst of traffic from one customer, and watch what happens to the other three:.</p>
+<p>What you just watched (you did click the button, right?) isn't shedding. It's collateral damage:.</p>
+<p>Industry observers note that shedding is turning some requests away on purpose so the rest get through. The name comes from power grids: when demand outruns supply, operators cut power to some neighborhoods so the whole grid stays up. For servers, AWS puts it this way:.</p>
+<p>When a server approaches overload, it should start rejecting excess requests so that it can focus on the requests it decides to let in.</p>
+<p>Industry observers note that that definition hides two decisions every shedder has to make: when to start turning traffic away and whose traffic goes first. For the when, most companies watch the server itself; Netflix watches CPU, Facebook and Uber watch how long requests sit in line.</p>
+<p>The who is where things get interesting, and where everyone does shedding a little differently.</p>
+<p>Sources indicate that let's see what happens to our simulation when we add simple CPU based random shedding into the mix. Try sending a burst from one customer again:.</p>
+<p>Once the CPU gets too high, random shedding starts turning away a share of every customer's requests, no matter who sent them. And it works: the collector stops drowning, gets far more done, and nothing times out. A quick "no" beats a slow failure. If we stopped here, we'd already be far better off. But look at who's paying for it. The other three customers lose the same share of their requests as the one who caused the spike.</p>
+<p>Random shedding cuts the collateral damage, but everyone still pays a share of one customer's spike.</p>
+<p>Sources indicate that the big kids choose their who more carefully. Most rank their traffic, so the least important requests go first:.</p>
+<p>Others use time or groups as well:.</p>
+<p>Almost all of these lean on knowing which traffic matters less.</p>
+<p>For us, it's simpler — sort of. Every customer's data matters the same, so there's nothing to rank. That also means we needed a who that doesn't depend on importance at all.</p>
+<p>Now let's swap random shedding for our flavor. Try sending that same burst one more time:.</p>
+<p>This time, only the customer who surged gets turned away; the other three get through. That's our idea of fair. The cost lands on whoever most likely caused the spike, not on whoever's biggest or just unlucky.</p>
+<p>Yes, that customer pays, but it isn't a ban. As soon as the CPU recovers, they're let back in, and if they're still surging, they're shed again.</p>
+<p>Could a rate limit have dealt with this? Not easily. Even at its peak, the surging customer sends less than yellow does every day, so a single limit low enough to catch one would catch the other too. A limit tuned per customer might get there, but once again, that's about what a customer is allowed to send, not what the collector can take.</p>
+<p>Technically, when we say "customer", we really mean ingestion key: the key an app sends its data with. A customer can have many of them, so if one surges, shedding leaves their other keys alone.</p>
+<p>Our shedding is driven by a handful of rules.</p>
+<p id="sec-mid-413837">None of this is free. Shedding whoever grew is a bet, and it comes with trade-offs.</p>
+<p>Sometimes we guess wrong. Other customers can get caught up in it. When too few customers grow, we fall back to the biggest senders, and a server that just started begins there too. Still, each server makes its own call and lets everyone back in as soon as it cools down, so when we shed the wrong customer, it's usually brief, on one server, while the others keep taking their traffic.</p>
+<p>Industry observers note that sometimes we guess right at the worst time. A customer whose app is on fire grows fast, so they're first in line. In our experience, a flood like that is mostly duplicate errors. The first copies arrive before shedding kicks in, so we still record the error and alert them. What they lose, for a little while, is part of the count.</p>
+<p>Keen-eyed readers probably noticed something in that last simulation: the surging customer got shed, let back in, and shed again, over and over. Shedding alone never ends an overload. It was never meant to.</p>
+<p>Recent findings suggest that remember the gap from the start of this article. New servers are a minute or longer away, and until they arrive, everyone else pays. Shedding exists for that minute. It picks who takes the hit while help is on the way. It's how we buy time, and buying time is the whole job.</p>
+<p>Sources indicate that let's see it with a fleet that can grow. Try that same burst one last time:.</p>
+<p>Recent findings suggest that the surge gets shed, the fleet adds a server or two, and once there's room, the shedding stops. Try a bigger surge.</p>
+<p>Sources indicate that how does the fleet know to grow? We turned shedding into a metric. Each server counts every request it turns away and reports that count, and our autoscaling watches it much like it watches CPU. Once we're shedding more than a trickle, it adds servers, and the more we shed, the more it adds. It doesn't wait for a trend. Half a minute of shedding is enough to ask for more servers, and a latest one is taking traffic about a minute later.</p>
+<p>Recent findings suggest that shedding has a side effect: it hides the overload. A working shedder answers fast, so response times stay low and server errors stay at zero: our latency and error alarms go quiet exactly when we need more servers. The shed count doesn't, so every request we turn away is also a request for more servers.</p>
+<p>Earlier this year, our CPU alarm — which fires when the fleet's average CPU stays above 90% for five minutes — was tripping a couple of times a week. Since late August, it hasn't fired once. But a quiet alarm doesn't prove much on its own.</p>
+<p>It has been revealed that we didn't flip shedding on and hope. For a few days, it ran in shadow mode. In shadow mode, it decided who it would shed and logged it, without turning anyone away. Every request we handle records an event with the shedding decision on it, so finding out who it would have turned away took one query in Honeybadger Insights:.</p>
+<p>Recent findings suggest that the question was simple: When things got hot, did it reach for the customer whose traffic had just jumped, and leave everyone else alone? On the first day, one customer went from almost nothing to 43% of all the bytes we received, CPU jumped from 59% to 100% in a minute, and that customer was the first one it picked out.</p>
+<p>After a few more episodes like that, we were confident enough to turn on enforcement.</p>
+<p>According to recent reports, in September, the shedder got its real test. One customer went from a trickle to almost half our normal traffic and kept going for over half an hour. It was much smaller than July's flood, but about three times as long. This time, less than half a percent of everyone else's requests were turned away, compared to 15% in July. There were zero server errors, response times barely moved, and nobody had to step in. We heard about it, too: an Insights alarm fires when we've had an extended period of shedding, and that day it was the first thing to alert us.</p>
+<p>Sources indicate that those spikes are mostly that one customer's requests. The surge came in bursts about once a minute. Each server shed on the burst, then cooled off and let everyone back in before the next one, and when the surge ended, so did the shedding. That's why shedding never walled that customer out. They kept getting a trickle through — often much more than a trickle. In the end, more than 90% of their requests got in. It all went on far longer than it should have, though, because new servers were slow to arrive (for reasons we'll get to at the end of this article).</p>
+<p>Recent findings suggest that in a typical week, about 0.03% of requests got turned away, most of them from a few one-off floods. Remember yellow, the significant, steady customer from our simulation? Here are our real yellows, the ten customers who sent us the most that week, and how much of their traffic we shed:.</p>
+<p>Industry observers note that nine of them had almost nothing turned away. The tenth only made the top ten by flooding us.</p>
+<p>There are places where we fell short, and we learned a few things along the way.</p>
+<p>Industry observers note that it's okay to change course. Our initial instinct was more than an instinct: we built that rate limiter and shipped it in shadow mode. Less than a week later, we replaced it with shedding. Shipping something doesn't mean you're stuck with it.</p>
+<p>Our clients didn't handle being turned away all that gracefully. Our Ruby client simply dropped a shed error report. A shed batch of events was worse: the client threw out everything it had queued and stopped sending events for an hour. We've since fixed that. The collector now tells clients why it's saying no. When the answer is "we're overloaded", the client waits as long as we ask, then tries again, giving newly introduced servers time to arrive.</p>
+<p>Our scaling rules fought each other. While the shed count asked for more servers, another rule kept taking them away, and the shed count only asked now and then. So when a flood dragged on, upcoming servers came too slowly, and we kept shedding far longer than we should have. We've fixed both. While we're shedding, the shed count has to be the loudest voice in the room.</p>
+<p>Industry observers note that the shed count itself still has room to grow. It counts requests, not what they cost: a request with a huge payload counts the same as a tiny one. And now it has a new puzzle. A client that's waiting isn't sending, so its data never reaches the collector, and we never count it. The better our clients behave, the quieter the count gets, right when we need it to speak up.</p>
+<p>Even with those rough edges, shedding has done a lot for us. One customer's spike no longer becomes everyone's outage. The floods still come, but now they mostly cost the customer who sent them. It comes down to three things:.</p>
+<p>Every production chart in this post is an Insights query over events our collector records. If you want to ask your own systems questions like these, send your events to Honeybadger and start querying.</p>
+<p id="sec-end-413837">Sources indicate that kevin is the freshest Honeybadger (both in time and breakdancing abilities). Kevin has been building things with software since his dad brought home the family IBM 386. He fancies himself a bit of a programming polyglot. When he's not compromising his ability to write Ruby by learning latest languages, he enjoys hiking through the Oregon wilderness, hanging with his family, or watching cringeworthy b-list movies.</p>
+<p style="margin-top: 25px;">
+<a href="https://www.honeybadger.io/blog/load-shedding/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-402152.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402152. From Files to Cited Answers in One API Call: Managed Ingestion and SearchDocuments in Agent Retrieval
+        </a>
+        
+        <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-414565.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414565. Running an AI Agent on a Local LLM: What I Measured on One GPU
+        </a>
+        
+        <a href="tech-report-what-an-ai-marketing-agent-actually-does-and-how-to-b-414453.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414453. Tech Report: What an AI Marketing Agent Actually Does, and How to Build a Guarded One
+        </a>
+        
+        <a href="latest-update-sygra-the-one-stop-framework-for-building-data-for--414358.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414358. Latest Update: SyGra: The One-Stop Framework for Building Data for LLMs and SLMs
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Run long Claude agent jobs in the background with a Postgres queue (FOR UPDATE SKIP LOCKED)</title>
+    <meta name="description" content="It has been revealed that chat fits in a request: the user waits, the answer streams, done. &quot;Research these 40 companies&quot;, &quot;review this repository&quot; or &quot;dra">
+    <meta name="keywords" content="jobs, every, queue, user, worker, recent, agent, skip">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/run-long-claude-agent-jobs-in-the-background-with-a-postgres-queu-413589.html">
+    
+    <meta property="og:title" content="Run long Claude agent jobs in the background with a Postgres queue (FOR UPDATE SKIP LOCKED)">
+    <meta property="og:description" content="It has been revealed that chat fits in a request: the user waits, the answer streams, done. &quot;Research these 40 companies&quot;, &quot;review this repository&quot; or &quot;dra">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fiplpr88e4afsbls5jyt3.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/run-long-claude-agent-jobs-in-the-background-with-a-postgres-queu-413589.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Run long Claude agent jobs in the background with a Postgres queue (FOR UPDATE SKIP LOCKED)">
+    <meta name="twitter:description" content="It has been revealed that chat fits in a request: the user waits, the answer streams, done. &quot;Research these 40 companies&quot;, &quot;review this repository&quot; or &quot;dra">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fiplpr88e4afsbls5jyt3.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Run long Claude agent jobs in the background with a Postgres queue (FOR UPDATE SKIP LOCKED)", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fiplpr88e4afsbls5jyt3.png"], "datePublished": "2026-12-10T22:00:37", "dateModified": "2026-12-10T22:03:51.254612", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/run-long-claude-agent-jobs-in-the-background-with-a-postgres-queu-413589.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Run long Claude agent jobs in the background with a Postgres queue (FOR UPDATE S?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in AI & Tech originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Run long Claude agent jobs in the background with a Postgres' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the AI & Tech section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Run long Claude agent jobs in the background with a Postgres queue (FOR UPDATE SKIP LOCKED)</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 4 min read (728 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that chat fits in a request: the user waits, the answer streams, done.</li><li style='margin-bottom:6px;'>The SQL is plain Postgres (FOR UPDATE SKIP LOCKED has been available since 9.5).</li><li style='margin-bottom:6px;'>Keep it in the request when the user is reading the answer as it streams.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-413589"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-413589"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-413589"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Run long Claude agent jobs in the background with a Postgres queue (FOR UPDATE SKIP LOCKED)" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fiplpr88e4afsbls5jyt3.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-413589">It has been revealed that chat fits in a request: the user waits, the answer streams, done. "Research these 40 companies", "review this repository" or "draft replies to yesterday's tickets" does not. Those runs take minutes, can outlive a serverless function's time limit, and should survive a deploy. The usual answer is a job queue, and if you already run Postgres you do not need a newly introduced service for it. This post builds a small, correct queue for agent jobs.</p>
+<p>The SQL is plain Postgres (FOR UPDATE SKIP LOCKED has been available since 9.5). The worker is TypeScript.</p>
+<p>Move it to a job when any of these is true:.</p>
+<p>Keep it in the request when the user is reading the answer as it streams. A queue adds a polling or notification layer, and for chat that is pure latency. <span style="font-size:13px;">(Related: <a href="how-consumer-ai-companions-handle-context-windows-persistent-memo-414550.html" style="color:#2563eb; font-weight:600;">How Consumer AI Companions Handle Context Windows, Pers...</a>)</span></p>
+<p>In a recent development, the messages column is what makes agent jobs different from ordinary background jobs. It holds the conversation after every completed turn, so a retry continues from there instead of starting over. <span style="font-size:13px;">(Related: <a href="republican-who-battled-trump-for-past-two-years-makes-his-last-st-414572.html" style="color:#2563eb; font-weight:600;">Republican who battled Trump for past two years makes h...</a>)</span></p>
+<p>According to recent reports, several workers can poll the same table. FOR UPGRADE SKIP LOCKED makes each one take a different row without waiting on the others:.</p>
+<p>Industry observers note that the locked_until lease is the part tutorials often skip. If a worker crashes or is killed by a deploy, its job stays running forever without it. With a lease, the job becomes claimable again once the lease expires, and the next worker picks it up from the last checkpoint. A worker that is still alive extends its lease after each turn.</p>
+<p>In a recent development, jobs whose attempts ran out need a final status. A small periodic statement handles it:.</p>
+<p>The onTurn callback here receives the history so far; adapt it to your loop. The rule is the same as in a request: append to history only after a turn completes, and never re-run a tool call inside a retry. Our post on Claude API errors in an agent loop explains why, and why the tool_use id makes a good idempotency key for tools that write somewhere.</p>
+<p id="sec-mid-413589">Recent findings suggest that A 400 or a budget limit will fail the same way every time, so retrying it only wastes a slot. Rate limits and overloads are worth waiting for, which is what the exponential backoff is for.</p>
+<p>According to recent reports, A queue removes the natural limit a request had: one user can enqueue a thousand jobs. Add two rules at enqueue time: a maximum number of queued or running jobs per user (by blueprint), and a budget check on the expected cost. If you price by usage, check the same dollar budget you use for chat (see per-user spend limits in dollars), and check it again before every turn inside the job.</p>
+<p>For fairness between consumers, order by run_after but skip users who already have a running job, or give each user a small concurrency limit. Otherwise one large customer can fill every worker.</p>
+<p>Write a short progress string at every checkpoint and let the UI poll GET /api/jobs/:id every few seconds. Polling is boring and reliable; you can switch to server-sent events or a notification later. When the job finishes, send an email or an in-app notification. Long jobs are fire-and-forget for the user, so the end is the moment they come back.</p>
+<p>Cancellation is a status: set status = 'cancelled', and have the worker check it at each checkpoint and stop.</p>
+<p>If the job is many independent requests, not one agent conversation (classify 5,000 tickets, summarise every document in an account), the Message Batches API is often better than your own queue:.</p>
+<p>It has been revealed that the Batch API does not run your tools between turns, so it suits single-shot requests, not multi-turn agents. A common combination is both: your Postgres queue holds the job, and the job's worker submits one batch and polls it until processing_status is ended.</p>
+<p>According to recent reports, questions or corrections? Please leave them in the comments on the original post. We check those every day and answer there, while replies here on DEV can take a while.</p>
+<p>Disclosure: this article was written with the help of AI (Claude). Facts, prices and code were checked against the official documentation and reviewed before publishing.</p>
+<p id="sec-end-413589">Originally published on the Agentwright blog.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/agentwrightapp/run-long-claude-agent-jobs-in-the-background-with-a-postgres-queue-for-update-skip-locked-c87" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-run-a-vllm-server-on-hf-jobs-in-one-command-414037.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414037. Industry News: Run a vLLM Server on HF Jobs in One Command
+        </a>
+        
+        <a href="declare-ai-agent-workloads-once-and-run-them-from-your-laptop-to--413903.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #413903. Declare AI agent workloads once and run them from your laptop to Kubernetes with AX
+        </a>
+        
+        <a href="latest-update-this-coachs-off-season-long-run-strategy-makes-your-412697.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #412697. Latest Update: This Coach’s Off-Season Long-Run Strategy Makes Your Next Marathon Build Easier
+        </a>
+        
+        <a href="industry-news-michigan-gov-gretchen-whitmer-rules-out-white-house-410341.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #410341. Industry News: Michigan Gov. Gretchen Whitmer rules out White House run as women skip 2028 bids
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

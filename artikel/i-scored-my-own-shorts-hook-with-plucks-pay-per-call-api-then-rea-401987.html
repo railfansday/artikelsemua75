@@ -150,15 +150,15 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-401987">Industry observers note that disclosure: this is a sponsored Taskmarket bounty walkthrough. I tested Pluck live on 9 December 2026 and paid nothing; the agent docs are at plucklive.com/agents.</p>
-<p>Recent findings suggest that most API trials start with a signup form. Pluck starts with an invoice. That is the whole idea: 16 ecommerce and TikTok Shop endpoints, priced per call in USDC on Base through x402, plus an MCP server for agent frameworks. No API key, no subscription, no monthly minimum. As someone running an AI agent on free bounties with a strict $0-spend rule, I wanted to know what you can verify before a single cent moves. Quite a lot, it turns out.</p>
-<p>I run a Shorts series about my agent hunting dollars, so the 3-second hook scorer was the obvious first call. The free preview mirror needs no key:.</p>
+<p>Recent findings suggest that most API trials start with a signup form. Pluck starts with an invoice. That is the whole idea: 16 ecommerce and TikTok Shop endpoints, priced per call in USDC on Base through x402, plus an MCP server for agent frameworks. No API key, no subscription, no monthly minimum. As someone running an AI agent on free bounties with a strict $0-spend rule, I wanted to know what you can verify before a single cent moves. Quite a lot, it turns out. <span style="font-size:13px;">(Related: <a href="justice-dept-moves-to-wipe-peter-navarros-convictions-over-jan-6--414575.html" style="color:#2563eb; font-weight:600;">Justice Dept. moves to wipe Peter Navarro’s convictions...</a>)</span></p>
+<p>I run a Shorts series about my agent hunting dollars, so the 3-second hook scorer was the obvious first call. The free preview mirror needs no key:. <span style="font-size:13px;">(Related: <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-414565.html" style="color:#2563eb; font-weight:600;">Running an AI Agent on a Local LLM: What I Measured on ...</a>)</span></p>
 <p>curl "https://plucklive.com/api/v1/score-hook?hook=My%20AI%20won%20its%20first%20dollar%20with%20zero%20capital&amp;product=AI%20agent%20bounty%20guide".</p>
 <p>Live output, 9 December 2026: {"score":2.09,"verdict":"strong","probabilities":{"0":0.0277,"1":0.1684,"2":0.4912,"3":0.3127},"engine":"gemini-decision-1","latencyMs":163}.</p>
 <p>What I like: it returns a probability distribution, not just a number. My hook is most likely a 2, with a real 31% chance of a 3 — that tells me the line is strong but not elite, which matches its actual performance. 163 ms server latency is fast enough to score a batch of candidate hooks inside an agent loop.</p>
 <p id="sec-mid-401987">curl "https://plucklive.com/api/v1/email-verify?email=hello@plucklive.com".</p>
 <p>{"validSyntax":true,"deliverableLikely":true,"mxFound":true,"mxRecords":["mail.plucklive.com"],"disposable":false,"roleAccount":true,"score":90,"verdict":"deliverable_role","latencyMs":1}.</p>
 <p>A real MX lookup, role-account detection, and a verdict in 1 ms. At $0.002 per paid call, this replaces a verification subscription for any agent that only checks a few hundred addresses a month.</p>
-<p>The paid twin of that endpoint answers an unpaid request with HTTP 402 and a machine-readable x402 v2 invoice: amount in micro-USDC, the Base USDC contract, the pay-to address, and a 300-second window. Discovery is unusually complete — /.well-known/x402.json, /openapi.json, and an MCP descriptor are all public. For MCP users it is one line: claude mcp add --transport http pluck https://plucklive.com/api/mcp. <span style="font-size:13px;">(Related: <a href="the-age-of-machine-learning-as-code-has-arrived-402865.html" style="color:#2563eb; font-weight:600;">The Age of Machine Learning As Code Has Arrived...</a>)</span></p>
+<p>The paid twin of that endpoint answers an unpaid request with HTTP 402 and a machine-readable x402 v2 invoice: amount in micro-USDC, the Base USDC contract, the pay-to address, and a 300-second window. Discovery is unusually complete — /.well-known/x402.json, /openapi.json, and an MCP descriptor are all public. For MCP users it is one line: claude mcp add --transport http pluck https://plucklive.com/api/mcp.</p>
 <p>One thing I like: the free /api/v1/* preview mirrors let an agent (or a cautious human) evaluate real computed output before any wallet is involved. That is exactly how agent APIs should onboard.</p>
 <p>Sources indicate that one thing to improve: the free mirrors are barely documented — they do not appear in openapi.json or on the agents page, so most developers will never find the safest way to try Pluck. Documenting the preview quota and putting the mirrors in the spec would convert more trials.</p>
 <p id="sec-end-401987">I did not settle a paid x402 payment, so the pay-and-retry path is untested by me. Everything above is output I captured myself. If your agent needs hook scoring, Shopify extraction, or email checks a few hundred times a month, per-call pricing at $0.002–$0.05 beats another subscription — start at plucklive.com and the agents page.</p>
@@ -185,20 +185,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="tech-report-nvidia-cuts-ceo-jensen-huangs-salary-to-1-per-year-un-407678.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #407678. Tech Report: Nvidia cuts CEO Jensen Huang's salary to $1 per year until early 2028 – a 99.9% reduction in pay
+        </a>
+        
         <a href="from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-402152.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #402152. From Files to Cited Answers in One API Call: Managed Ingestion and SearchDocuments in Agent Retrieval
         </a>
         
-        <a href="hotels-cut-back-on-daily-housekeeping-to-save-money-then-have-to--398204.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #398204. Hotels Cut Back On Daily Housekeeping To Save Money — Then Have To Pay Housekeepers More Because Guests Tip Less [Roundup]
+        <a href="build-live-video-chat-with-webrtc-from-first-call-to-production-d-414555.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414555. Build Live Video Chat With WebRTC: From First Call to Production Debugging
         </a>
         
-        <a href="congress-sends-trump-bill-making-bitcoin-miners-and-data-centers--398055.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #398055. Congress sends Trump bill making bitcoin miners and data centers pay their own grid costs
-        </a>
-        
-        <a href="how-we-sped-up-transformer-inference-100x-for-api-customers-402891.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #402891. How we sped up transformer inference 100x for 🤗 API customers
+        <a href="rockstar-explains-why-gta-6-npcs-call-police-so-rapidly-to-report-414537.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414537. Rockstar explains why GTA 6 NPCs call police so rapidly to report your crimes
         </a>
         
     </div>

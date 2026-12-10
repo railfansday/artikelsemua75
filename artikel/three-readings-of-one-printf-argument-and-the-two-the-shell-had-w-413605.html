@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three readings of one printf argument, and the two the shell had wrong</title>
+    <meta name="description" content="In a recent development, printf looks like the most predictable command in a shell. It has a format, some arguments, and a C library behind it. Then you tr">
+    <meta name="keywords" content="shell, quote, each, printf, corpus, both, argument, byte">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/three-readings-of-one-printf-argument-and-the-two-the-shell-had-w-413605.html">
+    
+    <meta property="og:title" content="Three readings of one printf argument, and the two the shell had wrong">
+    <meta property="og:description" content="In a recent development, printf looks like the most predictable command in a shell. It has a format, some arguments, and a C library behind it. Then you tr">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdwvvmm3m9stt96ssgd0b.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/three-readings-of-one-printf-argument-and-the-two-the-shell-had-w-413605.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Three readings of one printf argument, and the two the shell had wrong">
+    <meta name="twitter:description" content="In a recent development, printf looks like the most predictable command in a shell. It has a format, some arguments, and a C library behind it. Then you tr">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdwvvmm3m9stt96ssgd0b.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Three readings of one printf argument, and the two the shell had wrong", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdwvvmm3m9stt96ssgd0b.png"], "datePublished": "2026-12-10T21:59:45", "dateModified": "2026-12-10T22:03:52.163396", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/three-readings-of-one-printf-argument-and-the-two-the-shell-had-w-413605.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Three readings of one printf argument, and the two the shell had wrong?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Three readings of one printf argument, and the two the shell' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Three readings of one printf argument, and the two the shell had wrong</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 4 min read (721 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, printf looks like the most predictable command in a shell.</li><li style='margin-bottom:6px;'>Sources indicate that bssh is an SSH-to-a-network tool: your machines appear under / in one shell, and a small Go shell (shellquirk/, derived from mvdan/sh) runs what you type.</li><li style='margin-bottom:6px;'>In a recent development, I measured these with two binaries: the one installed here, built from c8cc583 (the commit before the fix), and a build of the published tip 8503f3c in a throwaway copy of the tree.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-413605"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-413605"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-413605"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Three readings of one printf argument, and the two the shell had wrong" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdwvvmm3m9stt96ssgd0b.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-413605">In a recent development, printf looks like the most predictable command in a shell. It has a format, some arguments, and a C library behind it. Then you try to match sh byte for byte and find that much of what it does is not in the format at all. It is in the reading of each argument: how an escape is counted, how a quote is interpreted, where the options stop.</p>
+<p>Sources indicate that bssh is an SSH-to-a-network tool: your machines appear under / in one shell, and a small Go shell (shellquirk/, derived from mvdan/sh) runs what you type. It has to behave like sh, so its repository carries a corpus of scripts under tests/corpus/cases/ that run once under sh and once under the second shell, comparing stdout and exit status byte for byte. On 2026-12-10 three new cases, 53, 54 and 55, each pinned one argument-reading rule the Go shell had wrong. Here is what each caught, with the actual outputs. <span style="font-size:13px;">(Related: <a href="all-three-black-women-in-senate-will-be-in-democratic-leadership-414578.html" style="color:#2563eb; font-weight:600;">All three Black women in Senate will be in Democratic l...</a>)</span></p>
+<p>In a recent development, I measured these with two binaries: the one installed here, built from c8cc583 (the commit before the fix), and a build of the published tip 8503f3c in a throwaway copy of the tree. Each comparison is sh against bssh on a one-machine network. <span style="font-size:13px;">(Related: <a href="tech-report-find-orphan-pages-and-buried-content-build-an-interna-414566.html" style="color:#2563eb; font-weight:600;">Tech Report: Find Orphan Pages and Buried Content: Buil...</a>)</span></p>
+<p>%b decodes backslash escapes in an argument. The question is how many octal digits belong to the escape after a leading zero.</p>
+<p>sh prints A for both, because the escape \0dd is the leading 0 plus up to three octal digits. The Go shell read \010 as a backspace and then a literal 1:.</p>
+<p>It has been revealed that the same counting explains \08: the 8 is not an octal digit, so sh gives a NUL byte followed by 8. The fix gives %b its own escape mode, separate from ANSI-C quoting, because the two strings do not count their digits the same way. Useful detail for anyone reading shell source: %b and $'\0101' are not the same decoder, even though both look like "backslash escapes".</p>
+<p id="sec-mid-413605">Industry observers note that printf '%d\n' "'A" prints 65, the code of A: a leading quote marks a character constant. The old shell handled the single quote but read a double quote as an ordinary number:.</p>
+<p>"12" is the interesting one: the double quote marks a character constant, so the value is the code of 1, which is 49. The Go shell ignored the marker and tried to parse 12" as a number, got nothing, and printed 0 with status 0. A lone quote was already 0 on both sides. The fix is a few lines: both quote characters enter the character-constant path, an empty remainder is 0, and a non-empty one decodes its first rune. The corpus case writes each form, including "'A'", where the closing quote is just the second character and closes nothing.</p>
+<p>Before -- was handled, the first line printed --: the word after -- was treated as another option. The second line is the edge that makes the rule precise. After -- the very next word is the format, even when it is another --, and a format of -- prints two dashes and consumes no argument. Handling the option terminator in one place while forgetting that it consumes exactly one word is the usual way this goes wrong.</p>
+<p>Run against both binaries, with --bssh 'bssh ' from the corpus directory:.</p>
+<p>Industry observers note that the nine failures before were all printf cases (48, 50 to 55). The two that still fail, 100-trap-signal and 101-kill-self, fail identically on both binaries and are about signal handling, not printf.</p>
+<p>Sources indicate that each of these bugs is invisible in ordinary use and obvious in a diff of bytes. A person typing printf '%b\n' '\0101' would probably not notice a backspace and a 1 where A was expected, but a script that generates binary data, or a test that compares outputs, will. The corpus turns "looks right" into an exact comparison, and each case stays in the repository as a reproducing command: when the shell matches sh again, the case is already there to prove it.</p>
+<p id="sec-end-413605">That is the claim the corpus keeps honest: not that the shell is a rewrite of sh, but that its differences are counted, written down as scripts, and closed one by one.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/ilya_mozerov_867dbdd91feb/three-readings-of-one-printf-argument-and-the-two-the-shell-had-wrong-4jfk" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-ab-testing-explained-three-methods-one-082-point-re-413814.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #413814. Latest Update: A/B Testing Explained: Three Methods, One 0.82-Point Retention Drop
+        </a>
+        
+        <a href="sharkninja-reinvents-hairdryer-with-two-handles-instead-of-one-413000.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #413000. SharkNinja reinvents hairdryer with two handles instead of one
+        </a>
+        
+        <a href="aeroplan-stopovers-two-cities-for-the-price-of-one-412613.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #412613. Aeroplan Stopovers — Two Cities for the Price of One
+        </a>
+        
+        <a href="three-cats-one-rabies-outbreak-what-happens-next-411873.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #411873. Three Cats, One Rabies Outbreak: What Happens Next?
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

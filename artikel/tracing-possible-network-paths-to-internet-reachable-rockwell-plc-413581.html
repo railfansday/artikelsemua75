@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracing Possible Network Paths to Internet-Reachable Rockwell PLCs</title>
+    <meta name="description" content="According to recent reports, the Dragos account of the Struvite campaign is unusually direct about the access path. The threat actor did not have to comple">
+    <meta name="keywords" content="path, controller, public, network, internet, reachable, campaign, access">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/tracing-possible-network-paths-to-internet-reachable-rockwell-plc-413581.html">
+    
+    <meta property="og:title" content="Tracing Possible Network Paths to Internet-Reachable Rockwell PLCs">
+    <meta property="og:description" content="According to recent reports, the Dragos account of the Struvite campaign is unusually direct about the access path. The threat actor did not have to comple">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzw8fymoemgn11ez4odw0.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/tracing-possible-network-paths-to-internet-reachable-rockwell-plc-413581.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tracing Possible Network Paths to Internet-Reachable Rockwell PLCs">
+    <meta name="twitter:description" content="According to recent reports, the Dragos account of the Struvite campaign is unusually direct about the access path. The threat actor did not have to comple">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzw8fymoemgn11ez4odw0.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tracing Possible Network Paths to Internet-Reachable Rockwell PLCs", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzw8fymoemgn11ez4odw0.png"], "datePublished": "2026-12-10T22:01:25", "dateModified": "2026-12-10T22:03:51.042488", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/tracing-possible-network-paths-to-internet-reachable-rockwell-plc-413581.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Tracing Possible Network Paths to Internet-Reachable Rockwell PLCs?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Tracing Possible Network Paths to Internet-Reachable Rockwel' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tracing Possible Network Paths to Internet-Reachable Rockwell PLCs</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 4 min read (859 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, the Dragos account of the Struvite campaign is unusually direct about the access path.</li><li style='margin-bottom:6px;'>SecurityWeek reports that the campaign targeted more than 2,000 internet-exposed Rockwell PLCs in late July.</li><li style='margin-bottom:6px;'>Industry observers note that turntag did not need a vulnerability or credentials.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-413581"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-413581"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-413581"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tracing Possible Network Paths to Internet-Reachable Rockwell PLCs" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzw8fymoemgn11ez4odw0.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-413581">According to recent reports, the Dragos account of the Struvite campaign is unusually direct about the access path. The threat actor did not have to complete a conventional enterprise intrusion before reaching OT systems in the reported activity. It selected controllers reachable over the internet and sent commands to them. That makes external reachability a useful investigation question, even when the public search result cannot reveal the full path.</p>
+<p>SecurityWeek reports that the campaign targeted more than 2,000 internet-exposed Rockwell PLCs in late July. The first wave involved roughly 1,800 MicroLogix devices, and the second involved more than 300 CompactLogix devices. Dragos says the actor conducted reconnaissance and then went directly toward internet-reachable controllers. <span style="font-size:13px;">(Related: <a href="build-live-video-chat-with-webrtc-from-first-call-to-production-d-414555.html" style="color:#2563eb; font-weight:600;">Build Live Video Chat With WebRTC: From First Call to P...</a>)</span></p>
+<p>Industry observers note that turntag did not need a vulnerability or credentials. It used legitimate read and write commands through a library for Rockwell communications. The controller accepted those commands when it was reachable and did not apply a restriction that blocked them. That description places the practical security question at the boundary between the controller and the network that can reach it. <span style="font-size:13px;">(Related: <a href="industry-news-chinese-ceo-worked-with-megaspeed-to-smuggle-nvidia-414577.html" style="color:#2563eb; font-weight:600;">Industry News: Chinese CEO worked with Megaspeed to smu...</a>)</span></p>
+<p>An external observation does not show why a controller appears on the public internet. It may be directly addressed, published through a gateway, exposed by a forwarding rule, or reachable through a remote-access service that was meant for another purpose. A public title or application match also may represent a web page rather than the controller itself.</p>
+<p>Those are possible paths to investigate, not claims about the Struvite victims. The incident report identifies exposed controllers and command access. It does not provide a universal explanation for every network in the campaign.</p>
+<p>It has been revealed that the distinction changes the response. Blocking one port at the perimeter may close one path while leaving a vendor support tunnel, an engineering workstation, or a shared remote-access concentrator in place. A complete review asks which systems can initiate a route to the PLC, which devices translate or proxy that route, and which accounts or hosts can write values rather than simply view status.</p>
+<p>Sources indicate that NIST SP 800-82 Revision 3 treats network architecture, segmentation, access control, and monitoring as parts of OT security rather than separate checklist items. That framing fits this event because the reported action depended on reachability and write capability. The security property was not only whether the controller had a known vulnerability.</p>
+<p>The selected ZoomEye union query returned 119 public observations at 2026-12-10T13:13:25+00:00:.</p>
+<p id="sec-mid-413581">The component results were 87 application observations, 21 MicroLogix title observations, and 15 CompactLogix title observations. The values describe public visibility, not ownership or the internal network path. A 119 count can help an asset owner decide where to look. It cannot replace a packet-path review, firewall rule export, or architecture diagram.</p>
+<p>Sources indicate that one useful follow-up is to compare the external record with the organization's inventory. If an internal team owns a matching controller, the team can ask whether the public observation resolves to that asset, a related web service, or an unrelated page. If no team claims the record, the gap itself is worth resolving.</p>
+<p>Recent findings suggest that the next follow-up is to trace the path inward. Record the public address or service, the device that accepts the connection, the translation rule, and the controller endpoint. Include remote-support services and third-party maintenance connections because they can create a route that a simple internet scan does not explain.</p>
+<p>Dragos recommends removing PLCs from the internet and restricting the hosts that can write to them. That advice addresses both exposure and authorization. A reachable read-only status page is still a risk, but a path that permits configuration writes raises the consequence if an attacker reaches it.</p>
+<p>Teams can prioritize routes that terminate at a controller, carry engineering protocols, or bypass a security zone. They should verify the intended business need for each path and identify the devices allowed to initiate it. Where a controller cannot support modern authentication or CIP Security, compensating controls at the network boundary become more vital.</p>
+<p>This is not a claim that segmentation would have stopped every action in the campaign. It is a way to reduce the reachable paths and make write access explicit. The report notes that the most affected CompactLogix family could not use CIP Security, which makes the surrounding network controls more consequential.</p>
+<p>Sources indicate that A defensible finding indicates that ZoomEye observed a public signal associated with named Rockwell families, while the incident report establishes a campaign that used internet reachability. It does not say that every public signal is the same kind of path or that every matching organization was targeted.</p>
+<p>Recent findings suggest that that proportion matters in an incident brief. Analysts should show the query, time, field scope, and component counts, and then separate the observed footprint from the path analysis. The recorded ZoomEye query is evidence of public association. Firewall data, asset ownership, and controller configuration determine whether a writable path exists.</p>
+<p id="sec-end-413581">The campaign reveals why those questions belong together. A controller can be operationally critical, correctly patched, and still exposed through a path that accepts a legitimate command. The network path is part of the attack surface.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/johnettwawers/tracing-possible-network-paths-to-internet-reachable-rockwell-plcs-2fpn" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-nine-year-old-linux-kernel-bug-could-let-attackers-sn-413991.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #413991. Tech Report: Nine-year-old Linux kernel bug could let attackers snoop, hijack network traffic
+        </a>
+        
+        <a href="aws-builds-newly-introduced-paths-from-idea-to-app-for-developers-413917.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #413917. AWS builds newly introduced paths from idea to app for developers
+        </a>
+        
+        <a href="panmnesia-taps-one-stop-systems-to-offer-relief-from-rampocalypse-413855.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #413855. Panmnesia taps One Stop Systems to offer relief from RAMpocalypse with network-attached memory
+        </a>
+        
+        <a href="latest-update-whos-responsible-for-the-ai-agents-running-in-your--413702.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #413702. Latest Update: Who's Responsible for the AI Agents Running in Your Network?
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

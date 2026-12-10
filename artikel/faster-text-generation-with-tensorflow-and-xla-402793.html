@@ -156,18 +156,18 @@ faster than before, and even faster than PyTorch
 <p>As the quality of large language models increased, so did our expectations of what those models could do. Especially
 since the release of OpenAI's GPT-2, models with text
 generation capabilities have been in the spotlight. And for legitimate reasons -- these models can be used to
-summarize, translate, and they even have demonstrated zero-shot learning capabilities on some language tasks. This blog post will show how to take the most of this technology with TensorFlow. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-402899.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
+summarize, translate, and they even have demonstrated zero-shot learning capabilities on some language tasks. This blog post will show how to take the most of this technology with TensorFlow.</p>
 <p>The 🤗 transformers library started with NLP models, so it is natural that text generation is of utmost
 importance to us. It is part of Hugging Face democratization efforts to ensure it is accessible, easily controllable, and efficient. There is a previous blog post about the different types of text
 generation. Nevertheless, below there's a quick recap of the core functionality -- feel free to
 skip it if you're
-familiar with our generate function and want to jump straight into TensorFlow's specificities. <span style="font-size:13px;">(Related: <a href="how-to-generate-text-using-different-decoding-methods-for-languag-402898.html" style="color:#2563eb; font-weight:600;">How to generate text: using different decoding methods ...</a>)</span></p>
+familiar with our generate function and want to jump straight into TensorFlow's specificities.</p>
 <p>Recent findings suggest that let's start with the basics. Text generation can be deterministic or stochastic, depending on the
 do_sample flag. By default it's set to False, causing the output to be deterministic, which is also known as
 Greedy Decoding. When it's set to True, also known as Sampling, the output will be stochastic, but you can still
 obtain reproducible results through the seed argument (with the same format as in stateless TensorFlow random
 number generation). As a rule of thumb, you want deterministic generation if you wish
-to obtain factual information from the model and stochastic generation if you're aiming at more creative outputs.</p>
+to obtain factual information from the model and stochastic generation if you're aiming at more creative outputs. <span style="font-size:13px;">(Related: <a href="industry-news-what-to-check-before-adding-a-tripo-model-to-a-webs-414541.html" style="color:#2563eb; font-weight:600;">Industry News: What to Check Before Adding a Tripo Mode...</a>)</span></p>
 <p>According to recent reports, depending on the target application, longer outputs might be desirable. You can control the length of the generation
 output with max_new_tokens, keeping in mind that longer generations will require more resources.</p>
 <p>Sampling has a few knobs you can play with to control randomness. The most notable is temperature, which sets the overall entropy
@@ -175,7 +175,7 @@ of your output -- values below 1.0 will prioritize sampling tokens with a higher
 do the opposite. Setting it to 0.0 reduces the behavior to Greedy Decoding, whereas very large values approximate
 uniform sampling.</p>
 <p>It has been revealed that contrarily to Sampling, Greedy Decoding will always pick the most likely token at each iteration of generation. However, it often results in sub-optimal outputs. You can increase the quality of the results through the num_beams
-argument. When it is larger than 1, it triggers Beam Search, which continuously explores high-probability sequences. This exploration comes at the cost of additional resources and computational time.</p>
+argument. When it is larger than 1, it triggers Beam Search, which continuously explores high-probability sequences. This exploration comes at the cost of additional resources and computational time. <span style="font-size:13px;">(Related: <a href="industry-news-trump-berates-fed-governors-ahead-of-likely-interes-414570.html" style="color:#2563eb; font-weight:600;">Industry News: Trump berates Fed governors ahead of lik...</a>)</span></p>
 <p>Sources indicate that finally, when running Sampling or Beam Search, you can use num_return_sequences to return several sequences. For
 Sampling it is equivalent to running generate multiple times from the same input prompt, while for Beam Search it
 returns the highest scoring generated beams in descending order.</p>

@@ -152,14 +152,14 @@ Vaswani et al.</li></ul>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-402854">Sources indicate that we've added Perceiver IO to Transformers, the first Transformer-based neural network that works on all kinds of modalities (text, images, audio, video, point clouds,...) and combinations thereof. Take a look at the following Spaces to view some examples:.</p>
 <p>We also provide several notebooks.</p>
-<p>Below, you can find a technical explanation  of the model. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-402899.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
+<p>Below, you can find a technical explanation  of the model. <span style="font-size:13px;">(Related: <a href="industry-news-what-to-check-before-adding-a-tripo-model-to-a-webs-414541.html" style="color:#2563eb; font-weight:600;">Industry News: What to Check Before Adding a Tripo Mode...</a>)</span></p>
 <p>The Transformer, originally introduced by 
 Vaswani et al. in 2017, caused a revolution in the AI community, initially improving
 state-of-the-art (SOTA) results in machine translation. In 2018, BERT
 was released, a Transformer encoder-only model that crushed the benchmarks of natural language
-processing (NLP), most famously the GLUE benchmark. <span style="font-size:13px;">(Related: <a href="how-to-generate-text-using-different-decoding-methods-for-languag-402898.html" style="color:#2563eb; font-weight:600;">How to generate text: using different decoding methods ...</a>)</span></p>
+processing (NLP), most famously the GLUE benchmark.</p>
 <p>According to recent reports, not long after that, AI researchers started to apply the idea of BERT to other domains. To name a few examples:.</p>
-<p>In all of these domains, state-of-the-art results were improved dramatically, thanks to the combination of this powerful architecture with large-scale pre-training.</p>
+<p>In all of these domains, state-of-the-art results were improved dramatically, thanks to the combination of this powerful architecture with large-scale pre-training. <span style="font-size:13px;">(Related: <a href="what-is-bio-tagging-and-how-to-use-it-for-document-ai-training-da-414540.html" style="color:#2563eb; font-weight:600;">What Is BIO Tagging and How to Use It for Document AI T...</a>)</span></p>
 <p>However, there's an key limitation to the architecture of the Transformer: due to its self-attention mechanism, it scales very poorly in both compute and memory. In every layer, all inputs are used to produce queries and keys, for which a pairwise dot product is computed. Hence, it is not possible to apply self-attention on high-dimensional data without some form of preprocessing. Wav2Vec2, for example, solves this by employing a feature encoder to turn a raw waveform into a sequence of time-based features. The Vision Transformer (ViT) divides an image into a sequence of non-overlapping patches, which serve as "tokens". The Video Vision Transformer (ViViT) extracts non-overlapping, spatio-temporal
 “tubes” from a video, which serve as "tokens". To make the Transformer work on a particular modality, one typically discretizes it to a sequence of tokens to make it work.</p>
 <p>The Perceiver aims to solve this limitation by employing the self-attention mechanism on a set of latent variables, rather than on the inputs. The inputs (which could be text, image, audio, video) are only used for doing cross-attention with the latents. This has the advantage that the bulk of compute happens in a latent space, where compute is cheap (one typically uses 256 or 512 latents). The resulting architecture has no quadratic dependence on the input size: the Transformer encoder only depends linearly on the input size, while latent attention is independent of it. In a follow-up paper, called Perceiver IO, the authors extend this idea to let the Perceiver also handle arbitrary outputs. The idea is similar: one only uses the outputs for doing cross-attention with the latents. Note that I'll use the terms "Perceiver" and "Perceiver IO" interchangeably to refer to the Perceiver IO model throughout this blog post.</p>
@@ -244,8 +244,8 @@ processing (NLP), most famously the GLUE benchmark. <span style="font-size:13px;
             📰 #402197. Timm ❤️ Transformers: Use any timm model with transformers
         </a>
         
-        <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-402899.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #402899. How to train a new language model from scratch using Transformers and Tokenizers
+        <a href="latest-update-your-ai-pipeline-works-but-can-you-trust-it-414543.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414543. Latest Update: Your AI Pipeline Works. But Can You Trust It?
         </a>
         
     </div>

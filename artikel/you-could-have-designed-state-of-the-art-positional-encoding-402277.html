@@ -153,19 +153,19 @@ system that worked John Gall.</li><li style='margin-bottom:6px;'>This post walks
 <p id="sec-start-402277">Gall's Law A complex system that works is invariably found to have evolved from a simple
 system that worked John Gall.</p>
 <p>This post walks you through the step-by-step discovery of state-of-the-art positional encoding in transformer models. We will achieve
-this by iteratively improving our approach to encoding position, arriving at Rotary Postional Encoding (RoPE) used in the latest LLama 3.2 release and most modern transformers. This post intends to limit the mathematical knowledge required to follow along, but some basic linear algebra, trigonometry and understanding of self attention is expected. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-402899.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
+this by iteratively improving our approach to encoding position, arriving at Rotary Postional Encoding (RoPE) used in the latest LLama 3.2 release and most modern transformers. This post intends to limit the mathematical knowledge required to follow along, but some basic linear algebra, trigonometry and understanding of self attention is expected.</p>
 <p>You shall know a word by the manufacturer it keeps John Rupert Firth.</p>
 <p>As with all problems, it is best to first start with understanding exactly what we are trying to achieve. The self attention mechanism in transformers is utilized to understand relationships
 between tokens in a sequence. Self attention is a set operation, which
 means it is permutation equivariant. If we do not
 enrich self attention with positional information, many important relationships are
-incapable of being determined. <span style="font-size:13px;">(Related: <a href="how-to-generate-text-using-different-decoding-methods-for-languag-402898.html" style="color:#2563eb; font-weight:600;">How to generate text: using different decoding methods ...</a>)</span></p>
+incapable of being determined. <span style="font-size:13px;">(Related: <a href="markdown-to-pdf-in-2026-no-install-methods-and-the-rendering-prob-414557.html" style="color:#2563eb; font-weight:600;">Markdown to PDF in 2026: No-Install Methods and the Ren...</a>)</span></p>
 <p>This is best demonstrated by example.</p>
 <p>Consider this sentence with the same word in different positions:.</p>
 <p>The dog chased another dog
 \text{The dog chased another dog}
 The dog chased another dog.</p>
-<p>In a recent development, intuitively, "dog" refers to two different entities. Let's see what happens if we first tokenize them, map to the real token embeddings of Llama 3.2 1B and pass them through torch.nn.MultiheadAttention.</p>
+<p>In a recent development, intuitively, "dog" refers to two different entities. Let's see what happens if we first tokenize them, map to the real token embeddings of Llama 3.2 1B and pass them through torch.nn.MultiheadAttention. <span style="font-size:13px;">(Related: <a href="build-live-video-chat-with-webrtc-from-first-call-to-production-d-414555.html" style="color:#2563eb; font-weight:600;">Build Live Video Chat With WebRTC: From First Call to P...</a>)</span></p>
 <p>According to recent reports, as we can see, without any positional information, the output of a (multi
 headed) self attention operation is identical for the same token in
 different positions, despite the tokens clearly representing distinct entities. Let's begin designing a method of enhancing self attention with positional information, such that it can determine relationships between words encoded by
@@ -413,20 +413,20 @@ by Amirhossein Kazemnejad.</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="building-deep-research-how-we-achieved-state-of-the-art-414280.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414280. Building Deep Research: How we Achieved State of the Art
+        </a>
+        
+        <a href="latest-update-a-trump-official-says-the-state-department-is-ensur-413015.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #413015. Latest Update: A Trump Official Says the State Department Is Ensuring ‘Artistic Excellence,’ Not DEI, Reigns at the National Gallery of Art
+        </a>
+        
+        <a href="newly-introduced-far-right-state-government-could-shake-up-german-410239.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #410239. Newly introduced far-right state government could shake up German research
+        </a>
+        
         <a href="tech-report-bert-101-state-of-the-art-nlp-model-explained-402843.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #402843. Tech Report: BERT 101 - State Of The Art NLP Model Explained
-        </a>
-        
-        <a href="starcoder-a-state-of-the-art-llm-for-code-402688.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #402688. StarCoder: A State-of-the-Art LLM for Code
-        </a>
-        
-        <a href="breaking-hugging-face-and-amd-partner-on-accelerating-state-of-th-402663.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #402663. Breaking: Hugging Face and AMD partner on accelerating state-of-the-art models for CPU and GPU platforms
-        </a>
-        
-        <a href="introducing-idefics-an-open-reproduction-of-state-of-the-art-visu-402628.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #402628. Introducing IDEFICS: An Open Reproduction of State-of-the-art Visual Langage Model
         </a>
         
     </div>
