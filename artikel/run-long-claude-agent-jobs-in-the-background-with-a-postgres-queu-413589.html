@@ -152,9 +152,9 @@
 <p id="sec-start-413589">It has been revealed that chat fits in a request: the user waits, the answer streams, done. "Research these 40 companies", "review this repository" or "draft replies to yesterday's tickets" does not. Those runs take minutes, can outlive a serverless function's time limit, and should survive a deploy. The usual answer is a job queue, and if you already run Postgres you do not need a newly introduced service for it. This post builds a small, correct queue for agent jobs.</p>
 <p>The SQL is plain Postgres (FOR UPDATE SKIP LOCKED has been available since 9.5). The worker is TypeScript.</p>
 <p>Move it to a job when any of these is true:.</p>
-<p>Keep it in the request when the user is reading the answer as it streams. A queue adds a polling or notification layer, and for chat that is pure latency. <span style="font-size:13px;">(Related: <a href="how-consumer-ai-companions-handle-context-windows-persistent-memo-414550.html" style="color:#2563eb; font-weight:600;">How Consumer AI Companions Handle Context Windows, Pers...</a>)</span></p>
-<p>In a recent development, the messages column is what makes agent jobs different from ordinary background jobs. It holds the conversation after every completed turn, so a retry continues from there instead of starting over. <span style="font-size:13px;">(Related: <a href="republican-who-battled-trump-for-past-two-years-makes-his-last-st-414572.html" style="color:#2563eb; font-weight:600;">Republican who battled Trump for past two years makes h...</a>)</span></p>
-<p>According to recent reports, several workers can poll the same table. FOR UPGRADE SKIP LOCKED makes each one take a different row without waiting on the others:.</p>
+<p>Keep it in the request when the user is reading the answer as it streams. A queue adds a polling or notification layer, and for chat that is pure latency.</p>
+<p>In a recent development, the messages column is what makes agent jobs different from ordinary background jobs. It holds the conversation after every completed turn, so a retry continues from there instead of starting over. <span style="font-size:13px;">(Related: <a href="tech-report-fbi-director-kash-patel-makes-rare-unannounced-trip-t-426235.html" style="color:#2563eb; font-weight:600;">Tech Report: FBI Director Kash Patel makes rare, unanno...</a>)</span></p>
+<p>According to recent reports, several workers can poll the same table. FOR UPGRADE SKIP LOCKED makes each one take a different row without waiting on the others:. <span style="font-size:13px;">(Related: <a href="house-ethics-cases-could-end-without-answers-as-lawmakers-leave-o-426229.html" style="color:#2563eb; font-weight:600;">House ethics cases could end without answers as lawmake...</a>)</span></p>
 <p>Industry observers note that the locked_until lease is the part tutorials often skip. If a worker crashes or is killed by a deploy, its job stays running forever without it. With a lease, the job becomes claimable again once the lease expires, and the next worker picks it up from the last checkpoint. A worker that is still alive extends its lease after each turn.</p>
 <p>In a recent development, jobs whose attempts ran out need a final status. A small periodic statement handles it:.</p>
 <p>The onTurn callback here receives the history so far; adapt it to your loop. The rule is the same as in a request: append to history only after a turn completes, and never re-run a tool call inside a retry. Our post on Claude API errors in an agent loop explains why, and why the tool_use id makes a good idempotency key for tools that write somewhere.</p>
@@ -191,20 +191,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="this-coachs-off-season-long-run-strategy-makes-your-next-marathon-424374.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #424374. This Coach’s Off-Season Long-Run Strategy Makes Your Next Marathon Build Easier
+        </a>
+        
+        <a href="anthropics-claude-ai-predicts-a-monster-xrp-bull-run-could-it-rea-420880.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #420880. Anthropic’s Claude AI Predicts a Monster XRP Bull Run: Could It Really Happen?
+        </a>
+        
+        <a href="anthropics-claude-duet-ai-agent-for-work-leaves-research-preview--420839.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #420839. Anthropic’s Claude Duet AI agent for work leaves research preview and drops its waitlist
+        </a>
+        
         <a href="industry-news-run-a-vllm-server-on-hf-jobs-in-one-command-414037.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #414037. Industry News: Run a vLLM Server on HF Jobs in One Command
-        </a>
-        
-        <a href="declare-ai-agent-workloads-once-and-run-them-from-your-laptop-to--413903.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #413903. Declare AI agent workloads once and run them from your laptop to Kubernetes with AX
-        </a>
-        
-        <a href="latest-update-this-coachs-off-season-long-run-strategy-makes-your-412697.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #412697. Latest Update: This Coach’s Off-Season Long-Run Strategy Makes Your Next Marathon Build Easier
-        </a>
-        
-        <a href="industry-news-michigan-gov-gretchen-whitmer-rules-out-white-house-410341.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #410341. Industry News: Michigan Gov. Gretchen Whitmer rules out White House run as women skip 2028 bids
         </a>
         
     </div>

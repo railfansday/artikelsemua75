@@ -150,9 +150,9 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-413720">Today we're open sourcing Rumble-2-Flash under the Apache 2.0 license. It's a 0.5B-parameter speech recognition model for 40+ languages that competes with models 3-60x its size.</p>
-<p>audio accepts a local path, a URL, a NumPy array, or a list of these. <span style="font-size:13px;">(Related: <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-414565.html" style="color:#2563eb; font-weight:600;">Running an AI Agent on a Local LLM: What I Measured on ...</a>)</span></p>
-<p>Rumble-2-Flash uses the Qwen3-ASR architecture for day-0 support. If your stack runs Transformers or vLLM, it runs Rumble-2-Flash, with no forked runtime or trust_remote_code.</p>
-<p>Recent findings suggest that to find out how small a model could get before accuracy dropped off, we distilled Rumble-2, our larger production model, into it with on-policy distillation. The student doesn't train on transcripts the teacher wrote. It transcribes the audio itself, and the teacher grades that transcript token by token: at every position, it gives its own probability for what should come next, and the student learns to match it. Because the student learns from its own outputs, it gets corrected on exactly the mistakes it makes, with feedback on every token instead of one score per clip. <span style="font-size:13px;">(Related: <a href="netanyahu-backed-proposal-cut-from-pentagon-policy-bill-414576.html" style="color:#2563eb; font-weight:600;">Netanyahu-backed proposal cut from Pentagon policy bill...</a>)</span></p>
+<p>audio accepts a local path, a URL, a NumPy array, or a list of these.</p>
+<p>Rumble-2-Flash uses the Qwen3-ASR architecture for day-0 support. If your stack runs Transformers or vLLM, it runs Rumble-2-Flash, with no forked runtime or trust_remote_code. <span style="font-size:13px;">(Related: <a href="how-to-train-a-latest-language-model-from-scratch-using-transform-426222.html" style="color:#2563eb; font-weight:600;">How to train a latest language model from scratch using...</a>)</span></p>
+<p>Recent findings suggest that to find out how small a model could get before accuracy dropped off, we distilled Rumble-2, our larger production model, into it with on-policy distillation. The student doesn't train on transcripts the teacher wrote. It transcribes the audio itself, and the teacher grades that transcript token by token: at every position, it gives its own probability for what should come next, and the student learns to match it. Because the student learns from its own outputs, it gets corrected on exactly the mistakes it makes, with feedback on every token instead of one score per clip. <span style="font-size:13px;">(Related: <a href="tech-report-fbi-director-kash-patel-makes-rare-unannounced-trip-t-426235.html" style="color:#2563eb; font-weight:600;">Tech Report: FBI Director Kash Patel makes rare, unanno...</a>)</span></p>
 <p>On-policy distillation normally requires teacher and student to share a tokenizer, and ours don't: choosing Qwen3-ASR meant taking its vocabulary too. GOLD removes that restriction. It merges tokens where the two tokenizers split the text differently, so both models are compared over the same text. Tokens that exist in both vocabularies are compared directly, and the rest by their sorted probabilities.</p>
 <p id="sec-mid-413720">In a recent development, on the Open ASR Leaderboard multilingual track, Rumble-2-Flash averages a 6.96% error rate across Chinese, German, French, Italian, Spanish, Portuguese, Hindi, Dutch and English. That's better than Meta's omniASR-LLM 7B, a model 15x larger, and ahead of Whisper large-v3. On the English track it averages 6.6% WER.</p>
 <p>Rumble-2-Flash is also fast. Its throughput depends on how full the batches are: on the larger datasets in HF's Open ASR Leaderboard, where batches stay full, it reaches over 7,000 RTFx. That's an hour of audio in about half a second.</p>
@@ -182,20 +182,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="welcome-gpt-oss-the-new-open-source-model-family-from-openai-414406.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #414406. Welcome GPT OSS, the new open-source model family from OpenAI!
+        <a href="introducing-the-worlds-largest-open-multilingual-language-model-b-426123.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #426123. Introducing The World's Largest Open Multilingual Language Model: BLOOM
         </a>
         
-        <a href="industry-news-amazon-releases-ergo-a-11t-parameter-open-weight-ag-413871.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #413871. Industry News: Amazon Releases Ergo, a 1.1T-Parameter Open-Weight Agentic Model
+        <a href="introducing-idefics-an-open-reproduction-of-state-of-the-art-visu-425950.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425950. Introducing IDEFICS: An Open Reproduction of State-of-the-art Visual Langage Model
         </a>
         
-        <a href="open-tts-leaderboard-scalable-evaluation-for-multilingual-text-to-413864.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #413864. Open TTS Leaderboard: Scalable Evaluation for Multilingual Text-to-Speech and Voice Cloning
+        <a href="tech-report-making-thousands-of-open-llms-bloom-in-the-vertex-ai--425820.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425820. Tech Report: Making thousands of open LLMs bloom in the Vertex AI Model Garden
         </a>
         
-        <a href="welcome-muse-spark-open-open-weight-frontier-multimodal-mixture-o-413836.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #413836. Welcome Muse Spark Open: open-weight frontier multimodal mixture-of-experts model from Meta
+        <a href="paligemma-googles-cutting-edge-open-vision-language-model-425786.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425786. PaliGemma – Google's Cutting-Edge Open Vision Language Model
         </a>
         
     </div>

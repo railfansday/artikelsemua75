@@ -167,9 +167,9 @@ How Uber Tests Whether Agent Skills Improve Results.</p>
 									
 									2
 									min read.</p>
-<p>Uber Engineering have recently described how they test whether an agent skill actually improves a task. They run the same prompts with and without the skill in an isolated environment, then have a judge compare the two outputs and pick the one they think is better, without knowing which one used the skill. They also run tests with various parts of the instruction removed to see whether the skill still helps, since the models themselves will, of course, change. <span style="font-size:13px;">(Related: <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-414565.html" style="color:#2563eb; font-weight:600;">Running an AI Agent on a Local LLM: What I Measured on ...</a>)</span></p>
-<p>A skill packages up the instructions and (optionally) scripts and reference files for a task. In Uber's test of a skill for querying their data warehouse, the answers generated via the skill won 87% of the comparisons. Runs without the skill made 13% more tool calls, had six times as many tool errors, and took 31% longer. <span style="font-size:13px;">(Related: <a href="logging-ai-prompts-and-responses-in-java-without-leaking-sensitiv-414562.html" style="color:#2563eb; font-weight:600;">Logging AI Prompts and Responses in Java Without Leakin...</a>)</span></p>
-<p>Industry observers note that uber compares answers with and without a skill. The shaded bands show how much identical runs can differ. (source).</p>
+<p>Uber Engineering have recently described how they test whether an agent skill actually improves a task. They run the same prompts with and without the skill in an isolated environment, then have a judge compare the two outputs and pick the one they think is better, without knowing which one used the skill. They also run tests with various parts of the instruction removed to see whether the skill still helps, since the models themselves will, of course, change. <span style="font-size:13px;">(Related: <a href="house-ethics-cases-could-end-without-answers-as-lawmakers-leave-o-426229.html" style="color:#2563eb; font-weight:600;">House ethics cases could end without answers as lawmake...</a>)</span></p>
+<p>A skill packages up the instructions and (optionally) scripts and reference files for a task. In Uber's test of a skill for querying their data warehouse, the answers generated via the skill won 87% of the comparisons. Runs without the skill made 13% more tool calls, had six times as many tool errors, and took 31% longer.</p>
+<p>Industry observers note that uber compares answers with and without a skill. The shaded bands show how much identical runs can differ. (source). <span style="font-size:13px;">(Related: <a href="industry-news-porting-fairseq-wmt19-translation-system-to-transfo-426216.html" style="color:#2563eb; font-weight:600;">Industry News: Porting fairseq wmt19 translation system...</a>)</span></p>
 <p>According to recent reports, comparing answers tells Uber whether the skill helped on the prompts that were actually tested, but doesn't tell you whether the agent actually followed the procedure. Uber separately looks at which skills and tools the agent invoked and in what order. They also run the evaluations off the author's laptop so any challenges with local paths, cached documents, and OS tools are easier to detect.</p>
 <p id="sec-mid-413807">Publishing a skill at Uber doesn't mean you're installing it for everyone. The organization has a shared catalogue of over 5,000 skills, and around 100 of those are in the company-wide always-on tier. A team can publish a domain skill to the shared git repo after one peer approval and a CI check. There is no need to go through a central reviewer. The platform team reviews every change to the core skills and evaluates them for quality and usefulness before promoting a skill. Uber's skill tiering lets teams share their own workflows without going through the platform team for every single one, while still allowing a more rigorous review of the core skills.</p>
 <p>Sources indicate that uber uses an internal CLI called "aifx" to apply the same install options across their various tools (Claude Code, Codex, OpenCode, etc.). The CLI reads the settings in this order: organization defaults, team/programme settings, repository settings, working directory settings, user settings and local overrides. Each layer can add plugins (bundles of skills), but it can't remove the plugins added by any of the earlier layers. So, for instance, a repository could add a bundle for working with its own deployment tools without removing the company defaults. The CLI then writes out the combined configuration in the format required by whichever agent the contributor will launch.</p>
@@ -200,20 +200,20 @@ How Uber Tests Whether Agent Skills Improve Results.</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="nancy-guthrie-patch-retired-fbi-agent-shares-bad-news-about-wheth-424235.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #424235. Nancy Guthrie Patch: Retired FBI Agent Shares Bad News About Whether She's Still Alive
+        </a>
+        
+        <a href="3-ways-to-use-ai-tools-to-improve-literacy-skills-422439.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #422439. 3 ways to use AI tools to improve literacy skills
+        </a>
+        
         <a href="the-techbeat-cuttlefishmd-skills-library-puts-2806-license-checke-413676.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #413676. The TechBeat: Cuttlefish.MD Skills Library Puts 2,806 License-Checked Agent Skills to Work (12/10/2026)
         </a>
         
-        <a href="3-ways-to-use-ai-tools-to-improve-literacy-skills-410779.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #410779. 3 ways to use AI tools to improve literacy skills
-        </a>
-        
-        <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-414565.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #414565. Running an AI Agent on a Local LLM: What I Measured on One GPU
-        </a>
-        
-        <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-414476.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #414476. Tiny Agents in Python: a MCP-powered agent in ~70 lines of code
+        <a href="latest-update-introducing-the-new-microsoft-iq-putting-your-organ-426161.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #426161. Latest Update: Introducing the new Microsoft IQ: Putting your organization’s intelligence to work in every agent
         </a>
         
     </div>

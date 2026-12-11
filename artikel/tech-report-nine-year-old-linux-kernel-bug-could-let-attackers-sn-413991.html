@@ -150,11 +150,11 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-413991">Here's hoping you're in a kernel upgrade-level holiday lull right about now.</p>
-<p>Time to patch that Linux kernel again - unless you’re okay with leaving a vulnerability unpatched that could let an  attacker hijack TCP traffic, that is.</p>
+<p>Time to patch that Linux kernel again - unless you’re okay with leaving a vulnerability unpatched that could let an  attacker hijack TCP traffic, that is. <span style="font-size:13px;">(Related: <a href="house-ethics-cases-could-end-without-answers-as-lawmakers-leave-o-426229.html" style="color:#2563eb; font-weight:600;">House ethics cases could end without answers as lawmake...</a>)</span></p>
 <p>The vulnerability is cataloged as CVE-2026-143532, with a CVSS score of 7.8, meaning it's rated high severity even though certain conditions must be met to exploit it.</p>
-<p>In a recent development, per a writeup by security researcher Juan Agustin Niccolini, who is credited with finding and fixing the bug, the vulnerability is specifically in the Linux kernel’s TCP implementation, and it’s been present since the release of kernel 4.11 in April 2017 – nearly a decade. Niccolini told The Register there’s no evidence of exploitation in the wild yet, but the vuln could allow an unprivileged attacker not only to read all TCP traffic transmitted over a victim’s port, but to take it over as well. <span style="font-size:13px;">(Related: <a href="pelosi-bids-farewell-to-congress-after-nearly-40-years-in-the-hou-414574.html" style="color:#2563eb; font-weight:600;">Pelosi bids farewell to Congress after nearly 40 years ...</a>)</span></p>
-<p>Niccolini told The Register that, like most of the flood of upcoming vulns discovered in the last year, this one was discovered with the help of AI while he was looking for different complications in the kernel.</p>
-<p>If you’re familiar with TCP port binding, you’re likely going to make sense of this rundown quite swiftly. <span style="font-size:13px;">(Related: <a href="industry-news-trump-berates-fed-governors-ahead-of-likely-interes-414570.html" style="color:#2563eb; font-weight:600;">Industry News: Trump berates Fed governors ahead of lik...</a>)</span></p>
+<p>In a recent development, per a writeup by security researcher Juan Agustin Niccolini, who is credited with finding and fixing the bug, the vulnerability is specifically in the Linux kernel’s TCP implementation, and it’s been present since the release of kernel 4.11 in April 2017 – nearly a decade. Niccolini told The Register there’s no evidence of exploitation in the wild yet, but the vuln could allow an unprivileged attacker not only to read all TCP traffic transmitted over a victim’s port, but to take it over as well.</p>
+<p>Niccolini told The Register that, like most of the flood of upcoming vulns discovered in the last year, this one was discovered with the help of AI while he was looking for different complications in the kernel. <span style="font-size:13px;">(Related: <a href="house-votes-to-ban-lawmakers-and-top-federal-officials-from-buyin-426233.html" style="color:#2563eb; font-weight:600;">House votes to ban lawmakers and top federal officials ...</a>)</span></p>
+<p>If you’re familiar with TCP port binding, you’re likely going to make sense of this rundown quite swiftly.</p>
 <p>Per Niccolini’s post to the oss-security mailing list on Monday, the issue starts from the very moment the vulnerable kernel binds a TCP port when it checks to ensure any sockets already on it won’t conflict. Once the socket request is cleared, the kernel caches details of a single socket on that particular port that already passed the check so that future port-binding operations will be faster.</p>
 <p id="sec-mid-413991">Were an attacker to submit a port reuse request that resembled the socket of record, the Linux kernel would simply accept the new one without checking because of the resemblance.</p>
 <p>"The attacker is now listening on the victim's address and port,” Niccolini explained. His writeup also includes a full proof of concept.</p>
@@ -186,20 +186,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="tech-report-linux-bug-enables-sandbox-escape-in-claude-cowork-413679.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #413679. Tech Report: Linux Bug Enables Sandbox Escape in Claude Cowork
+        <a href="tech-report-23000-year-old-skeleton-of-woman-found-in-france-reve-422102.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #422102. Tech Report: 23,000-year-old skeleton of woman found in France reveals genetic ties with Siberians — and Neanderthals
         </a>
         
-        <a href="tech-report-after-recovering-from-knee-surgery-78-year-old-jeanni-412694.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #412694. Tech Report: After Recovering from Knee Surgery, 78-Year-Old Jeannie Rice Runs Her 139th Marathon in 3:41
+        <a href="tech-report-a-grape-sized-stone-found-in-a-5300-year-old-grave-tu-421853.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #421853. Tech Report: A grape-sized stone found in a 5,300-year-old grave turned out to be a painful clue about its owner
         </a>
         
-        <a href="tech-report-archaeologists-found-a-3400-year-old-curse-for-killin-410135.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #410135. Tech Report: Archaeologists Found a 3,400-Year-Old Curse for Killing an Egyptian God
+        <a href="ai-revisits-nine-year-old-oxford-research-and-uncovers-a-fresh-cl-420492.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #420492. AI revisits nine-year-old Oxford research and uncovers a fresh clue about cancer drug chemistry
         </a>
         
-        <a href="tech-report-the-600-year-old-book-that-no-one-can-readand-how-com-410118.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #410118. Tech Report: The 600-Year-Old Book That No One Can Read—and How Computers May Finally Crack the World’s Most Baffling Code
+        <a href="tech-report-scientists-may-have-finally-solved-a-50-year-old-myst-415300.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #415300. Tech Report: Scientists may have finally solved a 50-year-old mystery about nitrogen
         </a>
         
     </div>

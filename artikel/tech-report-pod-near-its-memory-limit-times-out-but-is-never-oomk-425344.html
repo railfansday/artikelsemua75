@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Pod near its memory limit times out but is never OOMKilled: the cause and how to spot it</title>
+    <meta name="description" content="In a recent development, an API that had been responding normally suddenly starts timing out. The Pod's memory usage is close to limits.memory, so you susp">
+    <meta name="keywords" content="memory, anonymous, limit, stall, pages, container, file, read">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/tech-report-pod-near-its-memory-limit-times-out-but-is-never-oomk-425344.html">
+    
+    <meta property="og:title" content="Tech Report: Pod near its memory limit times out but is never OOMKilled: the cause and how to spot it">
+    <meta property="og:description" content="In a recent development, an API that had been responding normally suddenly starts timing out. The Pod's memory usage is close to limits.memory, so you susp">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fth4keidznzuja3dqooza.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/tech-report-pod-near-its-memory-limit-times-out-but-is-never-oomk-425344.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Pod near its memory limit times out but is never OOMKilled: the cause and how to spot it">
+    <meta name="twitter:description" content="In a recent development, an API that had been responding normally suddenly starts timing out. The Pod's memory usage is close to limits.memory, so you susp">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fth4keidznzuja3dqooza.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Pod near its memory limit times out but is never OOMKilled: the cause and how to spot it", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fth4keidznzuja3dqooza.png"], "datePublished": "2026-12-11T13:04:00", "dateModified": "2026-12-11T13:25:00.625287", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/tech-report-pod-near-its-memory-limit-times-out-but-is-never-oomk-425344.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Tech Report: Pod near its memory limit times out but is never OOMKilled: the cau?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Tech Report: Pod near its memory limit times out but is neve' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Pod near its memory limit times out but is never OOMKilled: the cause and how to spot it</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 10 min read (2072 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, an API that had been responding normally suddenly starts timing out.</li><li style='margin-bottom:6px;'>One cause is growth in the memory the process allocates for itself (anonymous memory).</li><li style='margin-bottom:6px;'>It has been revealed that memory usage cannot tell you whether you are in this state, because usage sits near the limit even when nothing is wrong.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-425344"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-425344"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-425344"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: Pod near its memory limit times out but is never OOMKilled: the cause and how to spot it" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fth4keidznzuja3dqooza.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-425344">In a recent development, an API that had been responding normally suddenly starts timing out. The Pod's memory usage is close to limits.memory, so you suspect memory. But the container has not been OOM-killed and has not restarted. The Pod is still Running.</p>
+<p>One cause is growth in the memory the process allocates for itself (anonymous memory). When anonymous memory approaches the limit, requests can stop returning entirely before any OOM kill happens. I call this state a stall. A stall does not lead to an OOM kill right away.1. <span style="font-size:13px;">(Related: <a href="breaking-democrats-vote-to-limit-committee-chairs-terms-in-nod-to-426232.html" style="color:#2563eb; font-weight:600;">Breaking: Democrats vote to limit committee chairs’ ter...</a>)</span></p>
+<p>It has been revealed that memory usage cannot tell you whether you are in this state, because usage sits near the limit even when nothing is wrong. To tell, look at the number of re-reads from disk and the ratio of anonymous memory to the limit. When a stall begins, re-reads jump from their usual near-zero level. Before that, the anonymous memory ratio keeps climbing above its usual level. <span style="font-size:13px;">(Related: <a href="hugging-face-reads-feb-2021-long-range-transformers-426208.html" style="color:#2563eb; font-weight:600;">Hugging Face Reads, Feb. 2021 - Long-range Transformers...</a>)</span></p>
+<p>I reproduced this two ways, with anonymous memory growing over time and growing with each request, and confirmed that responses stall before the OOM kill.2.</p>
+<p>Most of a container's memory usage is two kinds of memory, and both count toward the limit.3 One is anonymous memory (anon). The other is the page cache, which holds file contents; this article calls it file pages. File pages hold the contents of files the process has read, and also the code of running programs.</p>
+<p>For a Python web server, the Python interpreter and the code of the shared libraries it has loaded sit in file pages. The process runs this code every time it handles a request.</p>
+<p>When usage approaches the limit, file pages are the only thing the kernel can discard to make room. Their contents live in files on disk, so a discarded page can be read back from its file when it is needed. Anonymous memory exists only in memory, so it cannot be discarded when swap (writing memory contents out to disk to free memory) is not in use.</p>
+<p>As long as there is room under the limit, the kernel keeps file pages instead of discarding them. So as files are read, usage climbs close to the limit even when anonymous memory is small.</p>
+<p>Sources indicate that once usage reaches the limit, every time the process allocates memory, the kernel discards pages from that container to make room. Discarding pages is called reclaim.</p>
+<p>The more anonymous memory grows, the less of the limit is left for file pages. At first, file pages that have not been used for a while are the ones discarded. They are not used again for a while, so they are not re-read and responses are unaffected. Once what is left falls below the amount of code the process keeps running, pages of that code get discarded too.</p>
+<p>Industry observers note that when the process uses a discarded page again, the kernel reads it back from the file. This is a re-read. During a re-read, the process stops and waits for the disk.</p>
+<p>Re-read pages also count toward the limit, so each one loaded causes another page to be reclaimed, and that page is soon re-read as well. The process waits on the disk every time it runs that code, so request handling barely progresses and responses stall.</p>
+<p>Recent findings suggest that the kernel OOM-kills a container when reclaim keeps failing to discard anything. While responses are stalled, discarding code pages still frees room, so memory allocations succeed and the kernel does not move on to an OOM kill.</p>
+<p>It moves on to an OOM kill only after anonymous memory grows further and no discardable file pages remain.</p>
+<p>In a recent development, if anonymous memory keeps growing at the same rate after the stall, the OOM kill comes soon. If anonymous memory grows along with request handling, it grows more slowly while handling barely progresses, and the OOM kill takes longer to arrive.</p>
+<p>Sources indicate that the question is whether responses stall before the OOM kill when anonymous memory grows gradually. I kept sending 50 requests per second to a Python web server and grew anonymous memory by enlarging a cache inside the process (a Python dict).</p>
+<p>I tried two ways of growing the cache: over time, independent of requests, and with each request handled. When the cache grows per request, it almost stops growing once responses stall. The point is to compare whether each case goes on to an OOM kill after that.</p>
+<p>According to recent reports, up to 90 seconds, all 50 requests returned and re-reads were near 0. Over that time anonymous memory grew and file pages shrank by about as much.</p>
+<p>It has been revealed that at 95 seconds re-reads jumped to several thousand per second, and by 105 seconds no requests returned at all. The container had not been OOM-killed at that point; the OOM kill came at 124.4 seconds. The sum of anonymous memory and file pages barely changes at any point.</p>
+<p>In a recent development, re-reads jumped at 73 seconds, and from 83 seconds no requests returned. The timing differs, but up to here it follows the same course as growing over time.</p>
+<p>It has been revealed that after that the two diverge: there was no OOM kill before the run was cut off at 180 seconds. Between 83 and 179 seconds, anonymous memory grew by only 4.6 MiB. The queue of requests waiting to be handled grew, and every request took longer than the 5 seconds after which the client gives up, so none returned. Inside the server, handling still progressed a little, and the cache grew by that much.</p>
+<p>You can check whether responses are stalled, or about to stall, with the memory metrics from cAdvisor, which is built into the kubelet.</p>
+<p>According to recent reports, re-reads are the series of container_memory_failures_total with the labels failure_type="pgmajfault" and scope="container". This metric also holds other kinds of counts, separated by label.</p>
+<p>Sources indicate that the failure_type="pgmajfault" value counts the times a process tried to use a page that was not in memory and waited for it to be read from disk.5 Once the process has started and loaded the code it needs, this is the re-read count as this article uses the term. It is a cumulative counter from when the container started, so convert it to a per-second rate.</p>
+<p>When timeouts start but there has been no OOM kill, check whether all three of the following hold. If they do, you are in the state this article covers.</p>
+<p>Memory PSI (Pressure Stall Information) does not rise much even when responses stall. PSI is the fraction of time tasks spent waiting on memory, and you read it as the rate of container_pressure_memory_waiting_seconds_total. In the measurements it stayed under 10% even while responses were stalled.6.</p>
+<p id="sec-mid-425344">Sources indicate that usage does not tell you whether a stall is coming. The table below lists the values at three points as a percentage of limits.memory. Usage is cAdvisor's container_memory_usage_bytes.</p>
+<p>Usage is the same at all three points, and re-reads stay near 0 until they jump. In this table, the anonymous memory ratio rises before the jump.</p>
+<p>It has been revealed that so watch container_memory_rss divided by limits.memory. If the ratio keeps climbing above its usual level, responses are likely to stall.</p>
+<p>The percentage at which a stall starts varies from Pod to Pod, because a stall starts when what remains of the limit after anonymous memory falls below the amount of code the process keeps running. The 95.2% seen before the jump in the measurements is not a threshold you can apply to other Pods.</p>
+<p>There are three fixes: raise the limit, reduce anonymous memory, or notice before responses stall.</p>
+<p>Industry observers note that raising limits.memory leaves more room for file pages with the same anonymous memory. If code pages are not reclaimed, there are no re-reads.</p>
+<p>It has been revealed that when you enlarge a cache, raise the limit by the same amount. After raising it, check that re-reads stay near 0.</p>
+<p>According to recent reports, the cost is fewer Pods per node. The scheduler places Pods so that the sum of requests.memory fits within the node's allocatable memory, so if you add the increase to requests.memory as well, fewer Pods fit.7.</p>
+<p>In a recent development, for a Pod whose anonymous memory ratio keeps climbing without leveling off, raising the limit only delays the stall. In that case, stop whatever keeps growing anonymous memory.</p>
+<p>Anonymous memory keeps growing when data keeps piling up inside the process. In the measurements, that was the in-process cache. Cap the cache by entry count or by bytes, evict the least recently used entries when it goes over, and anonymous memory levels off at that point.</p>
+<p>Sources indicate that the ratio of anonymous memory to the limit rises before responses stall. If this ratio is in your monitoring, you can apply the two fixes above before a stall.</p>
+<p>Compute the ratio by dividing container_memory_rss by the container's limit. The limit is available as cAdvisor's container_spec_memory_limit_bytes or as kube-state-metrics' kube_pod_container_resource_limits (resource="memory").8.</p>
+<p>kube-state-metrics is a component that exports the state of Pods and other objects in the Kubernetes API as metrics. kube-prometheus-stack's default configuration drops metrics whose names start with container_spec_, so use the kube-state-metrics one.9.</p>
+<p>Both container_memory_rss and the limit metric carry namespace, pod, and container labels, so divide series that match on those three.</p>
+<p>Industry observers note that alert when the ratio keeps climbing. Base the alert threshold on that Pod's usual ratio.</p>
+<p>kube-state-metrics also exports the restart count and the last termination reason. Both change only after an OOM kill, so watching them alone will not catch this.</p>
+<p>If the container is OOM-killed, it restarts, and the termination reason is recorded. That is still better than staying Running with responses stalled.</p>
+<p>It has been revealed that kernel 6.17 try_charge_memcg(). An attempt that freed room by discarding pages is not counted, and the allocation is retried. When the number of attempts that discarded nothing exceeds MAX_RECLAIM_RETRIES (16), the kernel moves on to an OOM kill. ↩.</p>
+<p>Recent findings suggest that measured on a GitHub Actions ubuntu-24.04 runner (cgroup v2, MGLRU as the LRU) in a Docker container with a limit set by --memory and --memory-swap set to the same value, so swap was not used. A Pod's limits.memory also becomes the container cgroup's memory.max. The server was a Python web server running on FastAPI and uvicorn, and CPython's GC does not look at the memory limit. Cases where the runtime runs GC against a limit, such as Go's GOMEMLIMIT or the JVM heap limit, were not tested. tmpfs pages (such as an emptyDir with medium: Memory) are counted in file but cannot be discarded without swap; this was not tested. Kubernetes was not used, so kubelet behavior such as liveness probes was not tested. The values for the two growth patterns and for checking your own environment were taken on kernel 6.17, and the values for raising the limit in the fixes on kernel 7.0. The scripts and results are in show-your-work and in the GitHub Actions run. ↩.</p>
+<p>According to recent reports, the kernel 6.17 cgroup v2 documentation. A page is counted against the cgroup that first loaded it. If another container read the same file first, the page may be counted against that container. ↩.</p>
+<p>With cgroup v2, these three are the anon, file, and pgmajfault values in the container cgroup's memory.stat, and the measurements read those directly. In cAdvisor v0.60.6, setMemoryStats() puts them into RSS, Cache, and Pgmajfault, and container_memory_failures_total exports Pgmajfault with failure_type="pgmajfault" and scope="container". The list of metrics is in the cAdvisor documentation. ↩.</p>
+<p>According to recent reports, pgmajfault in memory.stat, described in the kernel 6.17 cgroup v2 documentation. ↩.</p>
+<p>The measurements read some (the fraction of time at least one task was waiting) from the container cgroup's memory.pressure. The median from the first second in which re-reads exceeded 100 per second was 0.0883 when growing over time and 0.067 when growing per request. In cAdvisor v0.60.6, container_pressure_memory_waiting_seconds_total exports the cumulative some total. The definitions are in the kernel 6.17 PSI documentation and the memory.pressure entry in the cgroup v2 documentation. ↩.</p>
+<p>According to recent reports, the Kubernetes documentation, How Pods with resource requests are scheduled. ↩.</p>
+<p>In a recent development, the kube-state-metrics v2.20.0 list of Pod metrics. ↩.</p>
+<p id="sec-end-425344">The setting in kube-prometheus-stack 92.14.1's values.yaml that drops cAdvisor metrics. ↩.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/shinagawa-web/pod-near-its-memory-limit-times-out-but-is-never-oomkilled-the-cause-and-how-to-spot-it-584c" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-a-hidden-limit-of-space-and-time-could-unlock-elect-425745.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425745. Industry News: A hidden limit of space and time could unlock electronics 100,000 times faster
+        </a>
+        
+        <a href="tech-report-how-much-life-insurance-you-need-for-many-parents-wel-424204.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #424204. Tech Report: How Much Life Insurance You Need – For Many Parents, Well Over 10 Times Income
+        </a>
+        
+        <a href="tech-report-the-life-and-times-of-a-marauding-mountain-lion-423884.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #423884. Tech Report: The Life and Times of a Marauding Mountain Lion
+        </a>
+        
+        <a href="tech-report-10-times-ted-lasso-totally-nailed-this-whole-parentin-423688.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #423688. Tech Report: 10 Times Ted Lasso Totally Nailed This Whole Parenting Thing
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

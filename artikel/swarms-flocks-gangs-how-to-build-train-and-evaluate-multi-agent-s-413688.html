@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-413688">Part 1: Understanding swarms and training to communicate.</p>
-<p>Industry observers note that this is an aspirational blog series for aspirational readers. We (us, the community, you) want to build our own agent swarms because they're exciting, challenging, and increasingly capable. Furthermore, it would be extremely cool if we could train our own agents to work in a swarm. And exponentially cool if those swarms used small and affordable models. <span style="font-size:13px;">(Related: <a href="industry-news-chinese-ceo-worked-with-megaspeed-to-smuggle-nvidia-414577.html" style="color:#2563eb; font-weight:600;">Industry News: Chinese CEO worked with Megaspeed to smu...</a>)</span></p>
-<p>Industry observers note that that's what we'll do in this series! Each blog post will include some context on building swarms, alongside reproducible examples that you can run on Hugging Face Jobs. This post's example takes about five hours on two H200s, which costs roughly $50. <span style="font-size:13px;">(Related: <a href="industry-news-trump-berates-fed-governors-ahead-of-likely-interes-414570.html" style="color:#2563eb; font-weight:600;">Industry News: Trump berates Fed governors ahead of lik...</a>)</span></p>
+<p>Industry observers note that this is an aspirational blog series for aspirational readers. We (us, the community, you) want to build our own agent swarms because they're exciting, challenging, and increasingly capable. Furthermore, it would be extremely cool if we could train our own agents to work in a swarm. And exponentially cool if those swarms used small and affordable models. <span style="font-size:13px;">(Related: <a href="house-ethics-cases-could-end-without-answers-as-lawmakers-leave-o-426229.html" style="color:#2563eb; font-weight:600;">House ethics cases could end without answers as lawmake...</a>)</span></p>
+<p>Industry observers note that that's what we'll do in this series! Each blog post will include some context on building swarms, alongside reproducible examples that you can run on Hugging Face Jobs. This post's example takes about five hours on two H200s, which costs roughly $50. <span style="font-size:13px;">(Related: <a href="building-the-next-generation-of-multimodal-ai-experiences-with-fa-426223.html" style="color:#2563eb; font-weight:600;">Building the next generation of multimodal AI experienc...</a>)</span></p>
 <p>Multi-Agent Systems are hard to get working. Adding agents changes the agent's context, the budget, and in turn the complexity of the whole system. Mixing agents' context together through communication is not an inherent performance boost compared to a single agent. The model needs to learn to communicate through training. How do we define what models should learn? And which model weights do we update when we're dealing with many agents?</p>
 <p>Sources indicate that in this series, we'll work through those problems with an educational overview and practical examples. Each post will introduce a question, build a small system, and examine what happens and how you can reproduce it. This first example starts with four agents, a shared language model, and a simple verifiable task. It's ideal to implement yourself, to tinker with, and to learn from.</p>
 <p>First, we'll start off with some context on swarms.</p>
@@ -230,20 +230,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="tech-report-what-an-ai-marketing-agent-actually-does-and-how-to-b-414453.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #414453. Tech Report: What an AI Marketing Agent Actually Does, and How to Build a Guarded One
+        <a href="jack-of-all-trades-master-of-some-a-multi-purpose-transformer-age-425807.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425807. Jack of All Trades, Master of Some, a Multi-Purpose Transformer Agent
         </a>
         
-        <a href="how-to-build-an-accessible-multi-step-form-a-practical-guide-with-414331.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #414331. How to Build an Accessible Multi Step Form: A Practical Guide With a Vanilla JavaScript Example
+        <a href="dabstep-data-agent-benchmark-for-multi-step-reasoning-425508.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425508. DABStep: Data Agent Benchmark for Multi-step Reasoning
         </a>
         
-        <a href="black-forest-acquires-frontier-robotics-lab-mimic-to-build-next-g-409143.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #409143. Black Forest acquires frontier robotics lab Mimic to build next-gen learning systems
+        <a href="trace-evaluate-your-agent-with-arize-phoenix-425450.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425450. Trace & Evaluate your Agent with Arize Phoenix
         </a>
         
-        <a href="ai-agent-or-chatbot-how-startups-should-decide-what-to-build-406650.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #406650. AI Agent Or Chatbot? How Startups Should Decide What To Build
+        <a href="black-forest-acquires-frontier-robotics-lab-mimic-to-build-next-g-420915.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #420915. Black Forest acquires frontier robotics lab Mimic to build next-gen learning systems
         </a>
         
     </div>

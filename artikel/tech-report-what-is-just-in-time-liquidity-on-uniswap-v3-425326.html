@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: What is just-in-time liquidity on Uniswap v3?</title>
+    <meta name="description" content="In a recent development, A pending USDC-to-WETH swap on Uniswap v3 can attract just-in-time liquidity: a liquidity provider adds funds immediately before t">
+    <meta name="keywords" content="liquidity, swap, provider, weth, position, usdc, price, recent">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/tech-report-what-is-just-in-time-liquidity-on-uniswap-v3-425326.html">
+    
+    <meta property="og:title" content="Tech Report: What is just-in-time liquidity on Uniswap v3?">
+    <meta property="og:description" content="In a recent development, A pending USDC-to-WETH swap on Uniswap v3 can attract just-in-time liquidity: a liquidity provider adds funds immediately before t">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6ua4n38phwos76trh6rx.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/tech-report-what-is-just-in-time-liquidity-on-uniswap-v3-425326.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: What is just-in-time liquidity on Uniswap v3?">
+    <meta name="twitter:description" content="In a recent development, A pending USDC-to-WETH swap on Uniswap v3 can attract just-in-time liquidity: a liquidity provider adds funds immediately before t">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6ua4n38phwos76trh6rx.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: What is just-in-time liquidity on Uniswap v3?", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6ua4n38phwos76trh6rx.png"], "datePublished": "2026-12-11T13:09:18", "dateModified": "2026-12-11T13:25:00.094116", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/tech-report-what-is-just-in-time-liquidity-on-uniswap-v3-425326.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Tech Report: What is just-in-time liquidity on Uniswap v3??", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Tech Report: What is just-in-time liquidity on Uniswap v3?' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: What is just-in-time liquidity on Uniswap v3?</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 5 min read (950 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, A pending USDC-to-WETH swap on Uniswap v3 can attract just-in-time liquidity: a liquidity provider adds funds immediately before that swap and removes them immediately afterward, usually within one block.</li><li style='margin-bottom:6px;'>A USDC-to-WETH swap gets just-in-time liquidity when a provider places an active Uniswap v3 position before the trader's swap, then withdraws it afterward.</li><li style='margin-bottom:6px;'>In a recent development, uniswap v3 lets a provider concentrate liquidity in a chosen price range, as its whitepaper explains.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-425326"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-425326"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-425326"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: What is just-in-time liquidity on Uniswap v3?" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6ua4n38phwos76trh6rx.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-425326">In a recent development, A pending USDC-to-WETH swap on Uniswap v3 can attract just-in-time liquidity: a liquidity provider adds funds immediately before that swap and removes them immediately afterward, usually within one block. The provider earns a share of the swap fees while those funds help fill the trade.</p>
+<p>A USDC-to-WETH swap gets just-in-time liquidity when a provider places an active Uniswap v3 position before the trader's swap, then withdraws it afterward. The trader sends USDC into the pool and receives WETH. The provider has capital ready in the tokens the pool needs, including WETH to sell into that demand.</p>
+<p>In a recent development, uniswap v3 lets a provider concentrate liquidity in a chosen price range, as its whitepaper explains. Picture a provider who sees the pending trade and adds liquidity across a narrow range around the pool's current price. That range must cover the prices at which the swap uses the position. Liquidity outside the active range earns no fee from that part of the trade. <span style="font-size:13px;">(Related: <a href="hugging-face-reads-feb-2021-long-range-transformers-426208.html" style="color:#2563eb; font-weight:600;">Hugging Face Reads, Feb. 2021 - Long-range Transformers...</a>)</span></p>
+<p>A common mistake is to think spotting the swap is enough to capture its fees. A deposit after the trader's transaction is too late. Flashbots bundles let a provider request the required mint–swap–burn order from a builder, the party assembling a block. Through flashbots.app, the provider sends that proposed order for builder consideration. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-426219.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
+<p>According to recent reports, in the resulting block, the provider mints the position, the trader's swap runs against it, and the provider removes the liquidity. Uniswap's account of just-in-time liquidity documents this order and an example submitted as a bundle. The position earns fees only if its range is active when the swap executes.</p>
+<p>According to recent reports, the provider's fee revenue is only part of the outcome, because the USDC-to-WETH swap leaves the position holding more USDC and less WETH. The pool has sold WETH to the trader and received USDC. Withdrawal returns the position's current token mix, not the proportions originally deposited.</p>
+<p>Suppose this swap generates 30 USDC in fees for active liquidity providers. If the new position supplies a constant 80% of active liquidity throughout the swap, its gross fee revenue is 24 USDC, before execution and hedging costs. If the price crosses beyond its narrow range, its share can fall to zero for that part of the trade.</p>
+<p>Recent findings suggest that the easy accounting error is to see 24 extra USDC and call it profit. The provider also has less WETH. To compare outcomes, value the starting and ending token mixes at the same market price, then add the fee revenue. The difference captures the inventory change before costs.</p>
+<p>In a recent development, A provider who wants its original WETH exposure must buy WETH to replace what the position sold. That hedge has trading fees and may move the price on the venue where it happens. If WETH has become more expensive, replacement can cost more than the USDC received through the pool. Gross fees alone cannot settle the result.</p>
+<p id="sec-mid-425326">According to recent reports, gas for adding and removing liquidity also comes out of the result, as can a payment for block inclusion. Compare the value of withdrawn tokens plus collected fees with the starting capital and the costs of executing and hedging the position. A fee tally tells you what the pool paid, not what the provider kept.</p>
+<p>In a recent development, more active liquidity can give the trader more WETH for the same USDC because the pool price moves less as the trade consumes WETH. The pool's fee tier stays the same; the additional position changes the depth available at the prices the swap reaches. That is why the narrow range must intersect the trade's actual path.</p>
+<p>Recent findings suggest that existing active providers receive a smaller fraction of this swap's fees when the newly introduced position takes an 80% share. The trader may gain from lower price impact, while the temporary provider takes on inventory and execution costs. Those effects happen together; a better trader price does not guarantee the temporary position will profit.</p>
+<p>The builder still has to include the requested sequence. Competing bundles may offer more value for the same block space or pending swap, and another transaction may change the pool price before this one. A completed JIT event appears as an in-range mint, the swap, and liquidity removal in that order.</p>
+<p>JIT liquidity differs from sandwich attacks in its source of revenue, from flash loans in how capital is obtained, and from fee collection in the operation it describes.</p>
+<p>JIT liquidity adds funds to earn swap fees and can reduce the trader's price impact. A sandwich attack places trades before and after the trader's swap to profit from the price movement it creates. Both depend on transaction order, but their sources of revenue differ.</p>
+<p>According to recent reports, JIT liquidity is a timing strategy for providing liquidity. A flash loan is a separate way to borrow capital that must be repaid within one transaction. The provider in this USDC/WETH case can use its own tokens; borrowing is not what makes the position just in time.</p>
+<p>Removing liquidity reduces the active position and accounts for the USDC and WETH owed to it. Collecting transfers owed tokens to the provider's wallet. In Uniswap v3, these are distinct operations, so reducing liquidity should not be mistaken for receiving both principal and fees in a wallet.</p>
+<p id="sec-end-425326">In a recent development, A JIT position is brief because it is built for one swap. Its liquidity must cover that swap's price path, and the builder must include the requested order. A pending trade suggests an opportunity; the completed block indicates whether the provider actually supplied liquidity when it was needed.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/mark-eth/what-is-just-in-time-liquidity-on-uniswap-v3-1hoh" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-multivariate-probabilistic-time-series-forecasting-wi-426032.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #426032. Tech Report: Multivariate Probabilistic Time Series Forecasting with Informer
+        </a>
+        
+        <a href="tech-report-nasa-just-used-satellites-and-debris-to-navigate-with-425855.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425855. Tech Report: NASA just used satellites and debris to navigate without GPS
+        </a>
+        
+        <a href="tech-report-substantial-designs-church-for-rome-where-the-cross-i-424648.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #424648. Tech Report: SUBSTANTIAL designs church for Rome where the cross is "more than just a symbol"
+        </a>
+        
+        <a href="tech-report-a-30-day-beginner-fitness-initiative-that-wont-overwh-424498.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #424498. Tech Report: A 30-Day Beginner Fitness Initiative That Won’t Overwhelm You (One Quest at a Time)
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

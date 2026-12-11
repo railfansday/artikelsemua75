@@ -150,14 +150,14 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-413598">In a recent development, your ORM or migration tool created a table, you run a quick SELECT by hand in psql, and get column "username" does not exist. The table definition clearly indicates a userName column. A very common reason: the column was created as a quoted, mixed-case identifier ("userName").</p>
-<p>I reproduced it on PostgreSQL 17 and ran it from check to fix. Every output below is real psql output (\set VERBOSITY verbose). <span style="font-size:13px;">(Related: <a href="industry-news-what-to-check-before-adding-a-tripo-model-to-a-webs-414541.html" style="color:#2563eb; font-weight:600;">Industry News: What to Check Before Adding a Tripo Mode...</a>)</span></p>
+<p>I reproduced it on PostgreSQL 17 and ran it from check to fix. Every output below is real psql output (\set VERBOSITY verbose).</p>
 <p>This is the DDL you get when an ORM uses camelCase property names as column names.</p>
 <p>According to recent reports, the query says userName, but the message says lowercase "username". PostgreSQL folds unquoted identifiers to lowercase before looking them up.</p>
 <p>The HINT already shows the real name: users.userName.</p>
 <p id="sec-mid-413598">The name is stored exactly as userName, capital N included. There is no lowercase username column, so it only matches when quoted.</p>
 <p>Other causes of 42703 (a typo in the column name, using a SELECT alias in WHERE, a string value written in double quotes, a shared updated_at trigger on a table without that column) are on this page, each reproduced, checked, and fixed on a real database:
-https://errorfixlab.96ssg.com/en/pg-42703/. <span style="font-size:13px;">(Related: <a href="logging-ai-prompts-and-responses-in-java-without-leaking-sensitiv-414562.html" style="color:#2563eb; font-weight:600;">Logging AI Prompts and Responses in Java Without Leakin...</a>)</span></p>
-<p>This article was written with the help of generative AI, based on output actually run in a test environment.</p>
+https://errorfixlab.96ssg.com/en/pg-42703/. <span style="font-size:13px;">(Related: <a href="house-ethics-cases-could-end-without-answers-as-lawmakers-leave-o-426229.html" style="color:#2563eb; font-weight:600;">House ethics cases could end without answers as lawmake...</a>)</span></p>
+<p>This article was written with the help of generative AI, based on output actually run in a test environment. <span style="font-size:13px;">(Related: <a href="transformer-based-encoder-decoder-models-426218.html" style="color:#2563eb; font-weight:600;">Transformer-based Encoder-Decoder Models...</a>)</span></p>
 <p>This is the clearest version of this error I have seen — the HINT line is the giveaway most people skip past, and showing the information_schema output before the fix makes the folding rule click.</p>
 <p>It has been revealed that one thing I would push further: quoting "userName" fixes this query, but it buys a permanent tax. Every hand-written query, every migration, every raw SQL fragment in the app now has to remember the quotes, and the next person to write userName unquoted gets the same 42703. The durable fix is usually the rename — ALTER TABLE users RENAME COLUMN "userName" TO username — and then making the ORM map camelCase properties to snake_case columns, so the quoted identifier never gets created in the first place.</p>
 <p id="sec-end-413598">That also raises a question your other two posts in this series point at: is there a single check that would have caught all three — a DDL lint that rejects quoted mixed-case identifiers, reserved words like DATE as column names, and values with trailing spaces? Which ORM created this table for you, and did it give you any warning when it generated the quoted name?</p>
@@ -184,20 +184,20 @@ https://errorfixlab.96ssg.com/en/pg-42703/. <span style="font-size:13px;">(Relat
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="salary-cap-or-die-theres-another-solution-to-fix-mlbs-parity-prob-406225.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #406225. Salary cap or die? There's another solution to fix MLB's parity problem that doesn't really exist anyway
+        <a href="salary-cap-or-die-theres-another-solution-to-fix-mlbs-parity-prob-417859.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #417859. Salary cap or die? There's another solution to fix MLB's parity problem that doesn't really exist anyway
         </a>
         
-        <a href="is-kling-40-the-right-ai-video-generator-for-your-project-414551.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #414551. Is Kling 4.0 the Right AI Video Generator for Your Project?
+        <a href="breaking-gta-6-beats-clair-obsurs-record-at-the-game-awards-but-t-425772.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425772. Breaking: GTA 6 beats Clair Obsur’s record at The Game Awards, but there’s a catch
         </a>
         
-        <a href="what-to-get-right-before-you-ship-webhooks-414535.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #414535. What to get right before you ship webhooks
+        <a href="selling-digital-products-from-your-own-site-what-developers-and-d-425763.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425763. Selling Digital Products From Your Own Site: What Developers and Designers Need to Get Right
         </a>
         
-        <a href="tech-report-how-to-add-idempotency-keys-to-a-nodejs-api-with-post-414500.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #414500. Tech Report: How to Add Idempotency Keys to a Node.js API with PostgreSQL
+        <a href="tech-report-galaxy-s27-ultra-reportedly-gets-upgraded-privacy-dis-425665.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425665. Tech Report: Galaxy S27 Ultra reportedly gets upgraded Privacy Display, smaller Pro does not
         </a>
         
     </div>

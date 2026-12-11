@@ -150,17 +150,17 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-413637">Edit (December 9, 2026): with OpenSSH older than 10.6, do not add the ssh-mldsa44-ed25519 lines to your known_hosts file: ssh-keygen -R and ssh-keygen -H then refuse the whole file, for every host. We updated the commands below to skip these lines on older clients. If you already added them, remove them from your known_hosts file. Thanks to the reader who reported it!</p>
-<p>On Wednesday, December 9, 2026 at 09:00 UTC, we will rotate the SSH host keys of hf.co (Git over SSH), ssh.hf.space (Spaces) and ssh.hf.jobs (Jobs). Each newly introduced set includes a post-quantum host key. You can optionally use post-quantum SSH keys on your account.</p>
+<p>On Wednesday, December 9, 2026 at 09:00 UTC, we will rotate the SSH host keys of hf.co (Git over SSH), ssh.hf.space (Spaces) and ssh.hf.jobs (Jobs). Each newly introduced set includes a post-quantum host key. You can optionally use post-quantum SSH keys on your account. <span style="font-size:13px;">(Related: <a href="breaking-democrats-vote-to-limit-committee-chairs-terms-in-nod-to-426232.html" style="color:#2563eb; font-weight:600;">Breaking: Democrats vote to limit committee chairs’ ter...</a>)</span></p>
 <p>You are affected if you connect to the Hub over SSH, on your machine or in CI:.</p>
 <p>Tokens and HTTPS access are not affected.</p>
 <p>On December 9, 2026 at 09:00 UTC:.</p>
 <p>Sources indicate that RSA keys of any size keep working: every OpenSSH client since 7.2 (2016) signs them with SHA-2 (rsa-sha2-256 or rsa-sha2-512). Only older clients, or libraries that always sign with SHA-1, are affected.</p>
 <p>Your Ed25519, ECDSA and RSA keys keep working.</p>
 <p>After the rotation, your next git pull or git push over SSH, or your next SSH connection to a Space or a Job, will stop with:.</p>
-<p>Install the official keys first, then connect with strict checking:. <span style="font-size:13px;">(Related: <a href="markdown-to-pdf-in-2026-no-install-methods-and-the-rendering-prob-414557.html" style="color:#2563eb; font-weight:600;">Markdown to PDF in 2026: No-Install Methods and the Ren...</a>)</span></p>
+<p>Install the official keys first, then connect with strict checking:.</p>
 <p>In a recent development, if you use another known_hosts file, add -f  to ssh-keygen -R. If you connect through an alias in ~/.ssh/config, or on a custom port, use the name that is in your known_hosts file.</p>
-<p>If you prefer to accept the key when SSH asks, compare the key type and the full SHA256 fingerprint with the list below. If anything does not match, stop, and contact us at security@huggingface.co.</p>
-<p>If you pin our host keys in CI, in a Docker image or in a deploy script:. <span style="font-size:13px;">(Related: <a href="how-ai-image-to-image-and-image-to-video-tools-work-and-how-to-bu-414558.html" style="color:#2563eb; font-weight:600;">How AI Image-to-Image and Image-to-Video Tools Work, an...</a>)</span></p>
+<p>If you prefer to accept the key when SSH asks, compare the key type and the full SHA256 fingerprint with the list below. If anything does not match, stop, and contact us at security@huggingface.co. <span style="font-size:13px;">(Related: <a href="retrieval-augmented-generation-with-huggingface-transformers-and--426210.html" style="color:#2563eb; font-weight:600;">Retrieval Augmented Generation with Huggingface Transfo...</a>)</span></p>
+<p>If you pin our host keys in CI, in a Docker image or in a deploy script:.</p>
 <p>During the cutover, which takes a few minutes, a connection can still reach a server with the old keys. With both sets in your file, it works either way.</p>
 <p>According to recent reports, keep StrictHostKeyChecking=yes in CI, and make sure the pins are in the known_hosts file that your Git process reads. If your CI image runs OpenSSH older than 10.6 (for example Ubuntu 24.04 or Debian 12), leave out the ssh-mldsa44-ed25519 lines, as explained below. Do not use ssh-keyscan to fill it: its output is not authenticated.</p>
 <p>Our servers do not support OpenSSH's UpdateHostKeys extension, so clients do not pick up the new keys on their own.</p>
@@ -214,20 +214,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="tech-report-post-quantum-mls-413868.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #413868. Tech Report: Post-quantum MLS
+        <a href="docker-and-the-move-to-post-quantum-cryptography-425476.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425476. Docker and the move to post-quantum cryptography
         </a>
         
-        <a href="breaking-post-quantum-tls-for-linux-413579.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #413579. Breaking: Post Quantum TLS for Linux
+        <a href="is-post-quantum-cryptography-still-unhackable-422073.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #422073. Is post-quantum cryptography still 'unhackable'?
         </a>
         
-        <a href="is-post-quantum-cryptography-still-unhackable-410357.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #410357. Is post-quantum cryptography still 'unhackable'?
+        <a href="industry-news-nine-bitcoin-core-devs-pledge-post-quantum-proposal-421145.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #421145. Industry News: Nine Bitcoin Core Devs Pledge Post-Quantum Proposals by End of January 2027
         </a>
         
-        <a href="nine-bitcoin-core-devs-pledge-post-quantum-proposals-by-end-of-ja-409368.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #409368. Nine Bitcoin Core Devs Pledge Post-Quantum Proposals by End of January 2027
+        <a href="tech-report-monero-xmr-rebounds-20-after-60-drop-what-the-new-pos-420896.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #420896. Tech Report: Monero (XMR) Rebounds 20% After 60% Drop: What the New Post-Quantum Blueprint Changes
         </a>
         
     </div>

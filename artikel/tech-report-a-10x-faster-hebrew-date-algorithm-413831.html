@@ -154,10 +154,10 @@
 <p>Recent findings suggest that the Hebrew calendar is the hard mode of calendar algorithms.It is much more complex than any algorithmic / non-observational calendar in general use today. As such, few have tried to optimise it, leaving a lot on the table.</p>
 <p>Most Hebrew date conversion algorithms are around 10-15 times slower than equivalent Gregorian (Western) date algorithms (on throughput).</p>
 <p>In this article, I will outline how I achieved the following seemingly impossible feat:.</p>
-<p>A rata-die (day-count) can be converted to a Hebrew Year, Month and Day as fast as the majority of equivalent Gregorian (Western) date algorithms, including faster than Howard Hinnant's  2014 civil_from_days function;.</p>
-<p>Faster as measured in a scalar throughput loop on Apple M4 Pro Processor and AMD Ryzen 9 9950X3D Processor. <span style="font-size:13px;">(Related: <a href="running-an-ai-agent-on-a-local-llm-what-i-measured-on-one-gpu-414565.html" style="color:#2563eb; font-weight:600;">Running an AI Agent on a Local LLM: What I Measured on ...</a>)</span></p>
+<p>A rata-die (day-count) can be converted to a Hebrew Year, Month and Day as fast as the majority of equivalent Gregorian (Western) date algorithms, including faster than Howard Hinnant's  2014 civil_from_days function;. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-426219.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
+<p>Faster as measured in a scalar throughput loop on Apple M4 Pro Processor and AMD Ryzen 9 9950X3D Processor. <span style="font-size:13px;">(Related: <a href="fit-more-and-train-faster-with-zero-via-deepspeed-and-fairscale-426213.html" style="color:#2563eb; font-weight:600;">Fit More and Train Faster With ZeRO via DeepSpeed and F...</a>)</span></p>
 <p>A reference C++ implementation is available as open source software .Here's how it stacks up against existing Hebrew date libraries:.</p>
-<p>Relative Speeds of Fastest AlgorithmsAs measured in a scalar throughput benchmark, Apple M4 Pro, Clang 22.1.8(smaller numbers = faster)These benchmark results show the results on the best-case platform. See the benchmark section for latency results and results on other platforms. <span style="font-size:13px;">(Related: <a href="best-ecommerce-platforms-for-developers-six-options-and-the-layer-414564.html" style="color:#2563eb; font-weight:600;">Best Ecommerce Platforms for Developers: Six Options an...</a>)</span></p>
+<p>Relative Speeds of Fastest AlgorithmsAs measured in a scalar throughput benchmark, Apple M4 Pro, Clang 22.1.8(smaller numbers = faster)These benchmark results show the results on the best-case platform. See the benchmark section for latency results and results on other platforms.</p>
 <p>The upcoming benchmark bar is so tiny I had to shrink the font-size in it.The new benchmark bar is so tiny it's easy to miss.Some of these existing Hebrew date libraries store partial results in RAM, to speed up subsequent computations.The benchmark indicates the non-cached versions (the raw algorithmic speed).The new algorithm (uncached) has higher throughput than those cached versions.</p>
 <p>Given the scale, it starts to make sense to compare it to the simpler fast-Gregorian date functions:.</p>
 <p>Relative Speeds of Fastest 32-Bit Gregorian and Hebrew AlgorithmsAs measured in a scalar loop benchmark, Apple M4 Pro, Clang 22.1.8(smaller numbers = faster)See benchmark section.</p>
@@ -346,20 +346,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="tech-report-jackson-hole-sets-opening-date-for-iconic-aerial-tram-412373.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #412373. Tech Report: Jackson Hole Sets Opening Date for Iconic Aerial Tram, Lift Tickets Are Discounted
+        <a href="tech-report-faster-text-generation-with-tensorflow-and-xla-426117.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #426117. Tech Report: Faster Text Generation with TensorFlow and XLA
         </a>
         
-        <a href="tech-report-how-ai-is-driving-faster-small-business-growth-and-10-406589.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #406589. Tech Report: How AI Is Driving Faster Small Business Growth And 100,000 Fresh Startups A Month
+        <a href="tech-report-faster-training-and-inference-habana-gaudi2-vs-nvidia-426065.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #426065. Tech Report: Faster Training and Inference: Habana Gaudi®2 vs Nvidia A100 80GB
         </a>
         
-        <a href="tech-report-italy-vs-spain-u17-world-cup-final-date-kick-off-time-404412.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #404412. Tech Report: Italy vs Spain U17 World Cup final: Date, kick-off time and where to watch
+        <a href="tech-report-great-pregnancy-due-date-calculator-423747.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #423747. Tech Report: Great Pregnancy Due Date Calculator
         </a>
         
-        <a href="tech-report-need-a-new-years-date-check-out-the-best-dating-apps--403750.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #403750. Tech Report: Need a New Years date? Check out the best dating apps for LGBTQ women.
+        <a href="tech-report-what-its-like-to-date-a-guy-who-really-cares-about-cl-422095.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #422095. Tech Report: What It’s Like to Date a Guy Who Really Cares About Clothes
         </a>
         
     </div>

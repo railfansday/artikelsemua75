@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WASM Font Shaper Performance</title>
+    <meta name="description" content="In my last post, I got all excited about the possibilities of using WASM-based shaping programs inside a font to enable things we haven’t been able to do b">
+    <meta name="keywords" content="wasm, shaping, font, harfbuzz, harfrust, than, nastaliq, opentype">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/wasm-font-shaper-performance-425419.html">
+    
+    <meta property="og:title" content="WASM Font Shaper Performance">
+    <meta property="og:description" content="In my last post, I got all excited about the possibilities of using WASM-based shaping programs inside a font to enable things we haven’t been able to do b">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/wasm-font-shaper-performance-425419.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WASM Font Shaper Performance">
+    <meta name="twitter:description" content="In my last post, I got all excited about the possibilities of using WASM-based shaping programs inside a font to enable things we haven’t been able to do b">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "WASM Font Shaper Performance", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-08T00:00:00+00:00", "dateModified": "2026-12-11T13:25:04.987302", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/wasm-font-shaper-performance-425419.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding WASM Font Shaper Performance?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Github."}}, {"@type": "Question", "name": "Which category does 'WASM Font Shaper Performance' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>WASM Font Shaper Performance</h1>
+        <div class="meta-line">🌐 Source: <strong>Github</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 5 min read (1052 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In my last post, I got all excited about the possibilities of using WASM-based
+shaping programs inside a font to enable things we haven’t been able to do
+before, including really good Nastaliq support.</li><li style='margin-bottom:6px;'>It has been revealed that harfbuzz and Harfrust are really, really fast.</li><li style='margin-bottom:6px;'>It has been revealed that so for
+a first estimate of the cost of moving to WASM shaping, I built a simple
+do-nothing font.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-425419"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-425419"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-425419"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="WASM Font Shaper Performance" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-425419">In my last post, I got all excited about the possibilities of using WASM-based
+shaping programs inside a font to enable things we haven’t been able to do
+before, including really good Nastaliq support. Now it’s time to get realistic
+about how much that’s going to cost.</p>
+<p>It has been revealed that harfbuzz and Harfrust are really, really fast. Their OpenType shapers are avoid memory copying, parse layout tables extremely efficiently, and have been optimized to within an inch of their lives. The WASM shaper is… new. And WASM modules are isolated from the
+“host” shaping engine, so memory needs to be copied in and out of them. <span style="font-size:13px;">(Related: <a href="latest-update-house-tables-democratic-lawmakers-final-effort-to-i-426236.html" style="color:#2563eb; font-weight:600;">Latest Update: House tables Democratic lawmaker’s final...</a>)</span></p>
+<p>It has been revealed that so for
+a first estimate of the cost of moving to WASM shaping, I built a simple
+do-nothing font. It literally does nothing. It receives a buffer from Harfrust
+and hands it back to Harfrust untouched. This therefore is purely a measurement of the overhead of
+going into and out of the WASM module. And that overhead is major. Here’s a graph of
+milliseconds taken to shape various length buffers one thousand times, in OT
+versus WASM, and using the Harfbuzz (C) and Harfrust (Rust) shaping engines. <span style="font-size:13px;">(Related: <a href="how-to-train-a-latest-language-model-from-scratch-using-transform-426222.html" style="color:#2563eb; font-weight:600;">How to train a latest language model from scratch using...</a>)</span></p>
+<p>A do-nothing font in WASM costs you around 10µs per shape (1.5x) in Harfbuzz. But the story in Harfrust is quite different. Simply turning on the WASM
+shaping costs you 170µs per shape, making it around 15x slower.</p>
+<p>Or at least, that was the situation earlier this week. Harfrust wasn’t caching the
+WASM module and the memory allocation, and was reinitializing everything from
+scratch every single time a buffer was shaped. Harfbuzz cached it. So I made
+Harfrust cache it as well. Now look:.</p>
+<p>Sources indicate that now doing nothing in WASM costs considerably less on Harfrust, but the cost is
+still 1.5x, so on a par with Harfbuzz. And the overall speed of Harfrust WASM
+is now similar to Harfbuzz OT. But doing nothing in WASM is still a little
+slower than doing nothing in OpenType.</p>
+<p>According to recent reports, of course nobody would use WASM just to
+do nothing. We’ve noted that there’s a small overhead in moving the buffer
+memory to and from the WASM guest module, but what about actual shaping
+performance in real fonts? This is going to depend very much on what you
+actually do. What about on medium-complexity fonts?</p>
+<p>The poster child for WASM
+shaping is always going to be Nastaliq. It’s a highly calligraphic script
+which requires making a large number of decisions about spacing, kerning and
+positioning dots so that they don’t collide with other parts of the text. In
+OpenType we have to do this by enumerating every possibility and encoding it
+as a rule. In WASM,
+again, we can look globally across the run, get access to the contour outline
+information, and dynamically compute rather than statically enumerate the
+correct shaping behaviour.</p>
+<p>It has been revealed that I am still working on a really good layout model
+for Nastaliq in WASM. So far it’s not bad, but it can be improved by
+considering horizontal dot shifts as well as vertical ones. The code I have at
+the moment is much better in terms of layout than the implementation I made
+for our Gulzar font, but I’d say it’s roughly
+comparable in terms of complexity - what it’s trying to do, regardless of
+what it achieves. So for the purposes of comparing similar-to-similar, if
+not exactly like-to-like, let’s see how it compares in terms of shaping speed:.</p>
+<p id="sec-mid-425419">Sources indicate that harfrust is now using a faster WASM engine than Harfbuzz, so it’s a little
+more speedy. But while the WASM Nastaliq implementation is a lot more
+correct than the OpenType version, it is still admittedly 5-10x slower than
+the OpenType version. My benchmarks suggest that the kerning algorithm is
+roughly 50% of runtime, so optimizing this algorithm may bring the time down
+somewhat.</p>
+<p>And for me the most interesting part: a WASM-based Nastaliq font is
+still twice as fast as Gulzar used to be, before recent Harfbuzz performance
+work.</p>
+<p>So frankly, yes, there is a WASM tax. But that I believe that as fonts
+get more complex, that tax can actually pay for itself.</p>
+<p>One of the most
+complicated writing systems to support is Duployan shorthand. Duployan layout
+has cursive attachment which moves both right to left and left to right
+within the same word. It’s also two-dimensional, so you can have “branches” in
+your word which go up, and then right, and then left, but other branches which
+go down… It’s an absolute nightmare. David Corbett’s Duployan font
+implements this in an ingenious way, but until recently, it has been known to
+crash Harfbuzz even on small sentences. Here’s some text in Noto Sans
+Duployan:.</p>
+<p>Shaping that a thousand times took:.</p>
+<p>(Yes, that specific font was one of the reasons Harfbuzz got a ton of
+optimizations between version 9 and version 15.) I ported the layout algorithm
+to Rust and compiled it to WASM:.</p>
+<p>So for the most complex font we have, WASM performance is 8x-12x faster than
+OpenType (and over 100x faster than older Harfbuzz versions!).</p>
+<p>This makes sense. The OT rules have to encode what is essentially a state
+machine configuration for laying out Duployan text, written in the machine code
+of the OpenType CPU. The WASM code just lays out Duployan text directly.</p>
+<p>According to recent reports, this is one of the things I’ve
+enjoyed most about writing the Nastaliq shaper: you don’t tell it where to
+position the dots; you tell it how to position the dots, and it works out
+the “where” itself. I believe this also opens the door to greater
+expressiveness in complex shaping development. I have a test variable font
+version of Noto Nastaliq WASM, and because the shaping engine computes the
+layout dynamically, it allows for correct kerning and spacing even as outlines
+change in a variable font. In fact, one fun thing I’ve done is encoded kerning
+tightness and dot size as variable font axes. You can redesign the layout on
+the fly, and the shaping adjusts to the new parameters.</p>
+<p id="sec-end-425419">Industry observers note that it’s an extremely powerful mechanism for enabling dynamic, complex typography. And it some cases, it might actually be the more performant one….</p>
+<p style="margin-top: 25px;">
+<a href="https://simoncozens.github.io/wasm-performance/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-chat-templates-an-end-to-the-silent-performance-kil-425922.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425922. Latest Update: Chat Templates: An End to the Silent Performance Killer
+        </a>
+        
+        <a href="comparing-the-performance-of-llms-a-deep-dive-into-roberta-llama--425910.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425910. Comparing the Performance of LLMs: A Deep Dive into Roberta, Llama 2, and Mistral for Disaster Tweets Analysis with Lora
+        </a>
+        
+        <a href="bringing-the-artificial-analysis-llm-performance-leaderboard-to-h-425796.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425796. Bringing the Artificial Analysis LLM Performance Leaderboard to Hugging Face
+        </a>
+        
+        <a href="breaking-investing-in-performance-fine-tune-small-models-with-llm-425578.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425578. Breaking: Investing in Performance: Fine-tune small models with LLM insights  - a CFM case study
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

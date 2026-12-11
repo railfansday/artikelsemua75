@@ -150,12 +150,12 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-413914">Sources indicate that there are many ways to describe a lsm tree. All the descriptions in this post are effectively equivalent in the case of a simple insert-only collection, which is what is usually presented in CS classes.</p>
-<p>It has been revealed that but once you start adding key database features like deletion and multi-version concurrency control, the different descriptions lead to very different behaviour. It's very easy to implement an lsm tree in a way that breaks the asymptotics. <span style="font-size:13px;">(Related: <a href="sizing-gpu-memory-for-a-rag-service-kv-cache-context-and-concurre-414546.html" style="color:#2563eb; font-weight:600;">Sizing GPU Memory for a RAG Service: KV Cache, Context ...</a>)</span></p>
+<p>It has been revealed that but once you start adding key database features like deletion and multi-version concurrency control, the different descriptions lead to very different behaviour. It's very easy to implement an lsm tree in a way that breaks the asymptotics. <span style="font-size:13px;">(Related: <a href="stop-treating-agents-as-one-off-projects-and-start-running-them-a-426224.html" style="color:#2563eb; font-weight:600;">Stop treating agents as one-off projects and start runn...</a>)</span></p>
 <p>Throughout the post I'll just demonstrate failure modes by example, but there is some accompanying lean slop here.</p>
-<p>Let's start with a simple lsm tree that stores a set of keys. The core algorithm is:.</p>
+<p>Let's start with a simple lsm tree that stores a set of keys. The core algorithm is:. <span style="font-size:13px;">(Related: <a href="simple-considerations-for-simple-people-building-fancy-neural-net-426209.html" style="color:#2563eb; font-weight:600;">Simple considerations for simple people building fancy ...</a>)</span></p>
 <p>Coming from the database world, I'm used to describing the asymptotics here in terms of amplification:.</p>
 <p>According to recent reports, so far so good. Now let's extend this to a multiset of keys. Next to each key we'll store a count representing the number of copies of that key we have. We can delete keys by inserting a -1 count. When we merge levels, if both levels have a copy of the same key we add the counts together - if the result is 0 we can drop the key entirely.</p>
-<p>Here's an animation of a workload that constantly bulk inserts and bulk deletes keys. Maybe it's tracking your todo list :). <span style="font-size:13px;">(Related: <a href="breaking-how-to-build-a-unified-lead-tracking-pipeline-for-web-fo-414561.html" style="color:#2563eb; font-weight:600;">Breaking: How to Build a Unified Lead Tracking Pipeline...</a>)</span></p>
+<p>Here's an animation of a workload that constantly bulk inserts and bulk deletes keys. Maybe it's tracking your todo list :).</p>
 <p>To describe the asymptotics we have to distinguish between:.</p>
 <p>Industry observers note that that's... not ideal. In the insert-only version n, n_max and n_total were identical, but now that we can delete keys these variables are all different. In the animation above n&lt;=9 but n_totalââ.</p>
 <p>We also have a fresh problem to worry about:.</p>
@@ -200,20 +200,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="industry-news-how-to-make-better-decisions-in-the-age-of-ai-413389.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #413389. Industry News: How to Make Better Decisions in the Age of AI
+        <a href="industry-news-siglip-2-a-better-multilingual-vision-language-enco-425470.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #425470. Industry News: SigLIP 2: A better multilingual vision language encoder
         </a>
         
-        <a href="industry-news-2-personality-traits-linked-to-less-inflammation-an-413348.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #413348. Industry News: 2 Personality Traits Linked To Less Inflammation And Better Memory
+        <a href="industry-news-christmas-club-account-how-it-works-and-a-better-wa-424138.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #424138. Industry News: Christmas Club Account: How It Works and a Better Way to Save
         </a>
         
-        <a href="industry-news-jefferson-fisher-has-the-secret-to-getting-along-be-411964.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #411964. Industry News: Jefferson Fisher Has The Secret to Getting Along Better With Absolutely Everyone
+        <a href="industry-news-8-types-of-christmas-trees-to-know-before-you-buy-f-423436.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #423436. Industry News: 8 Types of Christmas Trees to Know Before You Buy – From the Most Fragrant to the Longest-Lasting
         </a>
         
-        <a href="industry-news-making-mrna-vaccines-look-young-can-trick-older-imm-410112.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #410112. Industry News: Making mRNA vaccines look 'young' can trick older immune systems into working better
+        <a href="industry-news-children-who-visit-parks-weekly-may-have-better-men-421787.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #421787. Industry News: Children who visit parks weekly may have better mental health
         </a>
         
     </div>
