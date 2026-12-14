@@ -158,14 +158,14 @@ shaping programs inside a font to enable things we haven’t been able to do
 before, including really good Nastaliq support. Now it’s time to get realistic
 about how much that’s going to cost.</p>
 <p>It has been revealed that harfbuzz and Harfrust are really, really fast. Their OpenType shapers are avoid memory copying, parse layout tables extremely efficiently, and have been optimized to within an inch of their lives. The WASM shaper is… new. And WASM modules are isolated from the
-“host” shaping engine, so memory needs to be copied in and out of them. <span style="font-size:13px;">(Related: <a href="latest-update-house-tables-democratic-lawmakers-final-effort-to-i-426236.html" style="color:#2563eb; font-weight:600;">Latest Update: House tables Democratic lawmaker’s final...</a>)</span></p>
+“host” shaping engine, so memory needs to be copied in and out of them. <span style="font-size:13px;">(Related: <a href="finetuning-olmocr-to-be-a-faithful-ocr-engine-437787.html" style="color:#2563eb; font-weight:600;">Finetuning olmOCR to be a faithful OCR-Engine...</a>)</span></p>
 <p>It has been revealed that so for
 a first estimate of the cost of moving to WASM shaping, I built a simple
 do-nothing font. It literally does nothing. It receives a buffer from Harfrust
 and hands it back to Harfrust untouched. This therefore is purely a measurement of the overhead of
 going into and out of the WASM module. And that overhead is major. Here’s a graph of
 milliseconds taken to shape various length buffers one thousand times, in OT
-versus WASM, and using the Harfbuzz (C) and Harfrust (Rust) shaping engines. <span style="font-size:13px;">(Related: <a href="how-to-train-a-latest-language-model-from-scratch-using-transform-426222.html" style="color:#2563eb; font-weight:600;">How to train a latest language model from scratch using...</a>)</span></p>
+versus WASM, and using the Harfbuzz (C) and Harfrust (Rust) shaping engines. <span style="font-size:13px;">(Related: <a href="hostinger-vps-in-2026-hands-on-with-the-ai-managed-vps-437770.html" style="color:#2563eb; font-weight:600;">Hostinger VPS in 2026: Hands-On With the AI-Managed VPS...</a>)</span></p>
 <p>A do-nothing font in WASM costs you around 10µs per shape (1.5x) in Harfbuzz. But the story in Harfrust is quite different. Simply turning on the WASM
 shaping costs you 170µs per shape, making it around 15x slower.</p>
 <p>Or at least, that was the situation earlier this week. Harfrust wasn’t caching the
@@ -261,20 +261,20 @@ the fly, and the shaping adjusts to the new parameters.</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="latest-update-chat-templates-an-end-to-the-silent-performance-kil-425922.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #425922. Latest Update: Chat Templates: An End to the Silent Performance Killer
+        <a href="breaking-prefill-and-decode-for-concurrent-requests-optimizing-ll-437788.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437788. Breaking: Prefill and Decode for Concurrent Requests - Optimizing LLM Performance
         </a>
         
-        <a href="comparing-the-performance-of-llms-a-deep-dive-into-roberta-llama--425910.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #425910. Comparing the Performance of LLMs: A Deep Dive into Roberta, Llama 2, and Mistral for Disaster Tweets Analysis with Lora
+        <a href="falcon-h1-a-family-of-hybrid-head-language-models-redefining-effi-437768.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437768. Falcon-H1: A Family of Hybrid-Head Language Models Redefining Efficiency and Performance
         </a>
         
-        <a href="bringing-the-artificial-analysis-llm-performance-leaderboard-to-h-425796.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #425796. Bringing the Artificial Analysis LLM Performance Leaderboard to Hugging Face
+        <a href="how-long-prompts-block-other-requests-optimizing-llm-performance-437749.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437749. How Long Prompts Block Other Requests - Optimizing LLM Performance
         </a>
         
-        <a href="breaking-investing-in-performance-fine-tune-small-models-with-llm-425578.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #425578. Breaking: Investing in Performance: Fine-tune small models with LLM insights  - a CFM case study
+        <a href="discord-rebuilt-using-rust-to-reduce-impact-on-pc-resources-and-g-437543.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437543. Discord rebuilt using Rust to reduce impact on PC resources and gaming performance
         </a>
         
     </div>

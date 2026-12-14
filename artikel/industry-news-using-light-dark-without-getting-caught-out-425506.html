@@ -150,11 +150,11 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-425506">I honestly hadn’t thought about “getting caught” by light-dark() — particularly when leaning heavily on it for this site — but Martin Underhill explains:.</p>
-<p>Sources indicate that without fallbacks, browsers that don’t support light-dark()typically use black text on a white background in Light Mode, and white text on a dark grey background in Dark Mode. They’re not the exact colours I’d want, but my website looks fine. <span style="font-size:13px;">(Related: <a href="house-ethics-cases-could-end-without-answers-as-lawmakers-leave-o-426229.html" style="color:#2563eb; font-weight:600;">House ethics cases could end without answers as lawmake...</a>)</span></p>
+<p>Sources indicate that without fallbacks, browsers that don’t support light-dark()typically use black text on a white background in Light Mode, and white text on a dark grey background in Dark Mode. They’re not the exact colours I’d want, but my website looks fine.</p>
 <p>Again, it’s risky, so test thoroughly.</p>
-<p>Like Martin, I initially began implementing color themes based on media queries sniffing out user preferences. But it became super cumbersome to write prefers-color-scheme time and again. I mean, totally DX-world problems. I also remembered the piece Sara Joy wrote with us a while back encouraging a jump into the light-dark() waters and thought it’d be nice to take that advice. <span style="font-size:13px;">(Related: <a href="house-votes-to-ban-lawmakers-and-top-federal-officials-from-buyin-426233.html" style="color:#2563eb; font-weight:600;">House votes to ban lawmakers and top federal officials ...</a>)</span></p>
-<p>Sources indicate that doing that, I ran into another DX annoyance: writing two color values for each light-dark(). CSS variables help, of course, but even then it exhausted me. That notes something more about me than the feature, but I digress. So, I took Martin’s process one step further to abstract all the things:.</p>
-<p>In a recent development, very nice, at least for my penchant for laziness. But I ran into another matter because sometimes text needs to go the other direction. Keep abstracting. I could define the background variable which is normally the contrast to text:.</p>
+<p>Like Martin, I initially began implementing color themes based on media queries sniffing out user preferences. But it became super cumbersome to write prefers-color-scheme time and again. I mean, totally DX-world problems. I also remembered the piece Sara Joy wrote with us a while back encouraging a jump into the light-dark() waters and thought it’d be nice to take that advice.</p>
+<p>Sources indicate that doing that, I ran into another DX annoyance: writing two color values for each light-dark(). CSS variables help, of course, but even then it exhausted me. That notes something more about me than the feature, but I digress. So, I took Martin’s process one step further to abstract all the things:. <span style="font-size:13px;">(Related: <a href="industry-news-17-reasons-why-gradio-isnt-just-another-ui-library-437789.html" style="color:#2563eb; font-weight:600;">Industry News: 17 Reasons Why Gradio Isn't Just Another...</a>)</span></p>
+<p>In a recent development, very nice, at least for my penchant for laziness. But I ran into another matter because sometimes text needs to go the other direction. Keep abstracting. I could define the background variable which is normally the contrast to text:. <span style="font-size:13px;">(Related: <a href="tech-report-ai-for-game-development-creating-a-farming-game-in-5--437797.html" style="color:#2563eb; font-weight:600;">Tech Report: AI for Game Development: Creating a Farmin...</a>)</span></p>
 <p>Works, but using a helper called “surface” on a property controlling color bothers me too. I may be lazy, but I’m a little anal with semantics. Hence:.</p>
 <p id="sec-mid-425506">Recent findings suggest that …where “reverse” means it goes the opposite direction of a normal “light-dark” call and the “dark” value is called first. But even that is still too much for my brain to handle because now I’m left with multiple tokens to remember if I want things to be super semantic:.</p>
 <p>So I went with an even more general abstraction:.</p>
@@ -186,20 +186,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="getting-started-with-sentiment-analysis-using-python-426168.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #426168. Getting Started with Sentiment Analysis using Python
+        <a href="industry-news-android-auto-begins-rolling-out-new-look-light-them-437128.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437128. Industry News: Android Auto Begins Rolling Out New Look, Light Theme (with Toggle)
         </a>
         
-        <a href="industry-news-training-stable-diffusion-with-dreambooth-using-dif-426081.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #426081. Industry News: Training Stable Diffusion with Dreambooth using Diffusers
+        <a href="industry-news-how-to-hold-yourself-accountable-without-beating-yo-436072.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #436072. Industry News: How to Hold Yourself Accountable Without Beating Yourself Up
         </a>
         
-        <a href="industry-news-huggy-lingo-using-machine-learning-to-improve-langu-425960.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #425960. Industry News: Huggy Lingo: Using Machine Learning to Improve Language Metadata on the Hugging Face Hub
+        <a href="industry-news-first-look-arcteryxs-new-alpha-sl-harness-is-absurd-435358.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #435358. Industry News: First Look: Arc’teryx’s New Alpha SL Harness is Absurdly Light
         </a>
         
-        <a href="industry-news-how-to-build-conference-talk-slides-with-ai-without-425803.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #425803. Industry News: How to Build Conference Talk Slides With AI Without Looking Generic
+        <a href="claude-and-chatgpt-project-tips-training-ai-agents-to-work-withou-434613.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #434613. Claude and ChatGPT Project Tips, Training AI Agents to Work Without You, and Industry News
         </a>
         
     </div>

@@ -150,11 +150,11 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-425344">In a recent development, an API that had been responding normally suddenly starts timing out. The Pod's memory usage is close to limits.memory, so you suspect memory. But the container has not been OOM-killed and has not restarted. The Pod is still Running.</p>
-<p>One cause is growth in the memory the process allocates for itself (anonymous memory). When anonymous memory approaches the limit, requests can stop returning entirely before any OOM kill happens. I call this state a stall. A stall does not lead to an OOM kill right away.1. <span style="font-size:13px;">(Related: <a href="breaking-democrats-vote-to-limit-committee-chairs-terms-in-nod-to-426232.html" style="color:#2563eb; font-weight:600;">Breaking: Democrats vote to limit committee chairs’ ter...</a>)</span></p>
-<p>It has been revealed that memory usage cannot tell you whether you are in this state, because usage sits near the limit even when nothing is wrong. To tell, look at the number of re-reads from disk and the ratio of anonymous memory to the limit. When a stall begins, re-reads jump from their usual near-zero level. Before that, the anonymous memory ratio keeps climbing above its usual level. <span style="font-size:13px;">(Related: <a href="hugging-face-reads-feb-2021-long-range-transformers-426208.html" style="color:#2563eb; font-weight:600;">Hugging Face Reads, Feb. 2021 - Long-range Transformers...</a>)</span></p>
+<p>One cause is growth in the memory the process allocates for itself (anonymous memory). When anonymous memory approaches the limit, requests can stop returning entirely before any OOM kill happens. I call this state a stall. A stall does not lead to an OOM kill right away.1. <span style="font-size:13px;">(Related: <a href="breaking-prefill-and-decode-for-concurrent-requests-optimizing-ll-437788.html" style="color:#2563eb; font-weight:600;">Breaking: Prefill and Decode for Concurrent Requests - ...</a>)</span></p>
+<p>It has been revealed that memory usage cannot tell you whether you are in this state, because usage sits near the limit even when nothing is wrong. To tell, look at the number of re-reads from disk and the ratio of anonymous memory to the limit. When a stall begins, re-reads jump from their usual near-zero level. Before that, the anonymous memory ratio keeps climbing above its usual level.</p>
 <p>I reproduced this two ways, with anonymous memory growing over time and growing with each request, and confirmed that responses stall before the OOM kill.2.</p>
 <p>Most of a container's memory usage is two kinds of memory, and both count toward the limit.3 One is anonymous memory (anon). The other is the page cache, which holds file contents; this article calls it file pages. File pages hold the contents of files the process has read, and also the code of running programs.</p>
-<p>For a Python web server, the Python interpreter and the code of the shared libraries it has loaded sit in file pages. The process runs this code every time it handles a request.</p>
+<p>For a Python web server, the Python interpreter and the code of the shared libraries it has loaded sit in file pages. The process runs this code every time it handles a request. <span style="font-size:13px;">(Related: <a href="latest-update-how-to-build-an-mcp-server-with-gradio-437782.html" style="color:#2563eb; font-weight:600;">Latest Update: How to Build an MCP Server with Gradio...</a>)</span></p>
 <p>When usage approaches the limit, file pages are the only thing the kernel can discard to make room. Their contents live in files on disk, so a discarded page can be read back from its file when it is needed. Anonymous memory exists only in memory, so it cannot be discarded when swap (writing memory contents out to disk to free memory) is not in use.</p>
 <p>As long as there is room under the limit, the kernel keeps file pages instead of discarding them. So as files are read, usage climbs close to the limit even when anonymous memory is small.</p>
 <p>Sources indicate that once usage reaches the limit, every time the process allocates memory, the kernel discards pages from that container to make room. Discarding pages is called reclaim.</p>
@@ -224,20 +224,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="industry-news-a-hidden-limit-of-space-and-time-could-unlock-elect-425745.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #425745. Industry News: A hidden limit of space and time could unlock electronics 100,000 times faster
+        <a href="tech-report-major-investors-get-ipo-shares-first-ask-your-broker--435712.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #435712. Tech Report: Major Investors Get IPO Shares First – Ask Your Broker or Use a Limit Order
         </a>
         
-        <a href="tech-report-how-much-life-insurance-you-need-for-many-parents-wel-424204.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #424204. Tech Report: How Much Life Insurance You Need – For Many Parents, Well Over 10 Times Income
+        <a href="tech-report-mexicos-never-ending-drug-war-at-20-years-434640.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #434640. Tech Report: Mexico’s never-ending drug war at 20 years
         </a>
         
-        <a href="tech-report-the-life-and-times-of-a-marauding-mountain-lion-423884.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #423884. Tech Report: The Life and Times of a Marauding Mountain Lion
+        <a href="tech-report-glow-in-the-dark-scorpion-found-in-the-atacama-desert-433539.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #433539. Tech Report: Glow-in-the-dark scorpion found in the Atacama Desert is a never-before-seen species
         </a>
         
-        <a href="tech-report-10-times-ted-lasso-totally-nailed-this-whole-parentin-423688.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #423688. Tech Report: 10 Times Ted Lasso Totally Nailed This Whole Parenting Thing
+        <a href="industry-news-this-type-of-bacteria-can-lurk-in-your-baked-goods--433535.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #433535. Industry News: This Type Of Bacteria Can Lurk In Your Baked Goods &amp; Cause Food Poisoning—Here’s How To Spot It
         </a>
         
     </div>

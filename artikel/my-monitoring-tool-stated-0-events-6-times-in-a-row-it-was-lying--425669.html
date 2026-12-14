@@ -150,9 +150,9 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-425669">Stay up to date with AI tools, model releases, and developer workflows that matter.</p>
-<p>Industry observers note that weekly. Free. One click to leave. <span style="font-size:13px;">(Related: <a href="house-ethics-cases-could-end-without-answers-as-lawmakers-leave-o-426229.html" style="color:#2563eb; font-weight:600;">House ethics cases could end without answers as lawmake...</a>)</span></p>
-<p>In a recent development, 7 Day Free Trial. Cancel Anytime.</p>
-<p>According to recent reports, in an earlier piece, I wrote about building an open-source tool that automates SOC 2 evidence collection from AWS and GitHub for small teams who can't afford Vanta or Drata. That version had two collectors, a dashboard, and real validated results, including a genuine bug in the GitHub collector that only indicated up when testing against a personal account instead of an org. <span style="font-size:13px;">(Related: <a href="building-the-next-generation-of-multimodal-ai-experiences-with-fa-426223.html" style="color:#2563eb; font-weight:600;">Building the next generation of multimodal AI experienc...</a>)</span></p>
+<p>Industry observers note that weekly. Free. One click to leave. <span style="font-size:13px;">(Related: <a href="industry-news-fine-tune-xlsr-wav2vec2-for-low-resource-asr-with-t-437802.html" style="color:#2563eb; font-weight:600;">Industry News: Fine-Tune XLSR-Wav2Vec2 for low-resource...</a>)</span></p>
+<p>In a recent development, 7 Day Free Trial. Cancel Anytime. <span style="font-size:13px;">(Related: <a href="tech-report-ai-for-game-development-creating-a-farming-game-in-5--437797.html" style="color:#2563eb; font-weight:600;">Tech Report: AI for Game Development: Creating a Farmin...</a>)</span></p>
+<p>According to recent reports, in an earlier piece, I wrote about building an open-source tool that automates SOC 2 evidence collection from AWS and GitHub for small teams who can't afford Vanta or Drata. That version had two collectors, a dashboard, and real validated results, including a genuine bug in the GitHub collector that only indicated up when testing against a personal account instead of an org.</p>
 <p>Sources indicate that since then I've added four things: continuous monitoring, AI-assisted remediation guidance, broader compliance-criteria coverage, and a real test suite with CI. This piece is about a second bug I found while building those, one considerably more dangerous than the first, and the design decisions that came out of fixing it.</p>
 <p>It has been revealed that continuous monitoring works by polling AWS CloudTrail for activity relevant to the tool's compliance checks, then triggering a targeted re-check only when something actually happened. I tested it by deleting a test IAM user and watching the dashboard. It should have caught the DeleteUser event on the next poll.</p>
 <p>My first reaction was that it was broken. The useful part wasn't that reaction; it was not stopping there. I checked whether the event had actually occurred, then checked the permissions on the IAM user running the tool. It didn't have CloudTrail:LookupEvents, so every lookup_events call was throwing an AccessDeniedClientError.</p>
@@ -212,20 +212,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="industry-news-a-hidden-limit-of-space-and-time-could-unlock-elect-425745.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #425745. Industry News: A hidden limit of space and time could unlock electronics 100,000 times faster
+        <a href="real-time-ai-sound-generation-on-arm-a-personal-tool-for-creative-437759.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437759. Real-Time AI Sound Generation on Arm: A Personal Tool for Creative Freedom
         </a>
         
-        <a href="what-i-do-every-time-i-get-an-irs-notice-425132.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #425132. What I do every time I get an IRS notice
+        <a href="what-i-do-every-time-i-get-an-irs-notice-436671.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #436671. What I do every time I get an IRS notice
         </a>
         
-        <a href="tech-report-from-climbs-to-time-trials-we-rounded-up-the-ironman--424398.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #424398. Tech Report: From Climbs to Time Trials: We Rounded Up the Ironman Races Tailored for Every Type of Cyclist
+        <a href="breaking-from-climbs-to-time-trials-we-rounded-up-the-ironman-rac-435989.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #435989. Breaking: From Climbs to Time Trials: We Rounded Up the Ironman Races Tailored for Every Type of Cyclist
         </a>
         
-        <a href="tool-sharpening-101-how-to-get-every-garden-blade-ready-for-winte-423458.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #423458. Tool Sharpening 101: How to Get Every Garden Blade Ready for Winter
+        <a href="tool-sharpening-101-how-to-get-every-garden-blade-ready-for-winte-435157.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #435157. Tool Sharpening 101: How to Get Every Garden Blade Ready for Winter
         </a>
         
     </div>

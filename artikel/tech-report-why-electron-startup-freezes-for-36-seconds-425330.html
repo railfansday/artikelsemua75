@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-425330">📝 Originally published (in Japanese) at forge.workstyle.tech.</p>
-<p>Recent findings suggest that TL;DR The Electron avatar app froze for up to 3.6 seconds during startup. Two windows were preparing the embedded model and intent samples at the same time. Managing preparation state in main lets one window compute while the other waits for completion. <span style="font-size:13px;">(Related: <a href="house-votes-to-ban-lawmakers-and-top-federal-officials-from-buyin-426233.html" style="color:#2563eb; font-weight:600;">House votes to ban lawmakers and top federal officials ...</a>)</span></p>
-<p>In the Electron app, the avatar screen could freeze for up to 3.6 seconds at startup. The cause was that two windows were simultaneously preparing the embedded model and intent classification samples. I moved preparation state management to the main process so that one window performs the computation while the other waits for it to finish. <span style="font-size:13px;">(Related: <a href="house-ethics-cases-could-end-without-answers-as-lawmakers-leave-o-426229.html" style="color:#2563eb; font-weight:600;">House ethics cases could end without answers as lawmake...</a>)</span></p>
+<p>Recent findings suggest that TL;DR The Electron avatar app froze for up to 3.6 seconds during startup. Two windows were preparing the embedded model and intent samples at the same time. Managing preparation state in main lets one window compute while the other waits for completion. <span style="font-size:13px;">(Related: <a href="breaking-improving-hugging-face-model-access-for-kaggle-customers-437776.html" style="color:#2563eb; font-weight:600;">Breaking: Improving Hugging Face Model Access for Kaggl...</a>)</span></p>
+<p>In the Electron app, the avatar screen could freeze for up to 3.6 seconds at startup. The cause was that two windows were simultaneously preparing the embedded model and intent classification samples. I moved preparation state management to the main process so that one window performs the computation while the other waits for it to finish. <span style="font-size:13px;">(Related: <a href="latest-update-the-transformers-library-standardizing-model-defini-437775.html" style="color:#2563eb; font-weight:600;">Latest Update: The Transformers Library: standardizing ...</a>)</span></p>
 <p>It has been revealed that in the first request, the measured time from typing the request to hearing a response was 19 seconds. Of that, 14.1 seconds elapsed between receiving the request and finishing the intent-classification setup. The remaining time was 3 seconds to embed the question and determine the route, then 2 seconds before speech began after the decision.</p>
 <p>During setup, we load the embedding model (the model that computes representations of questions and examples) and compute the examples used for intent classification (the process that decides how to handle a request). These include examples for demonstrations, screen interactions, and tools. Previously, we processed the examples one at a time, so the first request could not proceed until setup was complete.</p>
 <p>Industry observers note that so I changed the system to start setup before a request arrives. This eliminated the wait during the first request, but it didn’t make the setup itself any faster. It just moved the wait to startup.</p>
@@ -190,20 +190,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="defense-tech-startup-funding-triples-in-2026-surging-past-last-ye-420636.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #420636. Defense Tech Startup Funding Triples In 2026, Surging Past Last Year’s Record Level
+        <a href="why-ai-startup-veylan-sees-marketing-tech-becoming-the-latest-ent-434594.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #434594. Why AI Startup Veylan Sees Marketing Tech Becoming The Latest Enterprise Harness (Whatever That Means)
         </a>
         
-        <a href="the-tech-no-excuses-fund-is-offering-up-to-100k-in-equity-free-st-413623.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #413623. The .tech No Excuses Fund Is Offering Up to $100K in Equity-Free Startup Grants
+        <a href="tech-report-grubhub-co-founders-ai-native-food-ordering-startup-b-432294.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #432294. Tech Report: Grubhub co-founder’s AI-native food-ordering startup Bites raises $6M
         </a>
         
-        <a href="tech-report-fbi-director-kash-patel-makes-rare-unannounced-trip-t-426235.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #426235. Tech Report: FBI Director Kash Patel makes rare, unannounced trip to Russia
+        <a href="defense-tech-startup-funding-triples-in-2026-surging-past-last-ye-432261.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #432261. Defense Tech Startup Funding Triples In 2026, Surging Past Last Year’s Record Level
         </a>
         
-        <a href="tech-report-how-a-fight-between-republicans-makes-this-potential--426228.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #426228. Tech Report: How a fight between Republicans makes this potential shutdown unique
+        <a href="tech-report-gg-no-re-hacker-nets-52-million-from-solana-protocol--431888.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #431888. Tech Report: ‘gg no re’: Hacker nets $5.2 million from Solana protocol Hylo in 12 seconds
         </a>
         
     </div>

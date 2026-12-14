@@ -153,12 +153,12 @@
 <p>The formula for an isolated USDⓈ-M position is short:.</p>
 <p>L is leverage, Q is quantity, MMR is the maintenance margin rate, and cum is the tier's cumulative maintenance amount. Leverage sets the gross room; the MMR takes a slice of what is left. At 20x the slice is not cosmetic.</p>
 <p>0.40% is the number in every tutorial, and it is BTC's and ETH's first-tier rate. It is not the exchange's rate. Read from Binance's public bracket endpoint today:.</p>
-<p>Same 20x, same isolated mode, and 0.24 percentage points between BTC and DOGE. Put a 4.5% stop on both trades: the BTC position is closed by its stop, the DOGE position is closed by the liquidation engine first, at 4.38%, because the stop sits beyond the point where equity reaches maintenance margin. <span style="font-size:13px;">(Related: <a href="tech-report-how-a-fight-between-republicans-makes-this-potential--426228.html" style="color:#2563eb; font-weight:600;">Tech Report: How a fight between Republicans makes this...</a>)</span></p>
+<p>Same 20x, same isolated mode, and 0.24 percentage points between BTC and DOGE. Put a 4.5% stop on both trades: the BTC position is closed by its stop, the DOGE position is closed by the liquidation engine first, at 4.38%, because the stop sits beyond the point where equity reaches maintenance margin. <span style="font-size:13px;">(Related: <a href="finetuning-olmocr-to-be-a-faithful-ocr-engine-437787.html" style="color:#2563eb; font-weight:600;">Finetuning olmOCR to be a faithful OCR-Engine...</a>)</span></p>
 <p>It has been revealed that the leverage that still keeps the stop in front of the liquidation is 1 / (d + MMR * (1 - d)), with d the stop distance. For a 4.5% stop that is 20.48x on BTC and 19.53x on DOGE. One whole turn of leverage, decided by a table.</p>
 <p>Sources indicate that each symbol's MMR rises in tiers as notional grows, and the naive implementation recomputes the liquidation price with only the upcoming MMR. That creates a fake cliff. The exchange publishes a cumulative amount per tier precisely so this does not happen:.</p>
-<p>Total maintenance is notional * MMR - cum, which is continuous across a boundary. A BTC long of exactly 4 BTC from 75,000 sits on the first cap with $300,000 of notional. At 50x, in tier 1:. <span style="font-size:13px;">(Related: <a href="stop-treating-agents-as-one-off-projects-and-start-running-them-a-426224.html" style="color:#2563eb; font-weight:600;">Stop treating agents as one-off projects and start runn...</a>)</span></p>
+<p>Total maintenance is notional * MMR - cum, which is continuous across a boundary. A BTC long of exactly 4 BTC from 75,000 sits on the first cap with $300,000 of notional. At 50x, in tier 1:.</p>
 <p>One satoshi larger, in tier 2 with the 0.50% rate and the $300 offset:.</p>
-<p id="sec-mid-425317">In a recent development, the liquidation price moved by $1.21 — outward, not inward — while the MMR column rose 25%. DOGE's boundary does the same at 20x: $80,000 of notional liquidates at 0.305989 in tier 1 and 0.305939 in tier 2, five thousandths of a cent apart.</p>
+<p id="sec-mid-425317">In a recent development, the liquidation price moved by $1.21 — outward, not inward — while the MMR column rose 25%. DOGE's boundary does the same at 20x: $80,000 of notional liquidates at 0.305989 in tier 1 and 0.305939 in tier 2, five thousandths of a cent apart. <span style="font-size:13px;">(Related: <a href="tech-report-ai-for-game-development-creating-a-farming-game-in-5--437797.html" style="color:#2563eb; font-weight:600;">Tech Report: AI for Game Development: Creating a Farmin...</a>)</span></p>
 <p>So if your implementation highlights a jump when a position crosses a cap, it is missing cum, not discovering a risk.</p>
 <p>Industry observers note that the tier's maxOpenPosLeverage is the number the platform actually enforces. BTC is 150x under $300,000 of notional and 100x just above it; DOGE is 75x and then 50x. A position sized at 120x and pushed over the cap is not warned — the order is refused, or the leverage has to come down before it opens.</p>
 <p>BNB makes the point sharply: its first tier ends at $10,000 of notional, which on a $5,000 account is a 2x position. Nearly every real BNB futures position lives in the 0.60% second tier with a 50x ceiling, so quoting "BNB is 0.50%" describes a position most traders never hold.</p>
@@ -190,20 +190,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="three-readings-of-one-printf-argument-and-the-two-the-shell-had-w-413605.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #413605. Three readings of one printf argument, and the two the shell had wrong
+        <a href="breaking-margaritaville-at-sea-unwraps-buy-one-get-three-guests-f-433277.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #433277. Breaking: Margaritaville at Sea Unwraps Buy-One-Get-Three-Guests-Free Offer
         </a>
         
-        <a href="interactively-explore-your-huggingface-dataset-with-one-line-of-c-425913.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #425913. Interactively explore your Huggingface dataset with one line of code
+        <a href="5-things-most-developers-get-wrong-when-turning-images-into-html-437753.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437753. 5 Things Most Developers Get Wrong When Turning Images into HTML
         </a>
         
-        <a href="scrambled-eggs-get-a-major-protein-flavor-boost-with-one-tinned-i-425327.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #425327. Scrambled Eggs Get A Major Protein & Flavor Boost With One Tinned Ingredient
+        <a href="latest-update-i-run-a-one-person-company-with-ai-heres-where-i-dr-436882.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #436882. Latest Update: I Run a One-Person Company With AI. Here's Where I Draw the Line.
         </a>
         
-        <a href="the-rewind-get-caught-up-on-one-of-the-craziest-weeks-of-camera-d-424782.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #424782. The rewind: Get caught up on one of the craziest weeks of camera debuts this year
+        <a href="the-rewind-get-caught-up-on-one-of-the-craziest-weeks-of-camera-l-436359.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #436359. The rewind: Get caught up on one of the craziest weeks of camera launches this year
         </a>
         
     </div>

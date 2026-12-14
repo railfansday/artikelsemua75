@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopify storefront widget talks to Supabase over https and wss, so declare both hosts or the console will tell on you</title>
+    <meta name="description" content="This article was drafted with AI help and reviewed by the author. A common way to build a Shopify storefront feature today has three parts. A theme app ext">
+    <meta name="keywords" content="shopify, storefront, next, docs, supabase, theme, apps, through">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/your-shopify-storefront-widget-talks-to-supabase-over-https-and-w-436824.html">
+    
+    <meta property="og:title" content="Your Shopify storefront widget talks to Supabase over https and wss, so declare both hosts or the console will tell on you">
+    <meta property="og:description" content="This article was drafted with AI help and reviewed by the author. A common way to build a Shopify storefront feature today has three parts. A theme app ext">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frhta1olayqked9gm1cxe.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/your-shopify-storefront-widget-talks-to-supabase-over-https-and-w-436824.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Your Shopify storefront widget talks to Supabase over https and wss, so declare both hosts or the console will tell on you">
+    <meta name="twitter:description" content="This article was drafted with AI help and reviewed by the author. A common way to build a Shopify storefront feature today has three parts. A theme app ext">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frhta1olayqked9gm1cxe.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Your Shopify storefront widget talks to Supabase over https and wss, so declare both hosts or the console will", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frhta1olayqked9gm1cxe.png"], "datePublished": "2026-12-14T12:00:07", "dateModified": "2026-12-14T12:11:14.353525", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/your-shopify-storefront-widget-talks-to-supabase-over-https-and-w-436824.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Your Shopify storefront widget talks to Supabase over https and wss, so declare ?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Your Shopify storefront widget talks to Supabase over https ' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Your Shopify storefront widget talks to Supabase over https and wss, so declare both hosts or the console will tell on you</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 14 Dec 2026 &bull; ⏱️ 3 min read (642 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>This article was drafted with AI help and reviewed by the author.</li><li style='margin-bottom:6px;'>A common way to build a Shopify storefront feature today has three parts.</li><li style='margin-bottom:6px;'>Shopify now wants those servers listed.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-436824"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-436824"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-436824"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Your Shopify storefront widget talks to Supabase over https and wss, so declare both hosts or the console will tell on you" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frhta1olayqked9gm1cxe.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-436824">This article was drafted with AI help and reviewed by the author.</p>
+<p>A common way to build a Shopify storefront feature today has three parts. A theme app extension on the front. A Next.js app for the API and admin pages. Supabase for data, auth, storage and live updates. It is a comfortable stack. It also means the widget on the product page may call three or four different servers. <span style="font-size:13px;">(Related: <a href="latest-update-how-to-build-an-mcp-server-with-gradio-437782.html" style="color:#2563eb; font-weight:600;">Latest Update: How to Build an MCP Server with Gradio...</a>)</span></p>
+<p>Shopify now wants those servers listed. Its network access docs set 8 December 2026 as the start date. The rule covers public apps, and custom apps that sit on stores belonging to another organization. It bites when storefront code arrives through theme app extension blocks or embeds, script tags or an app proxy. Holding the theme write permission, or a web pixel with open pixel write access, also counts. <span style="font-size:13px;">(Related: <a href="industry-news-17-reasons-why-gradio-isnt-just-another-ui-library-437789.html" style="color:#2563eb; font-weight:600;">Industry News: 17 Reasons Why Gradio Isn't Just Another...</a>)</span></p>
+<p>This post walks through that list for a Supabase and Next.js widget. Shopify and Supabase behaviour is cited from their own docs, listed at the bottom. The app, hosts and project names are invented.</p>
+<p>An invented "back in stock" block on the product page. It does four things.</p>
+<p>Some of those need an entry in the declaration. Some don't.</p>
+<p>Shopify's declaration has two lists in the app's configuration file. One is for servers the storefront code fetches files from or calls. The other, optional, is for hosts the app links shoppers to. Here is how each part of the example sorts out.</p>
+<p id="sec-mid-436824">Item 4 is the one teams miss. The reads work, the waitlist works, and the counter quietly stays frozen.</p>
+<p>Shopify also indicates to leave out your app proxy URL, because the store serves app proxy pages from its own domain. If the waitlist call goes through an app proxy instead of straight to the Next.js host, item 3 drops off the list. The Next.js app still receives the request, behind Shopify.</p>
+<p>It has been revealed that that doesn't help with the live counter. Proposal on keeping the wss entry if you want live updates on the storefront.</p>
+<p>In a recent development, some widgets only use Shopify's own data and files. Shopify's docs say to declare an empty sources list in that case, rather than leaving the section out. Apps that only write store content, for example metafields or product data, are exempt.</p>
+<p>In a recent development, shopify's docs describe a test path with Shopify CLI and a dev store that has a network access testing preview switched on. Three details from the docs decide whether the test means anything.</p>
+<p>Shopify notes that the preview is still under development. The deploy step checks the lists again and rejects entries that break its rules.</p>
+<p>According to recent reports, the declaration is one of several Shopify changes landing around 1 January, next to token and allowlist rules for custom apps. For the full set and how to work through them app by app, here is a guide to the Shopify app security deadlines as further reading.</p>
+<p id="sec-end-436824">Run 3 in your log is the most valuable line here: a clean console in the theme editor preview that proves nothing, because Shopify doesn't add its policy there. That's the exact shape of bug that survives testing — not a failed check, but a check that was never actually run. The host-by-host list gives a concrete way to guard against it: pull every origin from the Network tab on the real storefront URL, then diff that set against the declared lists, instead of relying on console warnings appearing. That diff would have caught the wss entry in Run 1 before the counter froze. One thing I'd want to know before 1 January: when the deploy step re-checks the lists, does a missing host block the deploy, or only warn — because a warning at deploy time is just Run 3 with extra steps?</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/hasnan_khan_dev_0/your-shopify-storefront-widget-talks-to-supabase-over-https-and-wss-so-declare-both-hosts-or-the-1jf7" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-dad-turns-raspberry-pi-into-3d-printed-vinyl-themed-437499.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437499. Latest Update: Dad turns Raspberry Pi into 3D-printed vinyl-themed retro gaming console; games load via NFC
+        </a>
+        
+        <a href="breaking-billionaire-ai-mogul-dario-amodei-notes-he-talks-to-his--437483.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437483. Breaking: Billionaire AI mogul Dario Amodei notes he talks to his horse when making massive decisions
+        </a>
+        
+        <a href="latest-update-declare-ai-agent-workloads-once-and-run-them-from-y-437164.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437164. Latest Update: Declare AI agent workloads once and run them from your laptop to Kubernetes with AX
+        </a>
+        
+        <a href="breaking-eva-bench-goes-multilingual-what-english-scores-dont-tel-436913.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #436913. Breaking: EVA-Bench Goes Multilingual: What English Scores Don't Tell You
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

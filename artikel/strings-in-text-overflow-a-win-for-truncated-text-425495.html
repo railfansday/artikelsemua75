@@ -150,14 +150,14 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-425495">Chrome 157 implemented text-overflow:  following Firefox 9, which was released in, uhhh… 2011. Safari 27.3 Beta has also shipped it, so we can expect it to be Baseline soon.</p>
-<p>In a recent development, but what does text-overflow:  do, exactly? Well, text-overflow: ellipsis adds an ellipsis (…) to the end of the line box, replacing however many characters it takes up. This is unlike text-overflow: clip (the default value), which adds nothing.</p>
-<p>First, the text must overflow a block container in its inline direction. That’s why I’ve declared inline-size: 170px in that last example, which, assuming that the writing-mode computes to horizontal-tb, determines the width. <span style="font-size:13px;">(Related: <a href="block-sparse-matrices-for-smaller-and-faster-language-models-426219.html" style="color:#2563eb; font-weight:600;">Block Sparse Matrices for Smaller and Faster Language M...</a>)</span></p>
+<p>In a recent development, but what does text-overflow:  do, exactly? Well, text-overflow: ellipsis adds an ellipsis (…) to the end of the line box, replacing however many characters it takes up. This is unlike text-overflow: clip (the default value), which adds nothing. <span style="font-size:13px;">(Related: <a href="tech-report-ai-for-game-development-creating-a-farming-game-in-5--437797.html" style="color:#2563eb; font-weight:600;">Tech Report: AI for Game Development: Creating a Farmin...</a>)</span></p>
+<p>First, the text must overflow a block container in its inline direction. That’s why I’ve declared inline-size: 170px in that last example, which, assuming that the writing-mode computes to horizontal-tb, determines the width.</p>
 <p>Recent findings suggest that next, white-space: nowrap prevents text wrapping, causing overflow whenever there’s no room for the text in the inline direction. Yes, this means that text-overflow is for single-line text (for multi-line text, you want line-clamp).</p>
 <p>The overflow must be set to anything but visible.</p>
-<p>And finally, text-overflow: "—" adds an em dash (—) to the end of the line box while truncating however many characters it takes up. <span style="font-size:13px;">(Related: <a href="house-votes-to-ban-lawmakers-and-top-federal-officials-from-buyin-426233.html" style="color:#2563eb; font-weight:600;">House votes to ban lawmakers and top federal officials ...</a>)</span></p>
+<p>And finally, text-overflow: "—" adds an em dash (—) to the end of the line box while truncating however many characters it takes up.</p>
 <p>Note that the string can be blank (text-overflow: ""). This truncates any overflowing characters without replacing them, unlike the default text-overflow: clip, which can leave fractional characters behind.</p>
 <p>According to recent reports, the key is making it obvious that the text is truncated. We can, again, use an em dash as they’re are typically for interruptions and abrupt cut-offs of dialogue.</p>
-<p>Industry observers note that there’s text-overflow: "…", but this is pretty much the same thing as text-overflow: ellipsis. However, […] can be used to truncate quotes while signaling that it’s an editorial omission or design decision, not the end of the quoted text. If we want it to be clickable, something akin to [read more] (with the square brackets looking like a makeshift button) is a common format. However, the text-overflow string isn’t clickable, and since square brackets already mean something, I don’t recommend this format.</p>
+<p>Industry observers note that there’s text-overflow: "…", but this is pretty much the same thing as text-overflow: ellipsis. However, […] can be used to truncate quotes while signaling that it’s an editorial omission or design decision, not the end of the quoted text. If we want it to be clickable, something akin to [read more] (with the square brackets looking like a makeshift button) is a common format. However, the text-overflow string isn’t clickable, and since square brackets already mean something, I don’t recommend this format. <span style="font-size:13px;">(Related: <a href="industry-news-fine-tune-xlsr-wav2vec2-for-low-resource-asr-with-t-437802.html" style="color:#2563eb; font-weight:600;">Industry News: Fine-Tune XLSR-Wav2Vec2 for low-resource...</a>)</span></p>
 <p>Other common bracketed interpolations include [truncated], [sic], [snip], and [excerpt], so text-overflow:  lends itself to more use cases than you might think.</p>
 <p id="sec-mid-425495">Carets (▾) and chevrons (⌄) (yes, they’re strings) suggest expandability, but again, the text-overflow string isn’t clickable, so we can’t use it to unclip the overflowing text. However, we can make the element itself respond to :hover (or something):.</p>
 <p>In a recent development, it’s not animatable, though. Sorry, not even @starting-style.</p>
@@ -192,20 +192,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="how-to-generate-text-using-different-decoding-methods-for-languag-426221.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #426221. How to generate text: using different decoding methods for language generation with Transformers
+        <a href="textquests-how-good-are-llms-at-text-based-video-games-437703.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437703. TextQuests: How Good are LLMs at Text-Based Video Games?
         </a>
         
-        <a href="guiding-text-generation-with-constrained-beam-search-in-transform-426165.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #426165. Guiding Text Generation with Constrained Beam Search in 🤗 Transformers
+        <a href="the-muse-charm-doesnt-need-to-replace-your-phone-to-be-a-win-for--437563.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437563. The Muse Charm doesn’t need to replace your phone to be a win for Meta
         </a>
         
-        <a href="tech-report-faster-text-generation-with-tensorflow-and-xla-426117.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #426117. Tech Report: Faster Text Generation with TensorFlow and XLA
+        <a href="training-design-for-text-to-image-models-lessons-from-ablations-437525.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437525. Training Design for Text-to-Image Models: Lessons from Ablations
         </a>
         
-        <a href="latest-update-mteb-massive-text-embedding-benchmark-426086.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #426086. Latest Update: MTEB: Massive Text Embedding Benchmark
+        <a href="prx-part-3-training-a-text-to-image-model-in-24h-437487.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437487. PRX Part 3 — Training a Text-to-Image Model in 24h!
         </a>
         
     </div>

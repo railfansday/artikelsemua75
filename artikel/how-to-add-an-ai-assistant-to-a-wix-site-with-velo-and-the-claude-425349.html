@@ -151,10 +151,10 @@
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-425349">Industry observers note that an AI assistant can answer the questions visitors ask most, such as prices, opening hours or what a service includes, without them waiting for an email reply. This guide adds one to a Wix site with Velo and the Claude API. The assistant answers only from facts you give it, and the API key never reaches the browser.</p>
 <p>Create an API key in the Claude Console at platform.claude.com. In your Wix dashboard, open Developer Tools → Secrets Manager and save it as ANTHROPIC_API_KEY. Never paste the key into page code: anything in page code can be read by visitors. How to call an external API from Wix Velo explains this pattern in more detail.</p>
-<p>In a recent development, create backend/assistant.web.js. The function takes the visitor’s question, sends it to Claude with your facts, and returns the answer.</p>
-<p>According to recent reports, for a busy site, you can use a cheaper model such as claude-haiku-5-5. If you switch, remove the fallbacks line and the anthropic-beta header, since that model doesn’t support them. <span style="font-size:13px;">(Related: <a href="how-to-train-a-latest-language-model-from-scratch-using-transform-426222.html" style="color:#2563eb; font-weight:600;">How to train a latest language model from scratch using...</a>)</span></p>
+<p>In a recent development, create backend/assistant.web.js. The function takes the visitor’s question, sends it to Claude with your facts, and returns the answer. <span style="font-size:13px;">(Related: <a href="tech-report-ai-for-game-development-creating-a-farming-game-in-5--437797.html" style="color:#2563eb; font-weight:600;">Tech Report: AI for Game Development: Creating a Farmin...</a>)</span></p>
+<p>According to recent reports, for a busy site, you can use a cheaper model such as claude-haiku-5-5. If you switch, remove the fallbacks line and the anthropic-beta header, since that model doesn’t support them. <span style="font-size:13px;">(Related: <a href="breaking-improving-hugging-face-model-access-for-kaggle-customers-437776.html" style="color:#2563eb; font-weight:600;">Breaking: Improving Hugging Face Model Access for Kaggl...</a>)</span></p>
 <p>It has been revealed that add a text input #questionInput, a button #askButton and a text element #answerText. Then in the page code:.</p>
-<p id="sec-mid-425349">Disabling the button while the answer loads stops visitors from sending the same question twice. <span style="font-size:13px;">(Related: <a href="house-votes-to-ban-lawmakers-and-top-federal-officials-from-buyin-426233.html" style="color:#2563eb; font-weight:600;">House votes to ban lawmakers and top federal officials ...</a>)</span></p>
+<p id="sec-mid-425349">Disabling the button while the answer loads stops visitors from sending the same question twice.</p>
 <p>Before you put an assistant on a public site:.</p>
 <p>From here you can add conversation history so visitors can ask follow-up questions, load facts from your CMS instead of hard-coding them (the idea behind RAG), or hand the conversation to a human through email or WhatsApp.</p>
 <p>If you’d like an assistant built for your Wix site, I do AI integration for Wix and custom API integrations.</p>
@@ -182,20 +182,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="how-to-add-idempotency-keys-to-a-nodejs-api-with-postgresql-437671.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437671. How to Add Idempotency Keys to a Node.js API with PostgreSQL
+        </a>
+        
         <a href="how-to-pass-an-api-key-to-a-remote-mcp-server-in-cursor-claude-co-425572.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #425572. How to Pass an API Key to a Remote MCP Server in Cursor, Claude Code and MCP Inspector
         </a>
         
-        <a href="tech-report-how-to-add-idempotency-keys-to-a-nodejs-api-with-post-414500.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #414500. Tech Report: How to Add Idempotency Keys to a Node.js API with PostgreSQL
+        <a href="implementing-mcp-servers-in-python-an-ai-shopping-assistant-with--437713.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437713. Implementing MCP Servers in Python: An AI Shopping Assistant with Gradio
         </a>
         
-        <a href="how-we-sped-up-transformer-inference-100x-for-api-customers-426214.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #426214. How we sped up transformer inference 100x for 🤗 API customers
-        </a>
-        
-        <a href="few-shot-learning-in-practice-gpt-neo-and-the-accelerated-inferen-426198.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #426198. Few-shot learning in practice: GPT-Neo and the 🤗 Accelerated Inference API
+        <a href="generate-images-with-claude-and-hugging-face-437696.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437696. Generate Images with Claude and Hugging Face
         </a>
         
     </div>
