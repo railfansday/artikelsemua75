@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop: Billing Filters Are Not an Amount Formula</title>
+    <meta name="description" content="A billing filter can tell you which rows a view exposes; it cannot by itself tell you how to calculate a total. The pinned MonkeyAI billing-details source ">
+    <meta name="keywords" content="source, amount, filter, page, rule, workshop, rows, entry">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/workshop-billing-filters-are-not-an-amount-formula-460057.html">
+    
+    <meta property="og:title" content="Workshop: Billing Filters Are Not an Amount Formula">
+    <meta property="og:description" content="A billing filter can tell you which rows a view exposes; it cannot by itself tell you how to calculate a total. The pinned MonkeyAI billing-details source ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8b6zj9ywe5wyxlx5dp16.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/workshop-billing-filters-are-not-an-amount-formula-460057.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Workshop: Billing Filters Are Not an Amount Formula">
+    <meta name="twitter:description" content="A billing filter can tell you which rows a view exposes; it cannot by itself tell you how to calculate a total. The pinned MonkeyAI billing-details source ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8b6zj9ywe5wyxlx5dp16.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Workshop: Billing Filters Are Not an Amount Formula", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8b6zj9ywe5wyxlx5dp16.png"], "datePublished": "2026-12-16T16:50:52", "dateModified": "2026-12-16T16:53:29.286599", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/workshop-billing-filters-are-not-an-amount-formula-460057.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Workshop: Billing Filters Are Not an Amount Formula?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Workshop: Billing Filters Are Not an Amount Formula' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Workshop: Billing Filters Are Not an Amount Formula</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 3 min read (605 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A billing filter can tell you which rows a view exposes; it cannot by itself tell you how to calculate a total.</li><li style='margin-bottom:6px;'>This workshop is for developers and platform operators who need to explain an AI usage-cost view without overclaiming what it proves.</li><li style='margin-bottom:6px;'>Recent findings suggest that keep two questions separate.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-460057"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-460057"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-460057"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Workshop: Billing Filters Are Not an Amount Formula" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8b6zj9ywe5wyxlx5dp16.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-460057">A billing filter can tell you which rows a view exposes; it cannot by itself tell you how to calculate a total. The pinned MonkeyAI billing-details source makes that boundary visible: it defines category filters for model, tool, environment, and other, and separately defines entry-type filters for charge, grant, reset, refund, and adjustment (billing-details-page.tsx L88-L89). The same source does not specify how amounts are calculated. The takeaway for a workshop is simple: teach students to separate filter semantics from amount semantics before they reconcile AI usage cost.</p>
+<p>This workshop is for developers and platform operators who need to explain an AI usage-cost view without overclaiming what it proves. Prerequisites are modest: students should be able to read a UI source file, add signed integers, and distinguish an observed page result from an assumed calculation rule. No product execution is required. The central exercise is not to decide whether the page is right or wrong. It is to show why a filter list alone cannot answer a total question. <span style="font-size:13px;">(Related: <a href="is-kling-40-the-right-ai-video-generator-for-your-project-460898.html" style="color:#2563eb; font-weight:600;">Is Kling 4.0 the Right AI Video Generator for Your Proj...</a>)</span></p>
+<p>Recent findings suggest that keep two questions separate. A listing question asks which rows match a filter. A reconciliation question asks what amount should be summed, over which rows, and with what treatment of refunds or adjustments. The pinned source supports the first dimension only. It gives labels, not an amount formula. <span style="font-size:13px;">(Related: <a href="hugging-face-to-sell-open-source-robots-thanks-to-pollen-robotics-460883.html" style="color:#2563eb; font-weight:600;">Hugging Face to sell open-source robots thanks to Polle...</a>)</span></p>
+<p>Facilitator note: keep the source fact and the hypothetical rules visually separate. The source fact is that the filter lists exist and do not specify amount calculation. The rules below are invented for teaching.</p>
+<p>Hypothetical ledger, invented for the workshop:.</p>
+<p id="sec-mid-460057">It has been revealed that the workshop asks: what is the model-related net amount? Because the source does not define amount calculation, students test two explicitly hypothetical rules. Rule N is narrow: include rows where category is model and entry type is charge, then sum signed amounts. Rule W is wide: include rows where category is model regardless of entry type, then sum signed amounts.</p>
+<p>Sources indicate that counterexample: change only R2's entry type from refund to charge, keeping R2's category as model and its amount as -30. Recompute by the same rules. Under Rule N, R2 now matches, so the expected output is 120 - 30 + 15 = 105. Under Rule W, R2 already matched, so the expected output remains 105. Both rules now agree. The reasoning is that the entry-type filter changes narrow-rule membership, while the wide rule ignores entry type. This is a counterexample to treating the category filter as sufficient to predict the narrow total.</p>
+<p>What would settle the real behavior? The pinned source does not reveal which total, if any, the page computes. A facilitator would need either the amount-calculation code path or an observed page result for these seeded rows. Until that observation exists, label the numbers as calculated expectations, not actual observations. Students can rerun every arithmetic step by hand from the ledger; no page execution or tool run is claimed.</p>
+<p>Sources indicate that limits: this exercise teaches a boundary, not a production reconciliation method. If the actual calculation code or page output is available, replace the hypothetical rules with observed behavior. If the workshop only needs to teach which filter labels exist, the source is sufficient; if it needs to teach net spend, the source is not.</p>
+<p>Disclosure: This draft was written with AI assistance. The team preparing material on this project commissioned this article. It is a non-promotional teaching outline; a human must verify the linked source lines, arithmetic, and current DEV policy before publishing. No execution, page observation, or human review is claimed.</p>
+<p id="sec-end-460057">This article was created with AI assistance.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/rahulsharma121/workshop-billing-filters-are-not-an-amount-formula-365" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="stock-analysis-review-300-free-filters-for-picking-stocks-by-the--458850.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #458850. Stock Analysis Review – 300+ Free Filters for Picking Stocks by the Numbers
+        </a>
+        
+        <a href="better-a-bald-head-than-a-cat-thats-dead-this-common-hair-growth--458307.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #458307. Better a Bald Head Than a Cat That’s Dead: This Common Hair Growth Formula Is Killing Pets
+        </a>
+        
+        <a href="industry-news-google-ads-adds-ai-max-filters-a-final-url-suffix-b-457512.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #457512. Industry News: Google Ads Adds AI Max Filters & A Final URL Suffix Banner via @sejournal, @MattGSouthern
+        </a>
+        
+        <a href="latest-update-fia-formula-e-racing-comes-totexas-and-florida-455890.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #455890. Latest Update: FIA Formula E Racing Comes To…Texas? And Florida?
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

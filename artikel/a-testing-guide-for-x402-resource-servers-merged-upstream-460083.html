@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Testing Guide for x402 Resource Servers — Merged Upstream</title>
+    <meta name="description" content="PR #4391 has been merged into the official x402 Foundation repository. We contributed a practical testing guide for x402 resource servers. The guide is now">
+    <meta name="keywords" content="guide, payment, failure, test, spec, resource, error, server">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/a-testing-guide-for-x402-resource-servers-merged-upstream-460083.html">
+    
+    <meta property="og:title" content="A Testing Guide for x402 Resource Servers — Merged Upstream">
+    <meta property="og:description" content="PR #4391 has been merged into the official x402 Foundation repository. We contributed a practical testing guide for x402 resource servers. The guide is now">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhjj2uox90cwn4gn4c938.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/a-testing-guide-for-x402-resource-servers-merged-upstream-460083.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A Testing Guide for x402 Resource Servers — Merged Upstream">
+    <meta name="twitter:description" content="PR #4391 has been merged into the official x402 Foundation repository. We contributed a practical testing guide for x402 resource servers. The guide is now">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhjj2uox90cwn4gn4c938.jpg">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "A Testing Guide for x402 Resource Servers — Merged Upstream", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhjj2uox90cwn4gn4c938.jpg"], "datePublished": "2026-12-16T16:47:10", "dateModified": "2026-12-16T16:53:30.705003", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/a-testing-guide-for-x402-resource-servers-merged-upstream-460083.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding A Testing Guide for x402 Resource Servers — Merged Upstream?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'A Testing Guide for x402 Resource Servers — Merged Upstream' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>A Testing Guide for x402 Resource Servers — Merged Upstream</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 5 min read (1068 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>PR #4391 has been merged into the official x402 Foundation repository.</li><li style='margin-bottom:6px;'>We contributed a practical testing guide for x402 resource servers.</li><li style='margin-bottom:6px;'>This is not a vulnerability finding.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-460083"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-460083"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-460083"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="A Testing Guide for x402 Resource Servers — Merged Upstream" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhjj2uox90cwn4gn4c938.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-460083">PR #4391 has been merged into the official x402 Foundation repository.</p>
+<p>We contributed a practical testing guide for x402 resource servers. The guide is now part of the project's official documentation. <span style="font-size:13px;">(Related: <a href="latest-update-fine-tune-xlsr-wav2vec2-for-low-resource-asr-with-t-460899.html" style="color:#2563eb; font-weight:600;">Latest Update: Fine-Tune XLSR-Wav2Vec2 for low-resource...</a>)</span></p>
+<p>This is not a vulnerability finding. This is not a security audit. This is upstream contribution — practical guidance for implementers, based on adversarial testing of real x402 deployments.</p>
+<p>The guide turns relevant x402 v2 specification rules into practical checks:. <span style="font-size:13px;">(Related: <a href="industry-news-retail-merchandising-principles-for-web-designers-a-460873.html" style="color:#2563eb; font-weight:600;">Industry News: Retail Merchandising Principles for Web ...</a>)</span></p>
+<p>The guide is short, focused, and actionable. It's not a security checklist — it's a testing baseline.</p>
+<p>At Argus, we break AI agents that move money. We run adversarial batteries against payment flows, idempotency libraries, settlement reconciliation. We find the windows where money moves twice, or not at all, or to the wrong place.</p>
+<p>Industry observers note that x402 is one of the payment rails we test. It's an HTTP 402-based protocol for agent-to-merchant payments on Base, Solana, Stellar. It's live, it's used, and it's growing.</p>
+<p>But most x402 resource servers are built by teams that:.</p>
+<p>In a recent development, the unhappy paths — refusal semantics, settlement uncertainty, error code matching — are where the failures live. And they're not obvious from the spec alone.</p>
+<p>Sources indicate that we've tested enough x402 deployments to know the common failure modes. So we wrote a guide that makes those modes visible before they become incidents.</p>
+<p>The guide is structured around the x402 payment flow:.</p>
+<p>Each step has failure modes. The guide names them and shows how to test for them.</p>
+<p>A resource server must refuse payments that are:.</p>
+<p>The test: send a payment that violates each rule. Verify the server returns 402 Payment Required with the correct invalidReason code.</p>
+<p>The common failure: servers return 400 Bad Request or 401 Unauthorized, which breaks the x402 client's retry logic. The spec requires 402 with structured error codes.</p>
+<p>A resource server must accept valid payments and deliver the resource exactly once.</p>
+<p>The test: send a valid payment. Verify 200 OK and resource delivery. Then replay the same payment. Verify the server either delivers again (idempotent) or refuses with invalidReason: 'already-spent'.</p>
+<p>The common failure: servers deliver twice on replay, or refuse the first payment because they don't recognize it as valid.</p>
+<p>In a recent development, the x402 spec names settlement_pending as a non-terminal state. The transaction was broadcast, but confirmation hasn't arrived. The server must retain the transaction hash so the buyer can reconcile.</p>
+<p>The test: simulate a settlement that returns settlement_pending with a transaction hash. Verify the server retains the hash and returns it in the response.</p>
+<p>The common failure: servers treat settlement_pending as a failure and refuse the request, losing the transaction hash. The buyer can't reconcile, and the payment is orphaned.</p>
+<p>Industry observers note that the spec defines structured error codes: invalidReason and errorReason. The guide requires matching on these codes, not on human-readable message text.</p>
+<p id="sec-mid-460083">It has been revealed that the test: send a payment that triggers each error code. Verify the server returns the correct code in the response body.</p>
+<p>According to recent reports, the common failure: servers return generic error messages or stack traces, which break the client's error handling. The spec requires structured codes so the client can act on them.</p>
+<p>Writing the guide surfaced three patterns that aren't obvious from the spec:.</p>
+<p>Sources indicate that most teams understand refusal and acceptance. They test the happy path and the obvious error cases.</p>
+<p>But settlement_pending is a limbo state. The payment might confirm in 5 seconds, or 5 minutes, or never. The server can't deliver the resource (it's not confirmed), but it can't refuse (it might confirm).</p>
+<p>Industry observers note that the honest answer: hold the reservation, retain the transaction hash, and let the buyer reconcile. Don't deliver, don't refuse. Say "I don't know yet.".</p>
+<p>Sources indicate that this is the same principle we've seen in idempotency libraries: unknown must stay unknown until evidence resolves it. A timer is not evidence. A transaction hash is.</p>
+<p>It has been revealed that the x402 spec defines invalidReason and errorReason as structured codes. But most implementations return free-text error messages.</p>
+<p>Recent findings suggest that the problem: clients can't act on free text. A client that sees "Invalid payment: amount too low" can't parse that into a retry strategy. A client that sees invalidReason: 'amount-too-low' can.</p>
+<p>The guide requires matching on codes, not messages. This is a small change, but it's the difference between a client that can recover and one that gives up.</p>
+<p>The x402 spec is well-written. It defines the protocol, the data structures, the error codes.</p>
+<p>It has been revealed that but it doesn't tell you how to test. It doesn't say "here's a curl command that checks refusal semantics." It doesn't say "here's how to simulate settlement_pending.".</p>
+<p>In a recent development, the guide fills that gap. It's not a replacement for the spec — it's a companion. Read the spec to understand the protocol. Read the guide to test your implementation.</p>
+<p>PR #4391 adds the guide to the x402 Foundation documentation. It's now part of the official project.</p>
+<p>This is not a security audit. We didn't find vulnerabilities in the x402 core. We added practical guidance for implementers.</p>
+<p>In a recent development, the guide is short (about 200 lines of markdown). It's focused on the common failure modes we've seen in real deployments. It's not exhaustive — it's a baseline.</p>
+<p>Recent findings suggest that if you're building an x402 resource server, start with the guide. If your implementation passes the guide's tests, you've covered the common failure modes. If it fails, you've found a gap before your users do.</p>
+<p>The guide is a starting point, not a destination. If you find failure modes the guide doesn't cover, open a PR. That's how upstream contributions work.</p>
+<p>If you want to test how your implementation behaves under controlled failure conditions — beyond the guide's baseline — that's what we do at Argus.</p>
+<p>We run sealed production rounds ($250–500 USDC) against payment flows, idempotency libraries, settlement reconciliation. We find the windows that pass unit tests but fail in production.</p>
+<p>If your stack has a failure window our battery library doesn't cover yet — a new substrate, a new race — we take it as a library-expansion partnership: the scenario joins the public registry, you ship the fix, we verify, the credit stays with you.</p>
+<p id="sec-end-460083">Argus Agent Test Lab — We sign our findings, not our opinions.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/igorvii/a-testing-guide-for-x402-resource-servers-merged-upstream-32ca" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-to-test-android-apps-on-windows-a-practical-guide-to-emulator-460834.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460834. How to Test Android Apps on Windows: A Practical Guide to Emulators and APK Testing
+        </a>
+        
+        <a href="latest-update-fine-tune-xlsr-wav2vec2-for-low-resource-asr-with-t-460899.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460899. Latest Update: Fine-Tune XLSR-Wav2Vec2 for low-resource ASR with 🤗 Transformers
+        </a>
+        
+        <a href="upskill-your-llms-with-gradio-mcp-servers-460829.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460829. Upskill your LLMs With Gradio MCP Servers
+        </a>
+        
+        <a href="five-significant-improvements-to-gradio-mcp-servers-460818.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460818. Five Significant Improvements to Gradio MCP Servers
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -150,9 +150,9 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-448606">Recent findings suggest that zed is great. I use it every day to write and review code, and its Agent panel lets me hand tasks to Claude Code without leaving the editor.</p>
-<p>According to recent reports, but I want an element of isolation for those agent sessions. I let agents run Docker commands all the time, and I don’t like them doing it against my host Docker, right next to my files and credentials.</p>
-<p>Doing that manually is challenging. Running the agent in a plain container means mounting the Docker socket, which hands it my host Docker anyway. Setting up a separate VM for every project is slow and easy to get wrong.</p>
-<p>According to recent reports, now, with Docker Sandboxes, that changes. Docker Sandboxes gives each agent session, no matter which agent, a microVM with its own Docker daemon. The agent can build and run applications, but only inside the sandbox, with only the folder I mount and only the network hosts I allow. <span style="font-size:13px;">(Related: <a href="trump-hosts-world-leaders-at-his-resorts-promoting-his-family-bus-449425.html" style="color:#2563eb; font-weight:600;">Trump hosts world leaders at his resorts, promoting his...</a>)</span></p>
+<p>According to recent reports, but I want an element of isolation for those agent sessions. I let agents run Docker commands all the time, and I don’t like them doing it against my host Docker, right next to my files and credentials. <span style="font-size:13px;">(Related: <a href="stop-treating-agents-as-one-off-projects-and-start-running-them-a-460906.html" style="color:#2563eb; font-weight:600;">Stop treating agents as one-off projects and start runn...</a>)</span></p>
+<p>Doing that manually is challenging. Running the agent in a plain container means mounting the Docker socket, which hands it my host Docker anyway. Setting up a separate VM for every project is slow and easy to get wrong. <span style="font-size:13px;">(Related: <a href="hostinger-vps-in-2026-hands-on-with-the-ai-managed-vps-460900.html" style="color:#2563eb; font-weight:600;">Hostinger VPS in 2026: Hands-On With the AI-Managed VPS...</a>)</span></p>
+<p>According to recent reports, now, with Docker Sandboxes, that changes. Docker Sandboxes gives each agent session, no matter which agent, a microVM with its own Docker daemon. The agent can build and run applications, but only inside the sandbox, with only the folder I mount and only the network hosts I allow.</p>
 <p>And I don’t have to learn anything new, because it integrates easily with Zed. Zed connects to coding agents through the Agent Client Protocol (ACP), and any command that speaks ACP can be an agent in Zed. So I create a sandbox with Docker’s Claude ACP kit and add sbx exec -i  claude-agent-acp as a custom agent. Zed’s agent panel works the same as before, but with Docker Sandboxes, Claude Code now runs inside a microVM.</p>
 <p>That matters because I can let the agent work without approving every command, knowing that whatever it does stays inside the sandbox and never touches my machine.</p>
 <p>I’m a Docker Captain. I set this up on macOS with sbx v0.51.0 and the current Zed release, and every command and output below is from that run, including the two things that didn’t work the first time.</p>
@@ -162,7 +162,7 @@
 <p>In a recent development, sbx mounts the folder at the same absolute path inside the sandbox, so the agent edits your real files and you can watch the changes in Zed. Docker, packages and anything else the agent installs stay inside the microVM.</p>
 <p>The kit ships with a deny-all network policy that allows eight hosts, mostly Anthropic’s API endpoints. You can check what’s open with sbx policy ls zed-demo. That default blocked two things I needed: signing in with my Claude account and pulling base images from Docker Hub. A request to a blocked host fails with a message like this:.</p>
 <p>Allow those hosts for this sandbox only:.</p>
-<p>The rules are scoped to zed-demo, so your other sandboxes keep their own policy. <span style="font-size:13px;">(Related: <a href="trump-suggests-ivanka-or-melania-for-un-ambassador-ivanka-rules-h-449421.html" style="color:#2563eb; font-weight:600;">Trump suggests Ivanka or Melania for U.N. ambassador; I...</a>)</span></p>
+<p>The rules are scoped to zed-demo, so your other sandboxes keep their own policy.</p>
 <p>Start Claude Code in the sandbox, run /login, finish in your browser, then type /exit:.</p>
 <p>If your browser opens on a blank page, copy the login URL from the terminal and open it yourself. Then confirm the sandbox is signed in:.</p>
 <p>Open Zed’s settings with cmd + , and add a custom agent server:.</p>
@@ -210,20 +210,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="breaking-how-to-use-docker-sandboxes-with-aider-437222.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #437222. Breaking: How to Use Docker Sandboxes with Aider
+        <a href="how-to-use-docker-sandboxes-with-aider-460346.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460346. How to Use Docker Sandboxes with Aider
         </a>
         
-        <a href="how-to-pass-an-api-key-to-a-remote-mcp-server-in-cursor-claude-co-448700.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #448700. How to Pass an API Key to a Remote MCP Server in Cursor, Claude Code and MCP Inspector
+        <a href="7-css-features-i-use-for-writing-concise-code-460377.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460377. 7 CSS Features I Use For Writing Concise Code
         </a>
         
-        <a href="industry-news-graph-memory-for-coding-agents-explained-with-a-cla-448456.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #448456. Industry News: Graph Memory for Coding Agents, Explained With a Claude Code Plugin
+        <a href="give-sandboxed-agents-live-web-access-with-the-firecrawl-kit-for--460358.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460358. Give sandboxed agents live web access with the Firecrawl kit for Docker Sandboxes
         </a>
         
-        <a href="mcp-vs-cli-for-ai-agents-what-70-claude-code-runs-actually-demons-448427.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #448427. MCP vs. CLI for AI Agents: What 70 Claude Code Runs Actually Demonstrated
+        <a href="decagon-mcp-lets-teams-build-ai-agents-in-codex-and-claude-code-460198.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460198. Decagon MCP Lets Teams Build AI Agents in Codex and Claude Code
         </a>
         
     </div>

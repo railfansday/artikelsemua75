@@ -150,9 +150,9 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-448602">This post was written by Philipp Schmid and orginially posted on philschmid.de code can found here.</p>
-<p>According to recent reports, the release of Deepseek R1 shocked the industry. Why? Well, DeepSeek-R1 is an open model that rivals OpenAI's o1 in complex reasoning tasks, introduced using Group Relative Policy Optimization (GRPO) and RL-focused multi-stage training approach. They not only released the model, but also a research paper on how they did it. <span style="font-size:13px;">(Related: <a href="industry-news-trump-keeps-getting-accused-of-breaking-the-law-on--449415.html" style="color:#2563eb; font-weight:600;">Industry News: Trump keeps getting accused of breaking ...</a>)</span></p>
-<p>It has been revealed that in the paper they described an "aha moment" when using pure RL to train the model. During this phase, DeepSeek-R1-Zero (the first test of DeepSeek-R1) learns to allocate more thinking time to a problem by reevaluating its initial approach without any human feedback or data describing how to do it. They describe this as an "aha moment" as:. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-449411.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
-<p>This behavior is not only a testament to the model’s growing reasoning abilities but also a captivating example of how reinforcement learning can lead to unexpected and sophisticated outcomes.</p>
+<p>According to recent reports, the release of Deepseek R1 shocked the industry. Why? Well, DeepSeek-R1 is an open model that rivals OpenAI's o1 in complex reasoning tasks, introduced using Group Relative Policy Optimization (GRPO) and RL-focused multi-stage training approach. They not only released the model, but also a research paper on how they did it. <span style="font-size:13px;">(Related: <a href="industry-news-democrats-look-for-inroads-with-maha-supporters-460908.html" style="color:#2563eb; font-weight:600;">Industry News: Democrats look for inroads with MAHA sup...</a>)</span></p>
+<p>It has been revealed that in the paper they described an "aha moment" when using pure RL to train the model. During this phase, DeepSeek-R1-Zero (the first test of DeepSeek-R1) learns to allocate more thinking time to a problem by reevaluating its initial approach without any human feedback or data describing how to do it. They describe this as an "aha moment" as:.</p>
+<p>This behavior is not only a testament to the model’s growing reasoning abilities but also a captivating example of how reinforcement learning can lead to unexpected and sophisticated outcomes. <span style="font-size:13px;">(Related: <a href="director-of-machine-learning-insights-460897.html" style="color:#2563eb; font-weight:600;">Director of Machine Learning Insights...</a>)</span></p>
 <p>In this blog post we want to recreate the small "aha moment" of DeepSeek-R1 using Group Relative Policy Optimization (GRPO) and the Countdown Game. We will train an open model using reinforcement learning trying to teach it self-verification and search abilities all on its own to solve the Countdown Game. The Countdown game is a numbers puzzle where players use a set of randomly drawn numbers and basic arithmetic operations (+, -, ×, ÷) to reach or get as close as possible to a target number.</p>
 <p>In a recent development, the blog post focuses on training distributed training using Deepspeed and vLLM. It was run on a 4x NVIDIA H100 GPUs.</p>
 <p>Note: This blog is inspired by Jiayi Pan who initially explored the idea and proofed it with a small model.</p>
@@ -199,20 +199,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="one-year-since-the-deepseek-moment-437548.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #437548. One Year Since the “DeepSeek Moment”
+        <a href="one-year-since-the-deepseek-moment-460704.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460704. One Year Since the “DeepSeek Moment”
         </a>
         
-        <a href="chinas-deepseek-trained-its-newest-ai-on-huaweis-ascend-950dt-alo-448808.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #448808. China's DeepSeek trained its newest AI on Huawei’s Ascend 950DT alongside Nvidia GPUs
+        <a href="tech-report-reachy-mini-the-open-source-robot-for-todays-and-tomo-460827.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460827. Tech Report: Reachy Mini - The Open-Source Robot for Today's and Tomorrow's AI Builders
         </a>
         
-        <a href="deepseek-hasnt-kicked-its-nvidia-habit-yet-but-its-spreading-the--448642.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #448642. DeepSeek hasn't kicked its Nvidia habit yet, but it's spreading the wealth to Huawei NPUs
+        <a href="breaking-introducing-the-palmyra-mini-family-powerful-lightweight-460779.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460779. Breaking: Introducing the Palmyra-mini family: Powerful, lightweight, and ready to reason!
         </a>
         
-        <a href="tech-report-open-r1-a-fully-open-reproduction-of-deepseek-r1-448617.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #448617. Tech Report: Open-R1: a fully open reproduction of DeepSeek-R1
+        <a href="latest-update-nvidia-brings-agents-to-life-with-dgx-spark-and-rea-460713.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460713. Latest Update: NVIDIA brings agents to life with DGX Spark and Reachy Mini
         </a>
         
     </div>

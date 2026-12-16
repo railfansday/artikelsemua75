@@ -150,14 +150,14 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-448687">Bad patch, not a cyberattack, was the cause of 11-hour SNAFU.</p>
-<p>Microsoft’s Azure storage service faced trouble late Sunday, causing widespread failures for some customers, but the problem was mostly fixed by early Monday morning (see enhancement below). <span style="font-size:13px;">(Related: <a href="tech-report-how-we-sped-up-transformer-inference-100x-for-api-cus-449403.html" style="color:#2563eb; font-weight:600;">Tech Report: How we sped up transformer inference 100x ...</a>)</span></p>
+<p>Microsoft’s Azure storage service faced trouble late Sunday, causing widespread failures for some customers, but the problem was mostly fixed by early Monday morning (see enhancement below). <span style="font-size:13px;">(Related: <a href="introducing-azure-catalyst-agentic-modernization-and-new-ai-infra-460904.html" style="color:#2563eb; font-weight:600;">Introducing Azure Catalyst agentic modernization and ne...</a>)</span></p>
 <p>On Sunday, Redmond’s status page revealed that “Starting at approximately 17:30 UTC on 13 December 2026, we identified an issue affecting a subset of Azure Storage infrastructure across multiple regions, resulting in some storage resources becoming unavailable and causing failures for customers accessing affected resources.”.</p>
-<p>Recent findings suggest that that was a bit of an understatement, because at the time of writing, 22:00 UTC, Microsoft’s status page reported at least a dozen services that are at the moment inaccessible: Azure Backup, Azure Container Registry, Azure Cosmos DB, Azure Data Explorer, Azure SQL Database, EventHubs, KeyVault, Logic Apps, Service Bus, Virtual Machines, Virtual Machine Scale Sets, and Web Apps. Outages have hit all Azure locations other than China.</p>
+<p>Recent findings suggest that that was a bit of an understatement, because at the time of writing, 22:00 UTC, Microsoft’s status page reported at least a dozen services that are at the moment inaccessible: Azure Backup, Azure Container Registry, Azure Cosmos DB, Azure Data Explorer, Azure SQL Database, EventHubs, KeyVault, Logic Apps, Service Bus, Virtual Machines, Virtual Machine Scale Sets, and Web Apps. Outages have hit all Azure locations other than China. <span style="font-size:13px;">(Related: <a href="director-of-machine-learning-insights-460897.html" style="color:#2563eb; font-weight:600;">Director of Machine Learning Insights...</a>)</span></p>
 <p>Microsoft noted the cause was likely failures in a Host Agent, called “RDAgent,” which manages the servers that support Azure Storage.</p>
 <p>“This component … is unexpectedly terminating or failing to start, causing affected servers to enter an unhealthy state and become unavailable to serve storage requests,” Microsoft explained.</p>
 <p>Microsoft has spotted “indications of memory corruption within the Host Agent” and thinks a recent software or configuration change included a bug that caused the problem.</p>
 <p>The firm is yet to nail down the cause of the incident but when it stopped deploying updates, “confirmed that the rate of latest server failures has stabilized.”.</p>
-<p>Or in other words: “We broke our own cloud while trying to upgrade it.”. <span style="font-size:13px;">(Related: <a href="my-journey-to-a-serverless-transformers-pipeline-on-google-cloud-449395.html" style="color:#2563eb; font-weight:600;">My Journey to a serverless transformers pipeline on Goo...</a>)</span></p>
+<p>Or in other words: “We broke our own cloud while trying to upgrade it.”.</p>
 <p>This incident comes a month after Microsoft’s Office 365 took the weekend off, again because of a code change that included bugs. An October code change broke Exchange Admin Center and in September another bad update broke Microsoft’s hybrid clouds in late September.</p>
 <p id="sec-mid-448687">Sources indicate that we’ve reported Redmond using the same excuse for service disruptions impacting Outlook and GitHub. We’ve also spotted AWS and Google pushing disruptively bad code into production.</p>
 <p>Hyperscale cloud operators claim they’re masters of resilience and will therefore deliver greater reliability and uptime than consumers can achieve themselves.</p>
@@ -193,20 +193,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="microsoft-restores-azure-storage-after-outage-disrupts-flights-sc-443823.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #443823. Microsoft restores Azure storage after outage disrupts flights, school software and business apps
+        <a href="microsoft-restores-azure-storage-after-outage-disrupts-flights-sc-455481.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #455481. Microsoft restores Azure storage after outage disrupts flights, school software and business apps
         </a>
         
-        <a href="a-month-after-declaring-code-red-microsoft-suffers-another-outage-438048.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #438048. A month after declaring "Code Red," Microsoft suffers another outage
+        <a href="a-month-after-declaring-code-red-microsoft-suffers-another-outage-449794.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #449794. A month after declaring "Code Red," Microsoft suffers another outage
         </a>
         
-        <a href="microsoft-outage-affects-cloud-services-a-month-after-major-disru-438004.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #438004. Microsoft Outage Affects Cloud Services, a Month After Major Disruption
+        <a href="microsoft-outage-affects-cloud-services-a-month-after-major-disru-449632.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #449632. Microsoft Outage Affects Cloud Services, a Month After Major Disruption
         </a>
         
-        <a href="industry-news-microsoft-365-outage-exposes-weaknesses-in-cloud-re-436958.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #436958. Industry News: Microsoft 365 Outage Exposes Weaknesses in Cloud Resilience and Incident Response
+        <a href="microsoft-and-hugging-face-expand-collaboration-460863.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460863. Microsoft and Hugging Face expand collaboration
         </a>
         
     </div>

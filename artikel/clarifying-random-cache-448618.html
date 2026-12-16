@@ -150,14 +150,14 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-448618">This is something that came up in the CSS-Tricks member community the other day when discussing Mat Marquis’ epic random() article, which is the most thorough read about the function as a whole that I’ve seen.</p>
-<p>It has been revealed that there’s one part in Mat’s piece that got us talking that I think is worth highlighting. I thought I’d take a stab at it. Well, the best I can. Cache is a loaded dev term and we have to put on a different mental hat to unpack what it means in the context of randomly-returned values in CSS, as opposed to say, serving a cached stylesheet. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-449410.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
-<p>The spec is still very much in draft mode as I write this, so things may perhaps change. And things promptly get messy, so I find it’s often helpful to sum things up right at the git-go:.</p>
+<p>It has been revealed that there’s one part in Mat’s piece that got us talking that I think is worth highlighting. I thought I’d take a stab at it. Well, the best I can. Cache is a loaded dev term and we have to put on a different mental hat to unpack what it means in the context of randomly-returned values in CSS, as opposed to say, serving a cached stylesheet. <span style="font-size:13px;">(Related: <a href="how-consumer-ai-companions-handle-context-windows-persistent-memo-460888.html" style="color:#2563eb; font-weight:600;">How Consumer AI Companions Handle Context Windows, Pers...</a>)</span></p>
+<p>The spec is still very much in draft mode as I write this, so things may perhaps change. And things promptly get messy, so I find it’s often helpful to sum things up right at the git-go:. <span style="font-size:13px;">(Related: <a href="is-kling-40-the-right-ai-video-generator-for-your-project-460898.html" style="color:#2563eb; font-weight:600;">Is Kling 4.0 the Right AI Video Generator for Your Proj...</a>)</span></p>
 <p>At its simplest, caching random() values is less about the values we get when refreshing a page than it is about how those values are shared between elements and between calls.</p>
 <p>I’m finding it helpful to think about it in terms of rolling dice 🎲.</p>
 <p>Recent findings suggest that CSS random() rolls a die and returns whatever it lands on. Say we’re working with .card elements that have a random width and height:.</p>
 <p>It gets more basic than that because the auto keyword abstracts the element-scoped and property-index-scoped keywords. We’ll get into keywords later.</p>
 <p>…which becomes even more basic because auto is the default:.</p>
-<p>It’s like we’re getting two rolls: one random value for the .card‘s height and another random value for the .card‘s width. <span style="font-size:13px;">(Related: <a href="industry-news-trump-keeps-getting-accused-of-breaking-the-law-on--449415.html" style="color:#2563eb; font-weight:600;">Industry News: Trump keeps getting accused of breaking ...</a>)</span></p>
+<p>It’s like we’re getting two rolls: one random value for the .card‘s height and another random value for the .card‘s width.</p>
 <p>And those two values are random (uncached/unshared) for every other .card element on the page. Different rectangles all around.</p>
 <p>And no, this has nothing to do with stylesheet caching. random() will roll the dice on every page load.</p>
 <p>In a recent development, the element-scoped keyword all by its lonesome replaces auto (which is shorthand for the element-scoped property-index-scoped properties). That drops the property/index part, so every call on the same element now shares one roll, and each card gets its own roll.</p>
@@ -223,20 +223,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="unlocking-longer-generation-with-key-value-cache-quantization-449015.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #449015. Unlocking Longer Generation with Key-Value Cache Quantization
+        <a href="sizing-gpu-memory-for-a-rag-service-kv-cache-context-and-concurre-460858.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460858. Sizing GPU Memory for a RAG Service: KV Cache, Context and Concurrency
         </a>
         
-        <a href="lets-create-random-css-shapes-448621.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #448621. Let’s Create random() CSS Shapes
+        <a href="kv-cache-from-scratch-in-nanovlm-460848.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460848. KV Cache from scratch in nanoVLM
         </a>
         
-        <a href="embracing-playful-imperfection-with-the-css-random-function-447931.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #447931. Embracing Playful Imperfection With The CSS `random()` Function
+        <a href="embracing-playful-imperfection-with-the-css-random-function-459592.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #459592. Embracing Playful Imperfection With The CSS `random()` Function
         </a>
         
-        <a href="breaking-the-best-random-orbital-sanders-for-smooth-mark-free-woo-446426.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #446426. Breaking: The Best Random Orbital Sanders for Smooth, Mark-Free Woodworking
+        <a href="the-best-random-orbital-sanders-for-smooth-mark-free-woodworking-458088.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #458088. The Best Random Orbital Sanders for Smooth, Mark-Free Woodworking
         </a>
         
     </div>

@@ -150,10 +150,10 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-448631">According to recent reports, TL;DR: KVPress packs the latest KV cache compression techniques, enabling memory-efficient long-context LLMs. 🚀.</p>
-<p>Recent findings suggest that one of the key features of Large Language Models (LLMs) is their context window—the maximum number of tokens they can process in a single request. As LLMs evolve, their context windows are becoming increasingly larger. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-449411.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
-<p>Larger context windows unlock incredible possibilities:.</p>
+<p>Recent findings suggest that one of the key features of Large Language Models (LLMs) is their context window—the maximum number of tokens they can process in a single request. As LLMs evolve, their context windows are becoming increasingly larger. <span style="font-size:13px;">(Related: <a href="how-consumer-ai-companions-handle-context-windows-persistent-memo-460888.html" style="color:#2563eb; font-weight:600;">How Consumer AI Companions Handle Context Windows, Pers...</a>)</span></p>
+<p>Larger context windows unlock incredible possibilities:. <span style="font-size:13px;">(Related: <a href="introducing-helmet-holistically-evaluating-long-context-language--460881.html" style="color:#2563eb; font-weight:600;">Introducing HELMET: Holistically Evaluating Long-contex...</a>)</span></p>
 <p>However, these extended windows come at a cost—memory taken by the long context in the KV Cache becomes hard to manage. For instance, handling 1M tokens with Llama 3-70B in float16 demands 330GB for KV Cache, rendering it infeasible for many applications.</p>
-<p>In this blog post, we'll address one solution for this problem: compressing the KV Cache for more efficient generation. To achieve this, we'll explore:. <span style="font-size:13px;">(Related: <a href="industry-news-how-to-generate-text-using-different-decoding-metho-449410.html" style="color:#2563eb; font-weight:600;">Industry News: How to generate text: using different de...</a>)</span></p>
+<p>In this blog post, we'll address one solution for this problem: compressing the KV Cache for more efficient generation. To achieve this, we'll explore:.</p>
 <p>Before getting started, explore KVPress in this Space (you'll find examples at the end if needed):.</p>
 <p>Figure 1: Key Value cache inside the attention module (Source: NVIDIA).</p>
 <p>In a recent development, in autoregressive models, text generation happens token by token, with each prediction relying on all preceding tokens for context. For example:.</p>
@@ -217,20 +217,20 @@ Size(KV)=2×2×80×8×128×1M=327.6GB.</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="hugging-face-reads-feb-2021-long-range-transformers-449397.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #449397. Hugging Face Reads, Feb. 2021 - Long-range Transformers
+        <a href="introducing-helmet-holistically-evaluating-long-context-language--460881.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460881. Introducing HELMET: Holistically Evaluating Long-context Language Models
         </a>
         
-        <a href="fine-tuning-20b-llms-with-rlhf-on-a-24gb-consumer-gpu-449223.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #449223. Fine-tuning 20B LLMs with RLHF on a 24GB consumer GPU
+        <a href="tech-report-introducing-autoround-intels-advanced-quantization-fo-460875.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460875. Tech Report: Introducing AutoRound: Intel’s Advanced Quantization for LLMs and VLMs
         </a>
         
-        <a href="making-llms-even-more-accessible-with-bitsandbytes-4-bit-quantiza-449189.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #449189. Making LLMs even more accessible with bitsandbytes, 4-bit quantization and QLoRA
+        <a href="from-script-to-screen-a-developers-workflow-for-long-form-ai-vide-460850.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460850. From Script to Screen: A Developer's Workflow for Long-Form AI Video
         </a>
         
-        <a href="deploy-llms-with-hugging-face-inference-endpoints-449164.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #449164. Deploy LLMs with Hugging Face Inference Endpoints
+        <a href="how-long-prompts-block-other-requests-optimizing-llm-performance-460842.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460842. How Long Prompts Block Other Requests - Optimizing LLM Performance
         </a>
         
     </div>

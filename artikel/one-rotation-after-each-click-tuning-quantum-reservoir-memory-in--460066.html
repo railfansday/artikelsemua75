@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One rotation after each click: tuning quantum reservoir memory in Python</title>
+    <meta name="description" content="In online quantum reservoir computing, every readout disturbs the reservoir's memory. We add one rotation to a reservoir qubit whenever its ancilla measure">
+    <meta name="keywords" content="reservoir, qubit, memory, ancilla, state, each, quantum, every">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/one-rotation-after-each-click-tuning-quantum-reservoir-memory-in--460066.html">
+    
+    <meta property="og:title" content="One rotation after each click: tuning quantum reservoir memory in Python">
+    <meta property="og:description" content="In online quantum reservoir computing, every readout disturbs the reservoir's memory. We add one rotation to a reservoir qubit whenever its ancilla measure">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F690bx0i3xt3j1no0on5s.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/one-rotation-after-each-click-tuning-quantum-reservoir-memory-in--460066.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="One rotation after each click: tuning quantum reservoir memory in Python">
+    <meta name="twitter:description" content="In online quantum reservoir computing, every readout disturbs the reservoir's memory. We add one rotation to a reservoir qubit whenever its ancilla measure">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F690bx0i3xt3j1no0on5s.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "One rotation after each click: tuning quantum reservoir memory in Python", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F690bx0i3xt3j1no0on5s.png"], "datePublished": "2026-12-16T16:49:52", "dateModified": "2026-12-16T16:53:29.956403", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/one-rotation-after-each-click-tuning-quantum-reservoir-memory-in--460066.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding One rotation after each click: tuning quantum reservoir memory in Python?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'One rotation after each click: tuning quantum reservoir memo' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>One rotation after each click: tuning quantum reservoir memory in Python</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 3 min read (601 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In online quantum reservoir computing, every readout disturbs the reservoir's memory.</li><li style='margin-bottom:6px;'>Paper: arXiv:2612.15267, code and data: eigenorbit/conditional-backaction-qrc.</li><li style='margin-bottom:6px;'>Reservoir computing learns from time series without training the hard part.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-460066"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-460066"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-460066"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="One rotation after each click: tuning quantum reservoir memory in Python" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F690bx0i3xt3j1no0on5s.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-460066">In online quantum reservoir computing, every readout disturbs the reservoir's memory. We add one rotation to a reservoir qubit whenever its ancilla measurement returns 1, which keeps the outcome probabilities of that measurement unchanged and changes the state the reservoir carries forward, and with it what the reservoir remembers. In our paper this raised short-term memory capacity to 2.36 at 10 000 shots, from 1.62 with amplitude damping and 0.96 with phase damping, and you can try it in a few lines with our open-source library, eigenkit.</p>
+<p>Paper: arXiv:2612.15267, code and data: eigenorbit/conditional-backaction-qrc.</p>
+<p>Reservoir computing learns from time series without training the hard part. You push your inputs through a fixed dynamical system (the reservoir), collect features from it at every step and train only a linear readout on top, typically ridge regression; if you have used echo state networks, you know the pattern.</p>
+<p>A quantum reservoir replaces the random recurrent network with a quantum system. In the online version the reservoir keeps running between inputs, so its quantum state carries the past forward, and you measure it at every step to get features. <span style="font-size:13px;">(Related: <a href="stop-treating-agents-as-one-off-projects-and-start-running-them-a-460906.html" style="color:#2563eb; font-weight:600;">Stop treating agents as one-off projects and start runn...</a>)</span></p>
+<p>In quantum mechanics, measuring a state changes it. This is measurement back-action, and in an online reservoir it hits the memory you are trying to use. <span style="font-size:13px;">(Related: <a href="how-consumer-ai-companions-handle-context-windows-persistent-memo-460888.html" style="color:#2563eb; font-weight:600;">How Consumer AI Companions Handle Context Windows, Pers...</a>)</span></p>
+<p>The two usual readouts each come with a fixed side effect:.</p>
+<p>Each reservoir qubit is read weakly: a controlled R_y(θ) couples it to an ancilla, and we measure the ancilla. Our addition is one line of logic:.</p>
+<p>A rotation after each click shapes the state the reservoir carries forward.</p>
+<p>In a recent development, the rotation is unitary and acts only on the branch where the ancilla clicked, so the outcome probabilities of this measurement are identical for every φ. What changes is the state passed to the next time step, and through it the features you read later:.</p>
+<p>On the qubit, a read is the channel.</p>
+<p id="sec-mid-460066">so φ touches only the branch where the ancilla clicked.</p>
+<p>According to recent reports, the weak readout runs on NumPy alone, and Qiskit Aer, PennyLane and Braket work too, via extras. This fits the last three inputs of a random series with a four-qubit Ising reservoir at 10 000 shots, for each back-action:.</p>
+<p>That is R² on held-out steps. Phase damping drives the memory qubits towards the maximally mixed state, and at 10⁴ shots their signal sinks below the shot noise, while the tilted reset keeps the qubits purer and forgets more slowly than a full reset.</p>
+<p>Sweep φ and you can see the dial:.</p>
+<p>These are toy numbers for a four-qubit reservoir, and the paper's numbers come from the full setup below.</p>
+<p>On a six-qubit reservoir in simulation, with the measurement strength and evolution time chosen on validation data for every setting:.</p>
+<p>In a recent development, memory capacity at 10 000 shots for each reset angle φ, six-qubit Ising reservoir in simulation (Fig. 2a of the paper).</p>
+<p>Industry observers note that short-term memory on IBM's ibm_marrakesh at 10 000 shots, one reservoir instance (Fig. 4 of the paper).</p>
+<p>The same WeakReadout builds the real circuit with mid-circuit measurements: one ancilla per read qubit, the controlled R_y(θ) and the rotation conditioned on the ancilla. record_clicks() returns the clicks of every shot, device_click_rates() predicts a device run from a noise model, and submit_clicks() sends the job to an IBM backend through QiskitRuntimeConfig. The Weak Readout and Back-Action guide walks through all of it, including bootstrapping the shot noise.</p>
+<p>Questions about the method or the library? Ask in the comments, and the authors will answer.</p>
+<p id="sec-end-460066">Laia Domingo, Olga Tsurkan and Asel Sagingalieva, EigenOrbit.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/eigenorbit/one-rotation-after-each-click-tuning-quantum-reservoir-memory-in-python-5dg8" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="from-hugging-face-to-amazon-sagemaker-studio-in-one-click-460490.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460490. From Hugging Face to Amazon SageMaker Studio in one click
+        </a>
+        
+        <a href="10-mens-wardrobe-essentials-and-how-to-tell-if-each-one-fits-458881.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #458881. 10 Men’s Wardrobe Essentials – and How to Tell If Each One Fits
+        </a>
+        
+        <a href="olivia-culpo-and-christian-mccaffrey-have-more-than-one-christmas-458240.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #458240. Olivia Culpo and Christian McCaffrey Have More Than One Christmas Tree – And Each One Is a Showstopper
+        </a>
+        
+        <a href="ethereums-quantum-upgrade-could-undermine-one-of-the-biggest-conv-455238.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #455238. Ethereum’s quantum upgrade could undermine one of the biggest conveniences of crypto payments
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
