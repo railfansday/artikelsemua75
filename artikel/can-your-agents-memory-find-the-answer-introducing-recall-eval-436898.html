@@ -150,12 +150,12 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-436898">Coding agents are goldfish, and memory tools keep them consistent between sessions. To improve our own, funes, we needed a benchmark.</p>
-<p>LongMemEval was not a good fit: it is built from chat histories, while a coding agent's sessions are mostly tool calls and tool results. <span style="font-size:13px;">(Related: <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-437767.html" style="color:#2563eb; font-weight:600;">Tiny Agents in Python: a MCP-powered agent in ~70 lines...</a>)</span></p>
-<p>Sources indicate that so we built huggingface/recall-eval, a dataset for measuring how well memory tools find answers in real coding-agent transcripts. The dataset includes standard session traces in Parquet, message-level ground truth, a zero-dependency scorer and a baseline memory tool, so anyone can evaluate their own solution.</p>
-<p>The recall-eval dataset holds 676 questions across six sets in English, Chinese and Portuguese:.</p>
+<p>LongMemEval was not a good fit: it is built from chat histories, while a coding agent's sessions are mostly tool calls and tool results.</p>
+<p>Sources indicate that so we built huggingface/recall-eval, a dataset for measuring how well memory tools find answers in real coding-agent transcripts. The dataset includes standard session traces in Parquet, message-level ground truth, a zero-dependency scorer and a baseline memory tool, so anyone can evaluate their own solution. <span style="font-size:13px;">(Related: <a href="tech-report-retrieval-augmented-generation-with-huggingface-trans-449399.html" style="color:#2563eb; font-weight:600;">Tech Report: Retrieval Augmented Generation with Huggin...</a>)</span></p>
+<p>The recall-eval dataset holds 676 questions across six sets in English, Chinese and Portuguese:. <span style="font-size:13px;">(Related: <a href="latest-update-fine-tune-wav2vec2-for-english-asr-in-hugging-face--449396.html" style="color:#2563eb; font-weight:600;">Latest Update: Fine-Tune Wav2Vec2 for English ASR in Hu...</a>)</span></p>
 <p>Four of the sets come from real coding-agent transcripts published on the Hub:.</p>
 <p>Recent findings suggest that the two sharegpt sets come from shareAI/ShareGPT-Chinese-English-90k. Because they contain no tool calls and pair the same chats across two languages, they act as a clean chat control.</p>
-<p>The traces for funes-memory, sharegpt and swe-chat ship directly in the repository as Parquet files in the Hub's session-trace schema (messages, tools, trace, harness, sent_at and metadata). The pi-web and thomasmustier sessions are read straight from the Parquet conversions the Hub generates on their source repositories, pinned by revision in each set's sessions*.jsonl file. <span style="font-size:13px;">(Related: <a href="hugging-face-to-sell-open-source-robots-thanks-to-pollen-robotics-437792.html" style="color:#2563eb; font-weight:600;">Hugging Face to sell open-source robots thanks to Polle...</a>)</span></p>
+<p>The traces for funes-memory, sharegpt and swe-chat ship directly in the repository as Parquet files in the Hub's session-trace schema (messages, tools, trace, harness, sent_at and metadata). The pi-web and thomasmustier sessions are read straight from the Parquet conversions the Hub generates on their source repositories, pinned by revision in each set's sessions*.jsonl file.</p>
 <p>Each question asks about one thing from past work. On the coding-agent sets, its kind is one of:.</p>
 <p>Here is the first entry in thomasmustier-pi-sessions/questions.jsonl:.</p>
 <p>Recent findings suggest that gold points to message 341, which holds the answer but never mentions pine-of-glass, PR #108, clickable, defensiveness or verbosity. They sit earlier in the session, 16 tool-call and tool-result messages before it.</p>
@@ -196,20 +196,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="introducing-the-upcoming-microsoft-iq-putting-your-organizations--449184.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #449184. Introducing the upcoming Microsoft IQ: Putting your organization’s intelligence to work in every agent
+        </a>
+        
+        <a href="scientists-find-hidden-driver-of-aging-and-a-simple-amino-acid-th-448118.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #448118. Scientists find hidden driver of aging and a simple amino acid that fights memory loss in mice
+        </a>
+        
         <a href="building-the-open-agent-ecosystem-together-introducing-openenv-437640.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #437640. Building the Open Agent Ecosystem Together: Introducing OpenEnv
         </a>
         
         <a href="how-much-memory-does-your-agent-actually-need-437238.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #437238. How Much Memory Does Your Agent Actually Need?
-        </a>
-        
-        <a href="scientists-find-hidden-driver-of-aging-and-a-simple-amino-acid-th-436568.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #436568. Scientists find hidden driver of aging and a simple amino acid that fights memory loss in mice
-        </a>
-        
-        <a href="latest-update-introducing-the-new-microsoft-iq-putting-your-organ-426161.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #426161. Latest Update: Introducing the new Microsoft IQ: Putting your organization’s intelligence to work in every agent
         </a>
         
     </div>

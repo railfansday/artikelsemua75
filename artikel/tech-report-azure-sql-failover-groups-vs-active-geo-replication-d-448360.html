@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Azure SQL Failover Groups vs Active Geo-Replication: Disaster Recovery Compared</title>
+    <meta name="description" content="Originally published at SQL & Cloud Lab. This post was drafted with AI assistance. Azure SQL Database already keeps your database highly available inside a">
+    <meta name="keywords" content="failover, database, replication, region, azure, secondary, groups, active">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/tech-report-azure-sql-failover-groups-vs-active-geo-replication-d-448360.html">
+    
+    <meta property="og:title" content="Tech Report: Azure SQL Failover Groups vs Active Geo-Replication: Disaster Recovery Compared">
+    <meta property="og:description" content="Originally published at SQL & Cloud Lab. This post was drafted with AI assistance. Azure SQL Database already keeps your database highly available inside a">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk53g00uvfgt7tqmsjd74.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/tech-report-azure-sql-failover-groups-vs-active-geo-replication-d-448360.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Azure SQL Failover Groups vs Active Geo-Replication: Disaster Recovery Compared">
+    <meta name="twitter:description" content="Originally published at SQL & Cloud Lab. This post was drafted with AI assistance. Azure SQL Database already keeps your database highly available inside a">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk53g00uvfgt7tqmsjd74.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Azure SQL Failover Groups vs Active Geo-Replication: Disaster Recovery Compared", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk53g00uvfgt7tqmsjd74.png"], "datePublished": "2026-12-16T04:30:00", "dateModified": "2026-12-16T05:47:10.439088", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/tech-report-azure-sql-failover-groups-vs-active-geo-replication-d-448360.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Tech Report: Azure SQL Failover Groups vs Active Geo-Replication: Disaster Recov?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Tech Report: Azure SQL Failover Groups vs Active Geo-Replica' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Azure SQL Failover Groups vs Active Geo-Replication: Disaster Recovery Compared</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 3 min read (518 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Azure SQL Database already keeps your database highly available inside a region.</li><li style='margin-bottom:6px;'>In a recent development, active geo-replication creates a continuously updated, readable secondary database on a server in another region (or the same region).</li><li style='margin-bottom:6px;'>A failover group builds on geo-replication and adds management features:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-448360"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-448360"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-448360"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: Azure SQL Failover Groups vs Active Geo-Replication: Disaster Recovery Compared" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk53g00uvfgt7tqmsjd74.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-448360">Originally published at SQL &amp; Cloud Lab.</p>
+<p>This post was drafted with AI assistance.</p>
+<p>Azure SQL Database already keeps your database highly available inside a region. But what if a whole region has an outage? For cross-region disaster recovery, Azure offers two closely related features: active geo-replication and failover groups. Both keep a readable copy of your database in another region; they differ in scope, endpoints and how failover is handled. <span style="font-size:13px;">(Related: <a href="industry-news-trump-keeps-getting-accused-of-breaking-the-law-on--449415.html" style="color:#2563eb; font-weight:600;">Industry News: Trump keeps getting accused of breaking ...</a>)</span></p>
+<p>In a recent development, active geo-replication creates a continuously updated, readable secondary database on a server in another region (or the same region). It works per database.</p>
+<p>A failover group builds on geo-replication and adds management features:.</p>
+<p>Recent findings suggest that both features replicate asynchronously. Under normal conditions the secondary is typically only seconds behind, but a forced failover during an outage can lose transactions that had not been replicated yet. Microsoft documents a target RPO of 5 seconds for geo-replication, and recovery time depends mostly on how quickly you decide to fail over and how fast your application reconnects.</p>
+<p id="sec-mid-448360">In a recent development, A planned failover (for example, a DR drill) synchronizes fully before switching, so no data is lost. A forced failover switches immediately and accepts possible data loss.</p>
+<p>The secondary database is billed like any other database with the same service tier and size. Some licensing scenarios allow a free standby replica used only for DR (no read workloads); check current Azure terms for your purchasing model, because this can halve the DR cost. Cross-region data transfer may also add a small cost. <span style="font-size:13px;">(Related: <a href="how-to-train-a-new-language-model-from-scratch-using-transformers-449411.html" style="color:#2563eb; font-weight:600;">How to train a new language model from scratch using Tr...</a>)</span></p>
+<p>For most production applications, failover groups are the better default: stable endpoints, group failover and Managed Instance support. Use plain active geo-replication when you need more than one readable secondary for global read scale-out, or very fine-grained control per database.</p>
+<p>Cross-region DR in Azure SQL is easy to switch on and easy to get wrong in the details. Pick failover groups for most apps, size the secondary like the primary, sync logins and firewall rules, and practice failover regularly so a real outage is just another drill.</p>
+<p>More SQL Server guides on my blog, SQL &amp; Cloud Lab.</p>
+<p>It has been revealed that the stable listener endpoint is the detail I would underline for anyone choosing between these, Lingam. With plain geo-replication the failover itself can be clean and the app still stays down because every connection string points at the old server name — the database recovered, the application did not. Your "things that catch teams out" list is really the same lesson repeated: logins, firewall rules, private endpoints and the app tier all live outside the database, so none of them fail over just because the data did.</p>
+<p id="sec-end-448360">Sources indicate that one thing I would add to the twice-a-year drill advice: time the whole path, not just the database switch — listener DNS propagation plus how long pooled connections in the app take to notice and reconnect can quietly dominate the recovery clock. In the drills you have run, which part usually eats the most time: replication catching up, DNS, or the app tier reconnecting?</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/lingamsuyambu/azure-sql-failover-groups-vs-active-geo-replication-disaster-recovery-compared-42gc" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-microsoft-previews-windows-remote-recovery-to-repair--437036.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #437036. Tech Report: Microsoft Previews Windows Remote Recovery to Repair Unbootable Azure VMs in Place
+        </a>
+        
+        <a href="tech-report-architecture-and-design-groups-ask-fresh-york-state-t-447621.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #447621. Tech Report: Architecture and design groups ask Fresh York state to support AI transparency
+        </a>
+        
+        <a href="tech-report-the-tracking-gaps-and-pitfalls-of-geo-ga4-missed-18-o-446052.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #446052. Tech Report: The Tracking Gaps And Pitfalls Of GEO: GA4 Missed 18 Of 24 Clicks From AI Assistants via @sejournal, @andrealpar
+        </a>
+        
+        <a href="tech-report-power-groups-call-on-doe-to-avoid-blanket-restriction-444162.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #444162. Tech Report: Power groups call on DOE to avoid ‘blanket restrictions’ on foreign grid parts
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

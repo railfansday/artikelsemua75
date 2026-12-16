@@ -167,8 +167,8 @@ Kinference Adds Policy-Driven Inference Control to Kubernetes.</p>
 									
 									4
 									min read.</p>
-<p>Recent findings suggest that buoyant, the tech giant behind the Linkerd service mesh, has announced the general availability of Kinference, an open source inference control plane for Kubernetes. The project, pronounced "kay-inference", sits on top of the vLLM inference engine and adds routing, load balancing and policy-driven control to self-hosted inference. <span style="font-size:13px;">(Related: <a href="hugging-face-to-sell-open-source-robots-thanks-to-pollen-robotics-437792.html" style="color:#2563eb; font-weight:600;">Hugging Face to sell open-source robots thanks to Polle...</a>)</span></p>
-<p>In a recent development, kinference is a reaction to seeing more organisations moving their inference in-house by running open weight models on GPUs they control, to cut token spend  and deal with regulatory and sovereignty concerns. Looking to the method of hosting, Buoyant cites a 2026 CNCF survey finding that 66% of organisations hosting generative AI models use Kubernetes for some or all of their inference. <span style="font-size:13px;">(Related: <a href="tech-report-ai-for-game-development-creating-a-farming-game-in-5--437797.html" style="color:#2563eb; font-weight:600;">Tech Report: AI for Game Development: Creating a Farmin...</a>)</span></p>
+<p>Recent findings suggest that buoyant, the tech giant behind the Linkerd service mesh, has announced the general availability of Kinference, an open source inference control plane for Kubernetes. The project, pronounced "kay-inference", sits on top of the vLLM inference engine and adds routing, load balancing and policy-driven control to self-hosted inference. <span style="font-size:13px;">(Related: <a href="tech-report-how-we-sped-up-transformer-inference-100x-for-api-cus-449403.html" style="color:#2563eb; font-weight:600;">Tech Report: How we sped up transformer inference 100x ...</a>)</span></p>
+<p>In a recent development, kinference is a reaction to seeing more organisations moving their inference in-house by running open weight models on GPUs they control, to cut token spend  and deal with regulatory and sovereignty concerns. Looking to the method of hosting, Buoyant cites a 2026 CNCF survey finding that 66% of organisations hosting generative AI models use Kubernetes for some or all of their inference. <span style="font-size:13px;">(Related: <a href="he-was-key-to-the-house-epstein-investigation-now-he-has-his-sigh-449426.html" style="color:#2563eb; font-weight:600;">He was key to the House Epstein investigation. Now he h...</a>)</span></p>
 <p>Sources indicate that in the launch blog, Buoyant CEO and founder William Morgan writes that the company created Kinference after watching customers struggle to run open weight models in their environments. While plenty of projects focus on serving individual models or optimising performance across a bank of GPUs, he writes, "there was nothing focused on building an inference platform". Morgan describes a platform as a layer that mediates access to a shared, precious resource between distinct and sometimes competing consumers, while ensuring fairness, availability and security.</p>
 <p>Morgan suggests that Kinference's role in building inference infrastructure is that vLLM is the data plane and Kinference is the control plane. Clients point at a single OpenAI- and Anthropic-compatible endpoint, and Kinference maps traffic to a fleet of vLLM instances across local GPUs and external providers. Four capabilities stand out: load balancing that is aware of each worker's KV cache, a declarative policy language for routing rules, semantic classification of prompts, and the option to burst excess requests to cloud providers when the local pool saturates.</p>
 <p>The load balancing allows Buoyant to make some bold performance claims. Kinference scores each candidate worker on GPU queue depth, historical performance and a model of what is in the worker's KV cache, then sends the request to the worker predicted to do the least work. The company's benchmarks compared Kinference against standard Kubernetes load balancing, where kube-proxy picks a pod at random for each connection. Median time to first token fell by 95% and median end-to-end latency by 45% on a shared-prefix workload; on a multiturn workload the reductions were 65% and 32%.</p>
@@ -202,20 +202,20 @@ Kinference Adds Policy-Driven Inference Control to Kubernetes.</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="breaking-aws-adds-guardrails-controls-to-bedrock-agentcore-policy-448503.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #448503. Breaking: AWS Adds Guardrails Controls to Bedrock AgentCore Policy Authoring
+        </a>
+        
+        <a href="latest-update-control-resonant-update-adds-newly-introduced-outfi-442902.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #442902. Latest Update: Control Resonant Update Adds Newly introduced Outfits, Photo Mode, Story Mode, QSSR For PS5, And More
+        </a>
+        
+        <a href="new-control-resonant-demo-lets-you-try-the-action-rpgs-most-subli-442416.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #442416. New Control Resonant demo lets you try the action-RPG's most sublimely surreal level, as its latest enhancement adds new items and photo mode
+        </a>
+        
         <a href="lg-displays-real-face-adds-software-driven-expressions-to-humanoi-437051.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #437051. LG Display’s Real Face Adds Software-Driven Expressions to Humanoids
-        </a>
-        
-        <a href="control-resonant-update-adds-fresh-outfits-photo-mode-story-mode--431351.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #431351. Control Resonant Update Adds Fresh Outfits, Photo Mode, Story Mode, QSSR For PS5, And More
-        </a>
-        
-        <a href="latest-control-resonant-demo-lets-you-try-the-action-rpgs-most-su-430791.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #430791. Latest Control Resonant demo lets you try the action-RPG's most sublimely surreal level, as its latest update adds new items and photo mode
-        </a>
-        
-        <a href="cohere-on-hugging-face-inference-providers-437790.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #437790. Cohere on Hugging Face Inference Providers 🔥
         </a>
         
     </div>

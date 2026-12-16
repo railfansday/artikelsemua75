@@ -150,13 +150,13 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-436816">Sources indicate that sanctions data is public. OFAC, the UN, the UK, the EU and the US Trade.gov all publish their lists for free. The problem is that they come in five different formats with different name conventions, transliterations and aliases. So I built SanctionsCheck: a free web search and a JSON API on top of the official files.</p>
-<p>Sources indicate that OFAC SDN + Non-SDN (XML), UN Security Council (XML), UK FCDO (XML), EU Financial Sanctions Files (XML) and the US Consolidated Screening List (JSON). Each has its own parser that maps entries to one schema: name, aliases, type, programs, addresses, dates of birth and a link back to the source. Together that is about 60,000 entries. <span style="font-size:13px;">(Related: <a href="hugging-face-to-sell-open-source-robots-thanks-to-pollen-robotics-437792.html" style="color:#2563eb; font-weight:600;">Hugging Face to sell open-source robots thanks to Polle...</a>)</span></p>
-<p>In a recent development, A systemd timer pulls every list every 6 hours. Each list is synced on its own inside one transaction, so a failed download never leaves half a list behind. Every source file gets a SHA-256 hash, so a match can be traced back to the exact file it came from. A diff between syncs feeds a public changes log, without fake "added" rows on day one. <span style="font-size:13px;">(Related: <a href="tech-report-ai-for-game-development-creating-a-farming-game-in-5--437797.html" style="color:#2563eb; font-weight:600;">Tech Report: AI for Game Development: Creating a Farmin...</a>)</span></p>
+<p>Sources indicate that OFAC SDN + Non-SDN (XML), UN Security Council (XML), UK FCDO (XML), EU Financial Sanctions Files (XML) and the US Consolidated Screening List (JSON). Each has its own parser that maps entries to one schema: name, aliases, type, programs, addresses, dates of birth and a link back to the source. Together that is about 60,000 entries.</p>
+<p>In a recent development, A systemd timer pulls every list every 6 hours. Each list is synced on its own inside one transaction, so a failed download never leaves half a list behind. Every source file gets a SHA-256 hash, so a match can be traced back to the exact file it came from. A diff between syncs feeds a public changes log, without fake "added" rows on day one. <span style="font-size:13px;">(Related: <a href="supreme-court-lets-stand-texas-louisiana-laws-on-ten-commandments-449414.html" style="color:#2563eb; font-weight:600;">Supreme Court lets stand Texas, Louisiana laws on Ten C...</a>)</span></p>
 <p>According to recent reports, names are normalised with unidecode (so Cyrillic and Arabic script become comparable), split into tokens and looked up in a token index with typo-tolerant vocabulary matching. Candidates are then scored with rapidfuzz, which handles reversed names and small spelling differences.</p>
 <p id="sec-mid-436816">Screening is POST-only, there are no access logs, and a test checks that screened names never end up in the database.</p>
 <p>FastAPI + SQLite on one small DigitalOcean droplet, with systemd for the service and the sync timer and Caddy for HTTPS.</p>
 <p>Free search: https://sanctionscheck.dev
-API docs: https://sanctionscheck.dev/docs.</p>
+API docs: https://sanctionscheck.dev/docs. <span style="font-size:13px;">(Related: <a href="hyperparameter-search-with-transformers-and-ray-tune-449406.html" style="color:#2563eb; font-weight:600;">Hyperparameter Search with Transformers and Ray Tune...</a>)</span></p>
 <p>Industry observers note that I'd love feedback on match quality. False positives vs. false negatives is the hard trade-off. (Not legal advice; always confirm hits against the official source.).</p>
 <p id="sec-end-436816">The per-list transaction detail is the part I'd underline: with five sources syncing every 6 hours, one list failing mid-parse shouldn't leave you screening against a half-updated mix, and your design means a user can say exactly which snapshot produced a result. One extension worth considering: return that sync timestamp (or the audit hash) in the API response itself, not just in your changes log. For a compliance check, "no match" is only as defensible as the list version behind it, and the caller is the one who'll need to cite it months later. On the false-positive side — how are you calibrating the RapidFuzz threshold right now: hand-picked example names, or a seeded set of known aliases and transliteration variants you can re-run after each tuning change?</p>
 <p style="margin-top: 25px;">
@@ -182,20 +182,20 @@ API docs: https://sanctionscheck.dev/docs.</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="breaking-engineering-manager-data-api-at-supabase-434239.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #434239. Breaking: Engineering Manager - Data API at Supabase
+        <a href="engineering-manager-data-api-at-supabase-445830.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #445830. Engineering Manager - Data API at Supabase
         </a>
         
-        <a href="fifa-sacked-world-cup-official-by-order-of-donald-trumps-governme-428220.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #428220. FIFA 'sacked World Cup official by order of Donald Trump’s government'
+        <a href="fifa-sacked-world-cup-official-by-order-of-donald-trumps-governme-439856.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #439856. FIFA 'sacked World Cup official by order of Donald Trump’s government'
         </a>
         
-        <a href="breaking-smolvla-efficient-vision-language-action-model-trained-o-437761.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #437761. Breaking: SmolVLA: Efficient Vision-Language-Action Model trained on Lerobot Community Data
+        <a href="tech-report-how-we-sped-up-transformer-inference-100x-for-api-cus-449403.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #449403. Tech Report: How we sped up transformer inference 100x for 🤗 API customers
         </a>
         
-        <a href="tech-report-efficient-multimodal-data-pipeline-437739.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #437739. Tech Report: Efficient MultiModal Data Pipeline
+        <a href="few-shot-learning-in-practice-gpt-neo-and-the-accelerated-inferen-449388.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #449388. Few-shot learning in practice: GPT-Neo and the 🤗 Accelerated Inference API
         </a>
         
     </div>

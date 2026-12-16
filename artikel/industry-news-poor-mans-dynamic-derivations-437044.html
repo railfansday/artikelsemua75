@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-437044">It has been revealed that traditional Nix is all about derivations: pure functions from inputs to outputs. We refer to such systems as Applicative build systems, following the Build Systems à la Carte paper: you can compose derivations, but you cannot have the structure of the build graph depend on the results of builds.1.</p>
-<p>What if you need the build graph to depend on the results of running a program? What if we want a Monadic build system, where the structure of the build graph can be determined dynamically? <span style="font-size:13px;">(Related: <a href="latest-update-how-to-build-an-mcp-server-with-gradio-437782.html" style="color:#2563eb; font-weight:600;">Latest Update: How to Build an MCP Server with Gradio...</a>)</span></p>
-<p>Industry observers note that the new experimental dynamic derivations feature allows the structure of the build graph to depend on the results of running a program. If I don’t want to wait for that feature to mature, what else can I do? <span style="font-size:13px;">(Related: <a href="industry-news-fine-tune-xlsr-wav2vec2-for-low-resource-asr-with-t-437802.html" style="color:#2563eb; font-weight:600;">Industry News: Fine-Tune XLSR-Wav2Vec2 for low-resource...</a>)</span></p>
+<p>What if you need the build graph to depend on the results of running a program? What if we want a Monadic build system, where the structure of the build graph can be determined dynamically? <span style="font-size:13px;">(Related: <a href="porting-fairseq-wmt19-translation-system-to-transformers-449405.html" style="color:#2563eb; font-weight:600;">Porting fairseq wmt19 translation system to transformer...</a>)</span></p>
+<p>Industry observers note that the new experimental dynamic derivations feature allows the structure of the build graph to depend on the results of running a program. If I don’t want to wait for that feature to mature, what else can I do? <span style="font-size:13px;">(Related: <a href="industry-news-trump-keeps-getting-accused-of-breaking-the-law-on--449415.html" style="color:#2563eb; font-weight:600;">Industry News: Trump keeps getting accused of breaking ...</a>)</span></p>
 <p>According to recent reports, nix has always had import-from-derivation (IFD) as a way to run a program during evaluation and use its output as an input to other derivations. The downside is that it pauses the evaluator to run the build, so it is forbidden in Nixpkgs.</p>
 <p>Can we cheat and run a program during evaluation, without tripping the IFD restriction for a build?</p>
 <p>Turns out there is a way to bypass the import-from-derivation limitation and yet still run a program during evaluation, capturing its output as an input to other derivations: builtins.exec.2.</p>
@@ -220,20 +220,20 @@ in the browser!</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="industry-news-jury-convicts-clearmont-missouri-man-for-unlawfully-434714.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #434714. Industry News: Jury Convicts Clearmont, Missouri Man for Unlawfully Possessing a  Firearm as a Convicted Felon
+        <a href="industry-news-todays-android-app-deals-and-freebies-star-wars-kot-448810.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #448810. Industry News: Today’s Android app deals and freebies: STAR WARS KOTOR 1 and 2, MEGA MAN X, Ace Attorney, more
         </a>
         
-        <a href="industry-news-latest-jersey-man-convicted-of-terrorism-offenses-r-434702.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #434702. Industry News: Latest Jersey Man Convicted of Terrorism Offenses Related to His Attempted Murder of Salman Rushdie Sentenced to 30 Years in Prison
+        <a href="industry-news-new-jersey-man-convicted-of-terrorism-offenses-rela-446355.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #446355. Industry News: New Jersey Man Convicted of Terrorism Offenses Related to His Attempted Murder of Salman Rushdie Sentenced to 30 Years in Prison
         </a>
         
-        <a href="industry-news-the-growth-driving-man-gets-beat-by-the-machine-ope-434625.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #434625. Industry News: The Growth-Driving Man Gets Beat By The Machine; OpenAI’s Incentives For Bigger Ad Budgets
+        <a href="industry-news-minnesota-double-standard-cost-a-good-man-his-life-444514.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #444514. Industry News: Minnesota Double Standard Cost a Good Man His Life
         </a>
         
-        <a href="industry-news-motive-studios-iron-man-flies-towards-a-2027-releas-431059.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #431059. Industry News: Motive Studio's Iron Man flies towards a 2027 release date with a reveal trailer full of neat flying and groan-worthy quips
+        <a href="industry-news-man-city-dismantled-by-psg-in-breathless-champions--440545.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #440545. Industry News: Man City dismantled by PSG in breathless Champions League battle
         </a>
         
     </div>

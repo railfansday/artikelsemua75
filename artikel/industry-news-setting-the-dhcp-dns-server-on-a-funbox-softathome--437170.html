@@ -152,8 +152,8 @@
 <p id="sec-start-437170">Sources indicate that I am blessed to be using Orange’s “Funbox” router, which is a SoftAtHome-based router that hands out its own address as the DNS server over DHCP. The web UI has no way to change this, and attempting to set it by writing to DHCPv4.Server.Pool.default through the JSON-RPC API at /ws failed with error 13, “Permission denied”.</p>
 <p>However, as it turns out, there is a way to set the DNS servers: it’s just hidden from the UI. Well, either that, or this is a mass assignment vulnerability in the router.</p>
 <p>Sources indicate that in the router’s admin panel you can set a few DHCP parameters: the Funbox’s own IP address, the LAN subnet mask, and the first and last addresses of the pool. Notably, there’s no field for the DNS servers. Saving those settings sends:.</p>
-<p>Recent findings suggest that which succeeds. Note, the context ID is just a token retrieved during login and goes in both the Authorization and X-Context headers. <span style="font-size:13px;">(Related: <a href="introducing-helmet-holistically-evaluating-long-context-language--437791.html" style="color:#2563eb; font-weight:600;">Introducing HELMET: Holistically Evaluating Long-contex...</a>)</span></p>
-<p id="sec-mid-437170">Luckily for us, we can simply add "DNSServers": "1.1.1.1,1.0.0.1" to the parameters, and the server happily sets them. <span style="font-size:13px;">(Related: <a href="latest-update-how-to-build-an-mcp-server-with-gradio-437782.html" style="color:#2563eb; font-weight:600;">Latest Update: How to Build an MCP Server with Gradio...</a>)</span></p>
+<p>Recent findings suggest that which succeeds. Note, the context ID is just a token retrieved during login and goes in both the Authorization and X-Context headers.</p>
+<p id="sec-mid-437170">Luckily for us, we can simply add "DNSServers": "1.1.1.1,1.0.0.1" to the parameters, and the server happily sets them.</p>
 <p>So, to change only the DNS and leave the rest of the LAN config alone, we first read the current values with getIPv4, swap in the newly introduced DNSServers, and send them all back with setIPv4:.</p>
 <p>The script needs curl and jq. Set password and dns. A status of null with no errors means it worked.</p>
 <p id="sec-end-437170">Sources indicate that it’s not obvious to me how long these settings actually persist for (i.e. a reboot, firmware patch, or an update pushed by Orange). So perhaps it’s worth setting it periodically?</p>
@@ -180,20 +180,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="industry-news-windows-server-2016-win-10-ltsc-2021-reach-end-of-s-448649.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #448649. Industry News: Windows Server 2016, Win 10 LTSC 2021 reach end of support next month, notes Microsoft
+        </a>
+        
+        <a href="industry-news-metal-gear-solid-4-guns-of-the-patriots-part-10-set-442627.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #442627. Industry News: Metal Gear Solid 4: Guns Of The Patriots: Part 10 – Setting Suns | Super Replay
+        </a>
+        
         <a href="industry-news-server-industry-revenue-nearly-doubles-as-ai-sucks--437176.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #437176. Industry News: Server industry revenue nearly doubles as AI sucks the life out of everything else
         </a>
         
-        <a href="industry-news-fine-tune-xlsr-wav2vec2-for-low-resource-asr-with-t-437802.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #437802. Industry News: Fine-Tune XLSR-Wav2Vec2 for low-resource ASR with 🤗 Transformers
-        </a>
-        
-        <a href="industry-news-director-of-machine-learning-insights-437801.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #437801. Industry News: Director of Machine Learning Insights
-        </a>
-        
-        <a href="industry-news-17-reasons-why-gradio-isnt-just-another-ui-library-437789.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #437789. Industry News: 17 Reasons Why Gradio Isn't Just Another UI Library
+        <a href="industry-news-trump-keeps-getting-accused-of-breaking-the-law-on--449415.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #449415. Industry News: Trump keeps getting accused of breaking the law on his construction projects
         </a>
         
     </div>

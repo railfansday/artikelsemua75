@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: How I stopped a Unity WebGL game crashing on iOS Safari</title>
+    <meta name="description" content="According to recent reports, dragon City is a Unity 2022.3 game portal that ships as a WebGL build inside a Progressive Web App. On desktop browsers and An">
+    <meta name="keywords" content="memory, unity, build, webgl, game, recent, desktop, heap">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/latest-update-how-i-stopped-a-unity-webgl-game-crashing-on-ios-sa-448367.html">
+    
+    <meta property="og:title" content="Latest Update: How I stopped a Unity WebGL game crashing on iOS Safari">
+    <meta property="og:description" content="According to recent reports, dragon City is a Unity 2022.3 game portal that ships as a WebGL build inside a Progressive Web App. On desktop browsers and An">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhf78ftalun4hghxuuyzv.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/latest-update-how-i-stopped-a-unity-webgl-game-crashing-on-ios-sa-448367.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: How I stopped a Unity WebGL game crashing on iOS Safari">
+    <meta name="twitter:description" content="According to recent reports, dragon City is a Unity 2022.3 game portal that ships as a WebGL build inside a Progressive Web App. On desktop browsers and An">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhf78ftalun4hghxuuyzv.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: How I stopped a Unity WebGL game crashing on iOS Safari", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhf78ftalun4hghxuuyzv.png"], "datePublished": "2026-12-16T04:30:00", "dateModified": "2026-12-16T05:47:10.995189", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/latest-update-how-i-stopped-a-unity-webgl-game-crashing-on-ios-sa-448367.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Latest Update: How I stopped a Unity WebGL game crashing on iOS Safari?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Latest Update: How I stopped a Unity WebGL game crashing on ' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚠️ Warning</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: How I stopped a Unity WebGL game crashing on iOS Safari</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 3 min read (617 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, dragon City is a Unity 2022.3 game portal that ships as a WebGL build inside a Progressive Web App.</li><li style='margin-bottom:6px;'>The fix was to bring peak memory under 200 MB.</li><li style='margin-bottom:6px;'>According to recent reports, A Unity WebGL build keeps its whole managed and native heap in one block of WebAssembly memory.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-448367"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-448367"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-448367"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Latest Update: How I stopped a Unity WebGL game crashing on iOS Safari" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhf78ftalun4hghxuuyzv.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-448367">According to recent reports, dragon City is a Unity 2022.3 game portal that ships as a WebGL build inside a Progressive Web App. On desktop browsers and Android it ran well. On iOS Safari it crashed every so often with out-of-memory errors, which on a phone just looks like the page reloading in the middle of play.</p>
+<p>The fix was to bring peak memory under 200 MB. After that the crashes stopped. Here's what made the difference.</p>
+<p>According to recent reports, A Unity WebGL build keeps its whole managed and native heap in one block of WebAssembly memory. When that block needs to grow, the browser has to find room for a bigger one, and iOS gives a single tab much less room than a desktop browser does. So a build that peaks a little too high, or grows at the wrong moment, gets the tab killed. <span style="font-size:13px;">(Related: <a href="industry-news-trump-keeps-getting-accused-of-breaking-the-law-on--449415.html" style="color:#2563eb; font-weight:600;">Industry News: Trump keeps getting accused of breaking ...</a>)</span></p>
+<p>That means two things matter: how high memory peaks, and how it grows.</p>
+<p>According to recent reports, unity's WebGL Player Settings let you set the initial heap size, the maximum, and how it grows. The defaults are built for desktop. I measured what the game really used at its busiest point, set the initial size close to that so it rarely needed to grow during play, and capped the maximum so a leak would show up in testing instead of in a player's tab.</p>
+<p>Substantial bundles are expensive twice on the web: the downloaded file and the loaded assets sit in memory together for a while. I split content into smaller bundles loaded only when a player opens that part of the portal, and unloaded them when they leave, so memory comes back down after each section instead of creeping up all session. <span style="font-size:13px;">(Related: <a href="latest-update-block-sparse-matrices-for-smaller-and-faster-langua-449408.html" style="color:#2563eb; font-weight:600;">Latest Update: Block Sparse Matrices for Smaller and Fa...</a>)</span></p>
+<p>Switching to URP with mobile shader targets cut down the shaders and variants the build carries. That's memory you pay for on every device, whether or not a given scene uses them.</p>
+<p id="sec-mid-448367">Desktop profiling didn't show the problem. What helped was running the build on an actual iPhone and watching memory while playing through the heaviest flows, then repeating after each change.</p>
+<p>Recent findings suggest that average peak memory dropped below 200 MB and the iOS crashes stopped. Because the portal is a PWA, a service worker also caches the build, so returning players load in under 3 seconds and nobody has to install anything.</p>
+<p>It has been revealed that if you're shipping Unity to the mobile web, test on iOS early. It's where memory problems show up first.</p>
+<p>I've written up the rest of the project, including the PWA wrapper and the JavaScript to C# bridge, on the Dragon City project page.</p>
+<p>Vikas Singh is the founder of White Cube Studios, a game, web and media studio in India working in Unreal Engine 5, Unity 6 and Godot 4.</p>
+<p>"How high memory peaks, and how it grows" is the distinction that matters here, Vikas — most WebGL advice chases download size, but iOS Safari is killing you on the heap's growth curve, not the file. Setting the maximum heap deliberately is the underrated move: it turns a slow leak from a silent crash three screens later into a visible failure you can actually catch in testing.</p>
+<p>One thing I'd add to your bundle point: unloading aggressively only helps if the next screen doesn't immediately reload the same assets, or you've traded memory pressure for a loading spinner. The win is matching bundle boundaries to real navigation paths, not just making bundles smaller.</p>
+<p id="sec-end-448367">You got average peak under 200 MB — do you remember roughly where it started, and which of the four changes moved the number the most on the real iPhone?</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/whitecubestudios/how-i-stopped-a-unity-webgl-game-crashing-on-ios-safari-20l2" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-to-host-a-unity-game-in-a-space-449210.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #449210. How to host a Unity game in a Space
+        </a>
+        
+        <a href="latest-update-ios-274-adds-latest-image-search-feature-to-safari-441719.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #441719. Latest Update: iOS 27.4 adds latest Image Search feature to Safari
+        </a>
+        
+        <a href="latest-update-ai-for-game-development-creating-a-farming-game-in--449249.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #449249. Latest Update: AI for Game Development: Creating a Farming Game in 5 Days. Part 2
+        </a>
+        
+        <a href="2d-asset-generation-ai-for-game-development-4-449242.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #449242. 2D Asset Generation: AI for Game Development #4
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
