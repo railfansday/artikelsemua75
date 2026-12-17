@@ -150,9 +150,9 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-460105">Industry observers note that today we introduce hf-s3ream, a tool that copies data from an AWS S3 bucket into a Hugging Face Storage Bucket. You can start it from a terminal or from a web page. The copy itself runs on HF Jobs, billed by the minute. Many jobs share the work, so the data moves fast from cloud to cloud, and none of it goes through your laptop or your network.</p>
-<p>hf-s3ream is built for large datasets: many terabytes, and hundreds of thousands of files. It is open source, and it is the tool we suggest to partners who bring large datasets from S3. <span style="font-size:13px;">(Related: <a href="hugging-face-to-sell-open-source-robots-thanks-to-pollen-robotics-460883.html" style="color:#2563eb; font-weight:600;">Hugging Face to sell open-source robots thanks to Polle...</a>)</span></p>
-<p>To use it from a terminal, install it as an extension of the hf CLI, and start a copy:. <span style="font-size:13px;">(Related: <a href="stop-treating-agents-as-one-off-projects-and-start-running-them-a-460906.html" style="color:#2563eb; font-weight:600;">Stop treating agents as one-off projects and start runn...</a>)</span></p>
-<p>You can also start it from your browser: the hf-s3ream Space is the web interface of the tool, on Hugging Face. There is nothing to install. A live graph shows the copy's progress and its cost.</p>
+<p>hf-s3ream is built for large datasets: many terabytes, and hundreds of thousands of files. It is open source, and it is the tool we suggest to partners who bring large datasets from S3. <span style="font-size:13px;">(Related: <a href="industry-news-hosting-your-models-and-datasets-on-hugging-face-sp-472361.html" style="color:#2563eb; font-weight:600;">Industry News: Hosting your Models and Datasets on Hugg...</a>)</span></p>
+<p>To use it from a terminal, install it as an extension of the hf CLI, and start a copy:.</p>
+<p>You can also start it from your browser: the hf-s3ream Space is the web interface of the tool, on Hugging Face. There is nothing to install. A live graph shows the copy's progress and its cost. <span style="font-size:13px;">(Related: <a href="industry-news-faster-tensorflow-models-in-hugging-face-transforme-472383.html" style="color:#2563eb; font-weight:600;">Industry News: Faster TensorFlow models in Hugging Face...</a>)</span></p>
 <p>If you close the terminal or the browser tab, the copy keeps going. To follow it again later, run hf s3ream attach from any terminal, or open the Space again with the same address, which names the copy.</p>
 <p>Before starting, both show you a blueprint with the estimated time and cost. Then many copy jobs run in parallel, and the tool checks the destination once they're done. These jobs write with Xet, the storage system of the Hub, which uploads only the chunks that the storage does not have yet. So when a part of the copy fails and starts again, or when you run the copy again, the data already stored is not uploaded again. In our largest test, hf-s3ream copied more than 1,000 TiB across 11.7 million files in less than 6 hours, for less than $1 of Jobs per TiB.</p>
 <p>In a recent development, say your data is in S3 and you want it in a Hugging Face Bucket. Today there are three common ways to move it:.</p>
@@ -223,20 +223,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="introducing-storage-buckets-on-the-hugging-face-hub-460665.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #460665. Introducing Storage Buckets on the Hugging Face Hub
+        <a href="the-partnership-amazon-sagemaker-and-hugging-face-472376.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #472376. The Partnership: Amazon SageMaker and Hugging Face
         </a>
         
-        <a href="from-hugging-face-to-amazon-sagemaker-studio-in-one-click-460490.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #460490. From Hugging Face to Amazon SageMaker Studio in one click
+        <a href="tech-report-deploy-hugging-face-models-easily-with-amazon-sagemak-472368.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #472368. Tech Report: Deploy Hugging Face models easily with Amazon SageMaker
         </a>
         
-        <a href="breaking-record-train-and-deploy-from-one-place-with-strands-agen-460429.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #460429. Breaking: Record, train, and deploy from one place with Strands Agents, LeRobot, and Hugging Face Storage Buckets
+        <a href="tech-report-deploy-gpt-j-6b-for-inference-using-hugging-face-tran-472346.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #472346. Tech Report: Deploy GPT-J 6B for inference using  Hugging Face Transformers and Amazon SageMaker
         </a>
         
-        <a href="how-hugging-face-inference-endpoints-jobs-and-buckets-power-searc-460407.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #460407. How Hugging Face Inference Endpoints, Jobs, and Buckets Power Search on Papers with Code
+        <a href="introducing-the-hugging-face-llm-inference-container-for-amazon-s-472169.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #472169. Introducing the Hugging Face LLM Inference Container for Amazon SageMaker
         </a>
         
     </div>

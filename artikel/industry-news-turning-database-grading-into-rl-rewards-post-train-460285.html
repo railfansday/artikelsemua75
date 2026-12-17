@@ -150,10 +150,10 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-460285">In a recent development, this is the follow up to our first blog post, The Agent Noted It Was Done. The Database Disagreed. ThinkingBox-Training is now available on GitHub.</p>
-<p>We built ThinkingBox to evaluate an agent's work by comparing the final database state with the expected outcome. We then used the same kind of executable signal as a reward on training tasks outside ThinkingBox-Bench. For Qwen3.8-27B, average success rose from 51.70% to 60.78%, while tasks completed correctly on all twenty attempts rose from 38 to 107 with 50 GRPO steps.</p>
-<p>Figure 1. ThinkingBox turns executable checks of terminal database state into rewards for post-training agents on tasks outside ThinkingBox-Bench. <span style="font-size:13px;">(Related: <a href="stop-treating-agents-as-one-off-projects-and-start-running-them-a-460906.html" style="color:#2563eb; font-weight:600;">Stop treating agents as one-off projects and start runn...</a>)</span></p>
+<p>We built ThinkingBox to evaluate an agent's work by comparing the final database state with the expected outcome. We then used the same kind of executable signal as a reward on training tasks outside ThinkingBox-Bench. For Qwen3.8-27B, average success rose from 51.70% to 60.78%, while tasks completed correctly on all twenty attempts rose from 38 to 107 with 50 GRPO steps. <span style="font-size:13px;">(Related: <a href="distributed-training-train-bartt5-for-summarization-using-transfo-472374.html" style="color:#2563eb; font-weight:600;">Distributed Training: Train BART/T5 for Summarization u...</a>)</span></p>
+<p>Figure 1. ThinkingBox turns executable checks of terminal database state into rewards for post-training agents on tasks outside ThinkingBox-Bench. <span style="font-size:13px;">(Related: <a href="deep-learning-over-the-internet-training-language-models-collabor-472366.html" style="color:#2563eb; font-weight:600;">Deep Learning over the Internet: Training Language Mode...</a>)</span></p>
 <p>We built ThinkingBox to catch agents that say they are done when they are not.</p>
-<p>Each of its 507 tasks in ThinkingBox-Bench (our benchmark dataset) hands an agent a real backend and a set of tools, lets it work, then checks what really changed in the database. In the first post, we caught a model closing a customer's ticket as resolved while the carrier exception behind it was still open. Nine competent-looking tool calls, one wrong database row. <span style="font-size:13px;">(Related: <a href="hostinger-vps-in-2026-hands-on-with-the-ai-managed-vps-460900.html" style="color:#2563eb; font-weight:600;">Hostinger VPS in 2026: Hands-On With the AI-Managed VPS...</a>)</span></p>
+<p>Each of its 507 tasks in ThinkingBox-Bench (our benchmark dataset) hands an agent a real backend and a set of tools, lets it work, then checks what really changed in the database. In the first post, we caught a model closing a customer's ticket as resolved while the carrier exception behind it was still open. Nine competent-looking tool calls, one wrong database row.</p>
 <p>Then we noticed what we had built. For most tasks, an executable check can return 1 or 0 directly from the final database state. That is not just a grader. This can be a reward function.+.</p>
 <p>Industry observers note that so we constructed a training pool from ThinkingBox-format tasks outside the benchmark and used their executable outcomes as rewards. The catch was choosing which tasks are suitable for agent training: most tasks are either already solved or hopeless for the model in front of you, and both teach it nothing.</p>
 <p>Difficulty is policy-relative: a task is hard for the current model only until that model learns it.</p>
@@ -276,6 +276,10 @@ aggregation.</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="claude-and-chatgpt-project-tips-training-ai-agents-to-work-withou-469172.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #469172. Claude and ChatGPT Project Tips, Training AI Agents to Work Without You, and Industry News
+        </a>
+        
         <a href="industry-news-post-training-isaac-gr00t-n15-for-lerobot-so-101-ar-460845.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #460845. Industry News: Post-Training Isaac GR00T N1.5 for LeRobot SO-101 Arm
         </a>
@@ -284,12 +288,8 @@ aggregation.</p>
             📰 #460770. Smol2Operator: Post-Training GUI Agents for Computer Use
         </a>
         
-        <a href="breaking-claude-and-chatgpt-project-tips-training-ai-agents-to-wo-457755.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #457755. Breaking: Claude and ChatGPT Project Tips, Training AI Agents to Work Without You, and Industry News
-        </a>
-        
-        <a href="jupyter-agents-training-llms-to-reason-with-notebooks-460782.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #460782. Jupyter Agents: training LLMs to reason with notebooks
+        <a href="industry-news-lora-training-scripts-of-the-world-unite-472078.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #472078. Industry News: LoRA training scripts of the world, unite!
         </a>
         
     </div>
