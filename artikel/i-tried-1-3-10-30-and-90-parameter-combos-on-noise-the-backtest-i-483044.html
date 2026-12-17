@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I tried 1, 3, 10, 30 and 90 parameter combos on noise. The backtest improved every time.</title>
+    <meta name="description" content="An optimizer tries many settings and reveals you the best one. On data with no edge at all, it still returns a winner. The more settings it tries, the bett">
+    <meta name="keywords" content="search, only, best, recent, averages, pine, trades, backtest">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/i-tried-1-3-10-30-and-90-parameter-combos-on-noise-the-backtest-i-483044.html">
+    
+    <meta property="og:title" content="I tried 1, 3, 10, 30 and 90 parameter combos on noise. The backtest improved every time.">
+    <meta property="og:description" content="An optimizer tries many settings and reveals you the best one. On data with no edge at all, it still returns a winner. The more settings it tries, the bett">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frexwri0wqlhpsra1n8si.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/i-tried-1-3-10-30-and-90-parameter-combos-on-noise-the-backtest-i-483044.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="I tried 1, 3, 10, 30 and 90 parameter combos on noise. The backtest improved every time.">
+    <meta name="twitter:description" content="An optimizer tries many settings and reveals you the best one. On data with no edge at all, it still returns a winner. The more settings it tries, the bett">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frexwri0wqlhpsra1n8si.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "I tried 1, 3, 10, 30 and 90 parameter combos on noise. The backtest improved every time.", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frexwri0wqlhpsra1n8si.png"], "datePublished": "2026-12-17T21:56:42", "dateModified": "2026-12-17T22:00:46.077564", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/i-tried-1-3-10-30-and-90-parameter-combos-on-noise-the-backtest-i-483044.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding I tried 1, 3, 10, 30 and 90 parameter combos on noise. The backtest improved eve?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'I tried 1, 3, 10, 30 and 90 parameter combos on noise. The b' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>I tried 1, 3, 10, 30 and 90 parameter combos on noise. The backtest improved every time.</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 2 min read (450 words, 📖 Standard)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>An optimizer tries many settings and reveals you the best one.</li><li style='margin-bottom:6px;'>Recent findings suggest that then the twist.</li><li style='margin-bottom:6px;'>One pair, picked blind, averages +0.5% on the tuning half.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-483044"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-483044"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-483044"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="I tried 1, 3, 10, 30 and 90 parameter combos on noise. The backtest improved every time." loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frexwri0wqlhpsra1n8si.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-483044">An optimizer tries many settings and reveals you the best one. On data with no edge at all, it still returns a winner. The more settings it tries, the better that winner looks.</p>
+<p>I measured how fast that happens.</p>
+<p>Recent findings suggest that then the twist. The search only gets to try the first 1, 3, 10, 30 or all 90 pairs, in one fixed shuffled order. <span style="font-size:13px;">(Related: <a href="majority-of-americans-support-government-run-health-care-for-firs-483961.html" style="color:#2563eb; font-weight:600;">Majority of Americans support government-run health car...</a>)</span></p>
+<p>Standard library only. It prints:. <span style="font-size:13px;">(Related: <a href="17-reasons-why-gradio-isnt-just-another-ui-library-483938.html" style="color:#2563eb; font-weight:600;">17 Reasons Why Gradio Isn't Just Another UI Library...</a>)</span></p>
+<p>One pair, picked blind, averages +0.5% on the tuning half. That's noise, as it should be.</p>
+<p>The best of 3 averages +8.0%. The best of 10 averages +15.8%. The best of 90 averages +23.5%.</p>
+<p>The data never changed. Only the number of tries did.</p>
+<p>In a recent development, most of the gain comes early. The first 10 pairs bought 15.8 points. The next 80 bought 7.7 more. A small search isn't a safe search.</p>
+<p>On the held-back half, the picked pair lands within a few points of zero. The size of the search makes no difference.</p>
+<p>It loses money in more than half the series in every row: 104 to 116 of 200.</p>
+<p id="sec-mid-483044">Sources indicate that that gap is the overfit. The search bought a better report. It didn't buy a better strategy.</p>
+<p>Real prices might hold an edge. The search bonus rides on top of it, and the report can't tell you which part is which.</p>
+<p>Every setting you try counts. That includes the ones you tried by hand and forgot. Each tweak and rerun is one more combo.</p>
+<p>In a recent development, the fix in the Python is one line: test on bars the search never saw. In Pine that takes two date inputs. This script trades only between the dates you set and shades the window:.</p>
+<p>Once you've looked at the held-back range, it stops being held back.</p>
+<p>I ran it on SPY daily in Sidechair's Pine editor on Dec 17, 2026. The default window is 2022-01-01 to 2024-01-01. It took six trades, 33.33% of them profitable, for a net -12.14%.</p>
+<p>The same 20/50 rules with the same costs and no date filter made +81.87% over 20 trades.</p>
+<p>The rules are identical. Only the window differs, and the verdict flips. Both numbers are hypothetical, and six trades prove nothing either way. A single date range describes itself and nothing more.</p>
+<p>Sidechair's editor doesn't sweep parameters, optimize or produce a walk-forward report. Splitting dates by hand is the nearest thing.</p>
+<p>Sources indicate that the Sidechair Pine editor runs Pine v6 in your browser. You can write and run without an account.</p>
+<p id="sec-end-483044">In a recent development, the checklist version of this post is How to avoid overfitting a backtest. Backtest results are hypothetical.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/sidechair/i-tried-1-3-10-30-and-90-parameter-combos-on-noise-the-backtest-improved-every-time-53cc" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-from-climbs-to-time-trials-we-rounded-up-the-ironma-482183.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #482183. Latest Update: From Climbs to Time Trials: We Rounded Up the Ironman Races Tailored for Every Type of Cyclist
+        </a>
+        
+        <a href="mls-cup-playoffs-ranking-every-potential-final-with-first-time-ch-473772.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #473772. MLS Cup Playoffs: Ranking every potential final with first-time champion guaranteed
+        </a>
+        
+        <a href="my-monitoring-tool-stated-0-events-6-times-in-a-row-it-was-lying--471843.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #471843. My Monitoring Tool Stated "0 Events" 6 Times in a Row. It Was Lying Every Time.
+        </a>
+        
+        <a href="what-i-do-every-time-i-get-an-irs-notice-471647.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #471647. What I do every time I get an IRS notice
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

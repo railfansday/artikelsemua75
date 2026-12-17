@@ -150,9 +150,9 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-471733">Hugging Face stores over 30 PB of models, datasets, and spaces in Git LFS repositories. Because Git stores and versions at the file level, any change to a file requires re-uploading the full asset – expensive operations when average Parquet and CSV files on the Hub range between 200-300 MB, average Safetensor files around 1 GB, and GGUF files can exceed 8 GB. Imagine modifying just a single line of metadata in a GGUF file and waiting for the multi-gigabyte file to upload; in addition to user time and transfer costs, Git LFS also then needs to save full versions of both files, bloating storage costs.</p>
-<p>The plot below illustrates the growth of LFS storage in model, dataset, and space repositories on the Hub between March 2022 and September 2024:. <span style="font-size:13px;">(Related: <a href="latest-update-how-to-train-a-new-language-model-from-scratch-usin-472393.html" style="color:#2563eb; font-weight:600;">Latest Update: How to train a new language model from s...</a>)</span></p>
-<p>Industry observers note that hugging Face's Xet team is taking a different approach to storage by storing files as chunks. By only transferring modified chunks, we can dramatically improve both storage efficiency and iteration speed while ensuring reliable access to evolving datasets and models. Here’s how it works. <span style="font-size:13px;">(Related: <a href="how-to-generate-text-using-different-decoding-methods-for-languag-472392.html" style="color:#2563eb; font-weight:600;">How to generate text: using different decoding methods ...</a>)</span></p>
-<p>The method that we use to chunk files is called content-defined chunking (CDC). Instead of treating a file as an indivisible unit, CDC breaks files down into variable-sized chunks, using the data to define boundaries. To compute the chunks, we apply a rolling hash algorithm that scans the file’s byte sequence.</p>
+<p>The plot below illustrates the growth of LFS storage in model, dataset, and space repositories on the Hub between March 2022 and September 2024:.</p>
+<p>Industry observers note that hugging Face's Xet team is taking a different approach to storage by storing files as chunks. By only transferring modified chunks, we can dramatically improve both storage efficiency and iteration speed while ensuring reliable access to evolving datasets and models. Here’s how it works. <span style="font-size:13px;">(Related: <a href="industry-news-ro-khanna-picks-biden-white-house-chief-of-staff-to-483973.html" style="color:#2563eb; font-weight:600;">Industry News: Ro Khanna picks Biden White House chief ...</a>)</span></p>
+<p>The method that we use to chunk files is called content-defined chunking (CDC). Instead of treating a file as an indivisible unit, CDC breaks files down into variable-sized chunks, using the data to define boundaries. To compute the chunks, we apply a rolling hash algorithm that scans the file’s byte sequence. <span style="font-size:13px;">(Related: <a href="visual-salamandra-pushing-the-boundaries-of-multimodal-understand-483943.html" style="color:#2563eb; font-weight:600;">Visual Salamandra: Pushing the Boundaries of Multimodal...</a>)</span></p>
 <p>Consider a file with the contents:.</p>
 <p>We’re using text for illustration, but this could be any sequence of bytes.</p>
 <p>A rolling hash algorithm computes a hash over a sliding window of data. In this case, with a window of length 4 the hash would be computed first over tran, then rans, then ansf and so on until the end of the file.</p>
@@ -195,20 +195,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="breaking-improving-hugging-face-training-efficiency-through-packi-471873.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #471873. Breaking: Improving Hugging Face Training Efficiency Through Packing with Flash Attention 2
+        <a href="industry-news-improving-hugging-face-model-access-for-kaggle-owne-483927.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #483927. Industry News: Improving Hugging Face Model Access for Kaggle Owners
         </a>
         
-        <a href="industry-news-from-chunks-to-blocks-accelerating-uploads-and-down-471567.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #471567. Industry News: From Chunks to Blocks: Accelerating Uploads and Downloads on the Hub
+        <a href="industry-news-improving-medical-literature-search-with-llm-assist-483054.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #483054. Industry News: Improving Medical Literature Search With LLM-Assisted Query Reformulation
         </a>
         
-        <a href="industry-news-tomorrows-battlefield-6-patch-is-the-first-step-tow-466261.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #466261. Industry News: Tomorrow’s Battlefield 6 patch is the first step towards improving footstep audio, and it might actually fix the settings reset bug
+        <a href="industry-news-united-states-files-action-to-recover-more-than-1-b-481228.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #481228. Industry News: United States Files Action to Recover More Than $1 Billion in Cryptocurrency Assets Related to North Korean Cyber Actors in Binance Hack
         </a>
         
-        <a href="industry-news-7-best-on-premises-storage-solution-for-backup-in-2-460602.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #460602. Industry News: 7 Best On-Premises Storage Solution for Backup in 2027
+        <a href="industry-news-trump-vetoes-epstein-files-disclosure-bill-479153.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #479153. Industry News: Trump Vetoes Epstein Files Disclosure Bill
         </a>
         
     </div>

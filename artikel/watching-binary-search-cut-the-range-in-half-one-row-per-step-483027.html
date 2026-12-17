@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watching Binary Search Cut the Range in Half, One Row per Step</title>
+    <meta name="description" content="In a recent development, in this series, we use JSVisualizer, a free browser-based tool, to understand classic algorithms by watching them run. Last time w">
+    <meta name="keywords" content="range, search, array, right, loop, exec, trace, view">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua75/artikel/watching-binary-search-cut-the-range-in-half-one-row-per-step-483027.html">
+    
+    <meta property="og:title" content="Watching Binary Search Cut the Range in Half, One Row per Step">
+    <meta property="og:description" content="In a recent development, in this series, we use JSVisualizer, a free browser-based tool, to understand classic algorithms by watching them run. Last time w">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgmttbvgrj4zacmidavwl.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua75/artikel/watching-binary-search-cut-the-range-in-half-one-row-per-step-483027.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Watching Binary Search Cut the Range in Half, One Row per Step">
+    <meta name="twitter:description" content="In a recent development, in this series, we use JSVisualizer, a free browser-based tool, to understand classic algorithms by watching them run. Last time w">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgmttbvgrj4zacmidavwl.png">
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Watching Binary Search Cut the Range in Half, One Row per Step", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgmttbvgrj4zacmidavwl.png"], "datePublished": "2026-12-17T22:00:00", "dateModified": "2026-12-17T22:00:44.946935", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua75/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua75/artikel/watching-binary-search-cut-the-range-in-half-one-row-per-step-483027.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the latest update regarding Watching Binary Search Cut the Range in Half, One Row per Step?", "acceptedAnswer": {"@type": "Answer", "text": "This report covers key developments in General originally reported by Dev."}}, {"@type": "Question", "name": "Which category does 'Watching Binary Search Cut the Range in Half, One Row per St' belong to?", "acceptedAnswer": {"@type": "Answer", "text": "This article is indexed under the General section on Global News Desk."}}]}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Watching Binary Search Cut the Range in Half, One Row per Step</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 6 min read (1166 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, in this series, we use JSVisualizer, a free browser-based tool, to understand classic algorithms by watching them run.</li><li style='margin-bottom:6px;'>This time the topic is binary search, and the star of the show is the Exec Trace view.</li><li style='margin-bottom:6px;'>Recent findings suggest that say you want to find a value in an array that's sorted from smallest to largest.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-483027"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-483027"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-483027"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Watching Binary Search Cut the Range in Half, One Row per Step" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgmttbvgrj4zacmidavwl.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-483027">In a recent development, in this series, we use JSVisualizer, a free browser-based tool, to understand classic algorithms by watching them run. Last time we looked at sorting.</p>
+<p>This time the topic is binary search, and the star of the show is the Exec Trace view.</p>
+<p>Recent findings suggest that say you want to find a value in an array that's sorted from smallest to largest. You could check every element from the front, but because the array is sorted, there's a faster way. Look at the middle element. If it's smaller than what you want, search only the right half; if it's larger, search only the left half. Repeat, and the range you're searching shrinks by half each time. That's binary search.</p>
+<p>lo and hi are the indexes (the positions of elements in the array, counting from 0) of the left and right ends of the range still being searched. mid is the middle, and Math.floor drops anything after the decimal point. If the value is found, found holds its index; otherwise it stays -1. <span style="font-size:13px;">(Related: <a href="latest-update-most-republicans-still-want-gop-to-follow-trumps-le-483965.html" style="color:#2563eb; font-weight:600;">Latest Update: Most Republicans still want GOP to follo...</a>)</span></p>
+<p>The idea is simple, but the code raises questions:.</p>
+<p>Sources indicate that if you step through the program and look only at its current state, it's hard to compare lo and hi with their values on earlier passes. JSVisualizer's Exec Trace view lists every step where something happens, such as an assignment or a condition check, one row per step from top to bottom, so you can compare one pass with the next. <span style="font-size:13px;">(Related: <a href="pennsylvania-gov-shapiro-opts-state-into-trumps-scholarship-bluep-483971.html" style="color:#2563eb; font-weight:600;">Pennsylvania Gov. Shapiro opts state into Trump’s schol...</a>)</span></p>
+<p>Paste the code into JSVisualizer, press ▶ Run, and open the Exec Trace tab. Press the End key to jump to the end:.</p>
+<p>If the array diagram gets cut off, drag the right edge of the "Array" column header to widen it.</p>
+<p>Read down the table and pick out lo, hi, and mid on each pass of the loop:.</p>
+<p>Industry observers note that in the table itself, the LO column turns orange on the lo = mid + 1; row, and the HI column turns orange on the hi = mid - 1; row. In the array diagrams, lo moves from index 0 to 4 and hi from 7 to 4, until lo, hi, and mid all sit under index 4. As long as the value isn't found, each pass moves exactly one end of the range inward.</p>
+<p>The number of elements from lo to hi is 8 on the first pass, 4 on the second (indexes 4 to 7), and 1 on the third (index 4 only). Each check that misses cuts the range to half or less. So even with 1,000 elements, at most 10 checks tell you whether the value is there (2 multiplied by itself 10 times is 1,024). Checking one by one from the front could take 1,000.</p>
+<p>Sources indicate that doubling the number of elements adds at most one more check. Growth like this is written O(log n). It's the same growth as the halving fastPower from the recursion post, and very different from the O(n²) we saw with nested loops and sorting.</p>
+<p>It has been revealed that the catch is that this code only works correctly when the array is sorted from smallest to largest. That's what lets you say, "the target is bigger than the middle value, so it can't be in the left half." This is one reason sorting, from the previous post, is so useful: it makes data quick to search later.</p>
+<p id="sec-mid-483027">On the first pass we checked a[3] (21) and learned it isn't 30. So the next range starts at index 4, not 3. That's the + 1 in lo = mid + 1.</p>
+<p>If you write lo = mid instead, the cell you already checked stays in the range. Say you're looking for 64 and reach lo = 6, hi = 7. Rounding down makes mid = 6. a[6] (57) is less than 64, so you want to move right, but lo = mid leaves lo at 6. The range doesn't change, so the same step repeats and the loop never ends.</p>
+<p>According to recent reports, what guarantees the loop eventually ends is that the range always shrinks after a miss. It's the same idea as "every call gets closer to the stopping condition" from the recursion post.</p>
+<p>Change the loop condition to lo &lt; hi and search for 64, the last element:.</p>
+<p>According to recent reports, 64 is in the array, but the result is -1. Read the bottom of the table to see why. lo moves right to 4, 6, and then 7. Once lo and hi are both 7, the LO &lt; HI column on the next row indicates false. In the array diagram, too, lo and hi both sit under the 64 at index 7. One element is still in the range, but the loop ends before checking it.</p>
+<p>Industry observers note that in this style, the number of elements left in the range is hi - lo + 1. lo === hi doesn't mean the range is empty: one element is still there. The range is empty only when lo &gt; hi. That's why the loop condition is lo &lt;= hi.</p>
+<p>A mistake like this, where something is off by exactly one, is called an off-by-one error, and binary search is famous for them. In the Exec Trace view, you can find where things went wrong just by comparing LO and HI in the last few rows, or where lo and hi sit in the array diagrams, to see exactly when the search gave up. The Exec Trace view isn't just for reading a program from top to bottom; when you get a result you didn't expect, you can also read backward to find the cause.</p>
+<p>It has been revealed that there's another common way to write this: set hi to a.length, one past the right end. Then the range is "from lo up to, but not including, hi," so the correct pairing is while (lo &lt; hi) with hi = mid, and that version is widely used too. So lo &lt; hi isn't wrong in itself. What matters is deciding whether hi points at the right end or one past it, and then making the loop condition and the updates match. The bug here is a loop condition that doesn't match an hi pointing at the right end.</p>
+<p>In a recent development, open the link below and press ▶ Run; the Exec Trace view opens. Press End to see the whole table, or step with ▷ Human (the h key) and watch the rows appear one at a time.</p>
+<p>▶ Open in JSVisualizer (binary search, Exec Trace view).</p>
+<p>It has been revealed that to change the code, press ✏ Edit. Before each run, predict the table:.</p>
+<p>A couple more programs to play with:.</p>
+<p id="sec-end-483027">According to recent reports, next up: Fibonacci numbers, computed recursively. We'll use the Call Tree view to see the same work being done over and over, then try a fix called memoization.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/tntetsu/watching-binary-search-cut-the-range-in-half-one-row-per-step-2c90" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-more-than-one-third-of-legal-departments-slowed-hiring-c-480883.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #480883. Breaking: More than one-third of legal departments slowed hiring, cut positions, new report states
+        </a>
+        
+        <a href="breaking-physicists-are-planning-a-newly-introduced-giant-telesco-479399.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #479399. Breaking: Physicists are planning a newly introduced, giant telescope beneath Antarctica to search for mysterious 'ghost' particles — and it's 8 times bigger than the last one
+        </a>
+        
+        <a href="industry-news-chinese-vehicle-ban-one-step-closer-to-reality-afte-478797.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #478797. Industry News: Chinese Vehicle Ban One Step Closer To Reality After Getting Senate Approval
+        </a>
+        
+        <a href="5-long-range-evs-one-charge-which-goes-the-farthest-video-478542.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #478542. 5 long-range EVs, one charge — Which goes the farthest? [Video]
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

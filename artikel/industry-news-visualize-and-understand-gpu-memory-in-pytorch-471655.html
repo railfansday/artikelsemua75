@@ -150,8 +150,8 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-471655">You must be familiar with this message 🤬:.</p>
-<p>While it's easy to see that GPU memory is full, understanding why and how to fix it can be more challenging. In this tutorial, we'll go step by step on how to visualize and understand GPU memory usage in PyTorch during training. We’ll also see how to estimate memory requirements and optimize GPU memory usage. <span style="font-size:13px;">(Related: <a href="hugging-face-on-pytorch-xla-tpus-472382.html" style="color:#2563eb; font-weight:600;">Hugging Face on PyTorch / XLA TPUs...</a>)</span></p>
-<p>PyTorch provides a handy tool for visualizing GPU memory usage:. <span style="font-size:13px;">(Related: <a href="accelerating-pytorch-distributed-fine-tuning-with-intel-technolog-472354.html" style="color:#2563eb; font-weight:600;">Accelerating PyTorch distributed fine-tuning with Intel...</a>)</span></p>
+<p>While it's easy to see that GPU memory is full, understanding why and how to fix it can be more challenging. In this tutorial, we'll go step by step on how to visualize and understand GPU memory usage in PyTorch during training. We’ll also see how to estimate memory requirements and optimize GPU memory usage. <span style="font-size:13px;">(Related: <a href="accelerating-pytorch-transformers-with-intel-sapphire-rapids-part-483952.html" style="color:#2563eb; font-weight:600;">Accelerating PyTorch Transformers with Intel Sapphire R...</a>)</span></p>
+<p>PyTorch provides a handy tool for visualizing GPU memory usage:.</p>
 <p>It has been revealed that running this code generates a profile.pkl file that contains a history of GPU memory usage during execution. You can visualize this history at: https://pytorch.org/memory_viz.</p>
 <p>By dragging and dropping your profile.pkl file, you will see a graph like this:.</p>
 <p>Let's break down this graph into key parts:.</p>
@@ -162,7 +162,7 @@
 <p>5,000×10,000 elements in float32 (4 bytes)  ⟹  (5×107)×4 bytes=0.2 GB. 5{,}000 \times 10{,}000 \text{ elements in } \texttt{float32 }\text{(4 bytes)} \implies (5 \times 10^7) \times 4 \, \text{bytes} = 0.2 \, \text{GB}.5,000×10,000 elements in float32 (4 bytes)⟹(5×107)×4bytes=0.2GB.</p>
 <p>Forward Pass (1st Loop): Memory increases by 1 GB for the output tensor:.</p>
 <p>According to recent reports, 5,000×50,000 elements in float32 (4 bytes)  ⟹  (25×107)×4 bytes=1 GB. 5{,}000 \times 50{,}000 \text{ elements in } \texttt{float32 }\text{(4 bytes)} \implies (25 \times 10^7) \times 4 \, \text{bytes} = 1 \, \text{GB}.5,000×50,000 elements in float32 (4 bytes)⟹(25×107)×4bytes=1GB.</p>
-<p>According to recent reports, input Tensor Creation (2nd Loop): Memory increases by 200 MB for a new input tensor. At this point, you might expect the input tensor from step 2 to be freed. Still, it isn't: the model retains its activation, so even if the tensor is no longer assigned to the variable inputs, it remains referenced by the model's forward pass computation. The model retains its activations because these tensors are required for the backpropagation process in neural networks. Try with torch.no_grad() to see the difference.</p>
+<p>According to recent reports, input Tensor Creation (2nd Loop): Memory increases by 200 MB for a new input tensor. At this point, you might expect the input tensor from step 2 to be freed. Still, it isn't: the model retains its activation, so even if the tensor is no longer assigned to the variable inputs, it remains referenced by the model's forward pass computation. The model retains its activations because these tensors are required for the backpropagation process in neural networks. Try with torch.no_grad() to see the difference. <span style="font-size:13px;">(Related: <a href="latest-update-most-republicans-still-want-gop-to-follow-trumps-le-483965.html" style="color:#2563eb; font-weight:600;">Latest Update: Most Republicans still want GOP to follo...</a>)</span></p>
 <p>Forward Pass (2nd Loop): Memory increases by 1 GB for the new output tensor, calculated as in step 3.</p>
 <p>Release 1st Loop Activation: After the second loop’s forward pass, the input tensor from the first loop (step 2) can be freed. The model's activations, which hold the first input tensor, are overwritten by the second loop's input. Once the second loop completes, the first tensor is no longer referenced and its memory can be released.</p>
 <p>Update output: The output tensor from step 3 is reassigned to the variable output. The previous tensor is no longer referenced and is deleted, freeing its memory.</p>
@@ -237,20 +237,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="industry-news-visualize-proteins-on-hugging-face-spaces-472274.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #472274. Industry News: Visualize proteins on Hugging Face Spaces
+        <a href="sizing-gpu-memory-for-a-rag-service-kv-cache-context-and-concurre-483817.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #483817. Sizing GPU Memory for a RAG Service: KV Cache, Context and Concurrency
         </a>
         
-        <a href="industry-news-understand-how-satellite-links-shape-iot-device-des-464971.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #464971. Industry News: Understand How Satellite Links Shape IoT Device Design and Testing
+        <a href="industry-news-give-your-coding-agents-a-memory-you-own-483447.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #483447. Industry News: Give Your Coding Agents a Memory You Own
         </a>
         
-        <a href="sizing-gpu-memory-for-a-rag-service-kv-cache-context-and-concurre-460858.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #460858. Sizing GPU Memory for a RAG Service: KV Cache, Context and Concurrency
+        <a href="industry-news-five-high-tech-products-that-understand-your-cats-i-481315.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #481315. Industry News: Five High-Tech Products That Understand Your Cat’s Instinctual Needs
         </a>
         
-        <a href="industry-news-profiling-in-pytorch-part-3-attention-is-all-you-pr-460483.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #460483. Industry News: Profiling in PyTorch (Part 3): Attention is all you profile
+        <a href="industry-news-the-bottleneck-in-every-classroom-working-memory-co-480315.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #480315. Industry News: The bottleneck in every classroom: Working memory, cognitive load, and the conditions for learning
         </a>
         
     </div>

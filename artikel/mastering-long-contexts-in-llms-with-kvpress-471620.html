@@ -150,10 +150,10 @@
 </div>
 <div class="article-body" style="line-height: 1.8;">
 <p id="sec-start-471620">TL;DR: KVPress packs the latest KV cache compression techniques, enabling memory-efficient long-context LLMs. 🚀.</p>
-<p>Recent findings suggest that one of the key features of Large Language Models (LLMs) is their context window—the maximum number of tokens they can process in a single request. As LLMs evolve, their context windows are becoming increasingly larger. <span style="font-size:13px;">(Related: <a href="latest-update-how-to-train-a-new-language-model-from-scratch-usin-472393.html" style="color:#2563eb; font-weight:600;">Latest Update: How to train a new language model from s...</a>)</span></p>
-<p>Larger context windows unlock incredible possibilities:.</p>
+<p>Recent findings suggest that one of the key features of Large Language Models (LLMs) is their context window—the maximum number of tokens they can process in a single request. As LLMs evolve, their context windows are becoming increasingly larger. <span style="font-size:13px;">(Related: <a href="supreme-court-declines-teens-request-to-upend-wash-rules-for-tran-483967.html" style="color:#2563eb; font-weight:600;">Supreme Court declines teen’s request to upend Wash. ru...</a>)</span></p>
+<p>Larger context windows unlock incredible possibilities:. <span style="font-size:13px;">(Related: <a href="industry-news-introducing-helmet-holistically-evaluating-long-con-483940.html" style="color:#2563eb; font-weight:600;">Industry News: Introducing HELMET: Holistically Evaluat...</a>)</span></p>
 <p>In a recent development, however, these extended windows come at a cost—memory taken by the long context in the KV Cache becomes hard to manage. For instance, handling 1M tokens with Llama 3-70B in float16 demands 330GB for KV Cache, rendering it infeasible for many applications.</p>
-<p>In this blog post, we'll address one solution for this problem: compressing the KV Cache for more efficient generation. To achieve this, we'll explore:. <span style="font-size:13px;">(Related: <a href="how-to-generate-text-using-different-decoding-methods-for-languag-472392.html" style="color:#2563eb; font-weight:600;">How to generate text: using different decoding methods ...</a>)</span></p>
+<p>In this blog post, we'll address one solution for this problem: compressing the KV Cache for more efficient generation. To achieve this, we'll explore:.</p>
 <p>Before getting started, explore KVPress in this Space (you'll find examples at the end if needed):.</p>
 <p>Figure 1: Key Value cache inside the attention module (Source: NVIDIA).</p>
 <p>It has been revealed that in autoregressive models, text generation happens token by token, with each prediction relying on all preceding tokens for context. For example:.</p>
@@ -217,20 +217,20 @@ Size(KV)=2×2×80×8×128×1M=327.6GB.</p>
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="hugging-face-reads-feb-2021-long-range-transformers-472379.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #472379. Hugging Face Reads, Feb. 2021 - Long-range Transformers
+        <a href="industry-news-introducing-helmet-holistically-evaluating-long-con-483940.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #483940. Industry News: Introducing HELMET: Holistically Evaluating Long-context Language Models
         </a>
         
-        <a href="fine-tuning-20b-llms-with-rlhf-on-a-24gb-consumer-gpu-472204.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #472204. Fine-tuning 20B LLMs with RLHF on a 24GB consumer GPU
+        <a href="introducing-autoround-intels-advanced-quantization-for-llms-and-v-483934.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #483934. Introducing AutoRound: Intel’s Advanced Quantization for LLMs and VLMs
         </a>
         
-        <a href="making-llms-even-more-accessible-with-bitsandbytes-4-bit-quantiza-472172.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #472172. Making LLMs even more accessible with bitsandbytes, 4-bit quantization and QLoRA
+        <a href="industry-news-how-long-prompts-block-other-requests-optimizing-ll-483904.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #483904. Industry News: How Long Prompts Block Other Requests - Optimizing LLM Performance
         </a>
         
-        <a href="deploy-llms-with-hugging-face-inference-endpoints-472148.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #472148. Deploy LLMs with Hugging Face Inference Endpoints
+        <a href="industry-news-smollm3-smol-multilingual-long-context-reasoner-483894.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #483894. Industry News: SmolLM3: smol, multilingual, long-context reasoner
         </a>
         
     </div>
